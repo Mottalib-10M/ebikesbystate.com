@@ -1,0 +1,27 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { AUTHOR_NAME, CONTACT_EMAIL, LAST_UPDATED, SITE_NAMES } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+const lang = 'en';
+---
+<PageLayout title={`Editorial policy – ${SITE_NAMES[lang]}`} description="How E-Bikes By State reads state statutes, rebate pages and maker spec sheets, which sources it turns down, when it rereads them and how a reported error gets fixed." lang={lang} noindex={true} breadcrumbs={[{ label: 'Editorial policy' }]} showAuthor={false}>
+  <Fragment slot="bandeau"><h1 class="mt-3 text-3xl font-bold text-white md:text-4xl">Editorial policy and corrections</h1></Fragment>
+  <div class="prose prose-slate max-w-none">
+    <p>A rider who trusts a wrong age limit can lose a bike to a police stop; a buyer who trusts a closed rebate can lose several hundred dollars. Every rule and amount on this site is therefore tied to the text that sets it, with the day we read it.</p>
+    <h2>Who is responsible</h2><p>{AUTHOR_NAME} answers for each rule, amount and figure. Report a mismatch with its source to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.</p>
+    <h2>Sources we accept</h2>
+    <ul>
+      <li>State laws: the statute as published by the state legislature or its official code site; where the legislature does not publish a readable code, the state agency that enforces the rule (DMV, transportation or natural resources department).</li>
+      <li>Rebates: the page of the agency, city or public utility that runs the program, never a shop’s summary.</li>
+      <li>Bike figures: the maker’s US product page. Prices change often; each sheet gives the day it was read.</li>
+      <li>Photos: Wikimedia Commons files under a license that allows reuse (CC0, CC BY, CC BY-SA), credited under each photo and on the <a href={route('photos', lang)}>photo credits</a> page.</li>
+    </ul>
+    <h2>Sources we turn down</h2><p>Law-summary sites, advocacy handouts, shop blogs, reviews, forum posts and search-engine snippets can point us to a text; they never stand in for it. When a state’s official text could not be opened or did not settle a point, the site says “not settled by the state text we read” instead of filling the gap.</p>
+    <h2>No sponsor, no affiliate link</h2><p>No brand or shop pays to appear, no link earns a commission and the tools ask for no contact details.</p>
+    <h2>Checks before each update</h2><p>The class rules, the age and helmet logic, the rebate amounts and the cost arithmetic are automated tests; an update that breaks one does not go out.</p>
+    <h2>When we reread</h2><p>Rereading is done by hand, not by an automatic feed. We plan it around the dates that matter: statutes before January 1 and July 1, when most new state laws take effect; rebate programs before each announced opening or closing date; bike prices before each update of the model pages; and any text a reader reports as changed.</p>
+    <h2>Fixing an error</h2>
+    <ol><li>Open the official text and compare.</li><li>Correct the data file, rebuild, and add a test when the error could come back.</li><li>Put the new reading date on the pages concerned.</li></ol>
+    <p>See also the <a href={route('method', lang)}>method</a>. Version: {LAST_UPDATED}.</p>
+  </div>
+</PageLayout>

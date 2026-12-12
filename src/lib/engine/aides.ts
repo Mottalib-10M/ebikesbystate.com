@@ -1,0 +1,55 @@
+/**
+ * E-bike purchase rebates, vouchers and tax credits (src/data/rebates.json): each program read on the page of the agency
+ * that runs it, with its status on the reading date. The only place a rebate amount is chosen (RECETTE §17.9-4).
+ */
+import RAW from '../../data/rebates.json';
+
+export type Statut = 'open' | 'waitlist' | 'upcoming' | 'closed' | 'paused' | 'unclear';
+export interface Aide {
+  id: string; state: string; level: 'state' | 'city' | 'county' | 'utility'; name: string; admin: string;
+  status: Statut; statusDetail: string | null;
+  amountStandard: number | null; amountIncomeQualified: number | null; amountCargoExtra: number | null;
+  incomeRule: string | null; priceCap: number | null; pctCap: number | null;
+  eligibility: string[]; howItWorks: string | null; opens: string | null; closes: string | null;
+  officialUrl: string; readOn: string; notes: string | null; unverified: string[];
+  /** City or area served, for local programs. */
+  area?: string | null;
+  /** Share-of-price cap for the income-qualified amount, when it differs from the standard one. */
+  pctCapIQ?: number | null;
+  /** Amount by price band (Austin Energy): the band that holds the price sets the amount. */
+  paliers?: Array<{ min: number; max: number | null; std: number; iq: number }> | null;
+  /** Cap on all public help combined, as a share of the price (Denver). */
+  combineCap?: number | null;
+}
+export const AIDES: Aide[] = (RAW as unknown as Aide[]).slice().sort((a, b) => a.state.localeCompare(b.state) || a.name.localeCompare(b.name));
+export const STATUT: Record<Statut, string> = { open: 'Open', waitlist: 'Waitlist', upcoming: 'Not open yet', closed: 'Closed', paused: 'Paused', unclear: 'Status not confirmed' };
+export const actif = (a: Aide) => a.status === 'open' || a.status === 'waitlist' || a.status === 'upcoming' || a.status === 'unclear';
+export const aidesEtat = (code: string) => AIDES.filter((a) => a.state === code);
+/** States with at least one program that is open, on a waitlist or announced. */
+export const etatsAvecAide = () => [...new Set(AIDES.filter(actif).map((a) => a.state))];
+
+/**
+ * Amount a buyer can expect from one program: the income-qualified amount when the buyer says the household qualifies
+ * and the program has one, else the standard amount, capped by a share of the price when the program sets one.
+ */
+export function montant(a: Aide, prix: number, revenuModeste: boolean, cargo = false): number | null {
+  const iq = revenuModeste && a.amountIncomeQualified !== null;
+  let m: number | null = iq ? a.amountIncomeQualified : a.amountStandard;
+  if (a.paliers) { const p = a.paliers.find((b) => prix >= b.min && (b.max === null || prix <= b.max)); m = p ? (iq ? p.iq : p.std) : 0; }
+  if (m === null) return null;
+  if (cargo && a.amountCargoExtra) m += a.amountCargoExtra;
+  const pct = iq && a.pctCapIQ ? a.pctCapIQ : a.pctCap;
+  if (pct !== null && pct !== undefined && prix > 0) m = Math.min(m, (pct / 100) * prix);
+  if (prix > 0) m = Math.min(m, prix);
+  return Math.round(m);
+}
+
+export interface Resultat { programmes: Array<{ aide: Aide; montant: number | null; prixDepasse: boolean }>; total: number; clos: Aide[] }
+/** Programs a buyer in `etat` can look at today, with the amount for this price and household. */
+export function aidesPour(etat: string, prix: number, revenuModeste: boolean, cargo = false): Resultat {
+  const toutes = aidesEtat(etat);
+  const programmes = toutes.filter(actif).map((aide) => ({ aide, montant: montant(aide, prix, revenuModeste, cargo), prixDepasse: aide.priceCap !== null && prix > aide.priceCap }));
+  // A state program and a city program can stack only where both pages say so: the total takes the largest single amount.
+  const total = programmes.filter((p) => !p.prixDepasse).reduce((m, p) => Math.max(m, p.montant ?? 0), 0);
+  return { programmes, total, clos: toutes.filter((a) => !actif(a)) };
+}

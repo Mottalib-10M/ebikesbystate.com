@@ -1,0 +1,83 @@
+---
+/**
+ * Home (pillar page, RECETTE §5): « what may I ride in my state? », so the checker first; then the bikes in photos
+ * (editor's request of 2026-12-12), the 51-row state table (the data asset), the rebates, and the folded text.
+ * Text in src/content/accueil.ts; every rule from lib/engine/regles.ts, every amount from lib/engine/aides.ts.
+ */
+import PageLayout from '../layouts/PageLayout.astro';
+import Outil from './ps/Outil.astro';
+import Clamp from './Clamp.astro';
+import Fond from './Fond.astro';
+import { HOME } from '../content/accueil';
+import { route, type Locale } from '../i18n/routes';
+import { navCategories } from '../i18n/nav';
+import { helpers } from '../lib/helpers';
+import { P } from '../lib/engine/params';
+import { ETATS, chemins } from '../lib/engine/regles';
+import { AIDES, actif, STATUT } from '../lib/engine/aides';
+import { MODELES, nomModele, classeModele } from '../lib/engine/modeles';
+import { PAGES } from '../lib/guides';
+import { AUTHOR_NAME } from '../data/site-config';
+import { faqSchema, organizationSchema, websiteSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
+interface Props { lang: Locale }
+const { lang } = Astro.props;
+const x = HOME;
+const H = helpers(lang);
+const path = route('home', lang);
+const resume = x.resume(H);
+const faqs = x.faqs(H);
+const S = P.sources as Record<string, { url: string; label: { en: string } }>;
+const sources = Object.values(S).map((s) => ({ name: s.label.en, url: s.url }));
+const jsonLd = [websiteSchema(lang), organizationSchema(lang), webPageSchema({ name: x.h1, description: x.description, path, lang }), webApplicationSchema({ name: x.h1, description: x.description, path, lang }), faqSchema(faqs, lang)];
+const fiche = (slug: string) => { const p = PAGES.find((q) => q.modele === slug); return p ? route(p.id, lang) : null; };
+const pageEtat = (code: string) => { const p = PAGES.find((q) => q.id === `etat-${code.toLowerCase()}`); return p ? route(p.id, lang) : null; };
+const usd = (n: number | null) => (n === null ? '–' : n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }));
+const ouverts = AIDES.filter(actif);
+const vitrine = MODELES.filter((m) => fiche(m.slug));
+const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No');
+---
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} sources={sources}>
+  <Fragment slot="bandeau">
+    <div class="pt-1">
+      <h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
+      <p class="mt-2 text-base text-white max-sm:text-[0.95rem] sm:text-lg">{x.intro(H)}</p>
+      <div data-outil class="mt-4 rounded-xl border-t-[6px] border-[#0A3161] bg-white text-navy-900"><Outil lang={lang} id="accueil" outil={{ kind: 'regles' }} methodHref={route('method', lang)} /></div>
+    </div>
+  </Fragment>
+  <Clamp text={resume} lang={lang} id="clamp-home" sentences={1} class="mt-6" />
+  <p data-chrome class="mt-3 text-sm text-navy-800">Published by <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>, the company that runs this site. Independent: not a government service, not a bike shop, no affiliate links.</p>
+
+  <section class="mt-10" aria-labelledby="velos">
+    <h2 id="velos" class="text-2xl font-bold text-navy-900">The bikes people search for most, in photos</h2>
+    <p class="mt-1 text-sm text-navy-700">Each sheet gives the maker’s figures, the class they make the bike, and where that class may ride.</p>
+    <ul class="mt-4 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
+      {vitrine.map((m) => { const c = classeModele(m); return (
+        <li class="overflow-hidden rounded-lg border border-navy-200 bg-white">
+          <a href={fiche(m.slug)!} class="block hover:bg-navy-50">
+            <img src={m.photo.file} alt={m.photo.alt} width={m.photo.width ?? 1000} height={m.photo.height ?? 667} loading="lazy" class="aspect-[3/2] h-auto w-full bg-navy-50 object-cover" />
+            <span class="block px-3 pb-3 pt-2"><span class="block font-semibold text-navy-900">{nomModele(m)}</span><span class="block text-sm text-navy-700">{usd(m.priceUsd)} · {c.classe ? `class ${c.classe}${c.mixte ? ' + throttle' : ''}` : 'outside the classes'}</span></span>
+          </a>
+        </li>); })}
+    </ul>
+  </section>
+
+  <section class="section-teinte -mx-4 mt-10 px-4 py-8" aria-labelledby="table-etats">
+    <h2 id="table-etats" class="text-2xl font-bold text-navy-900">E-bike laws in all {ETATS.length} jurisdictions</h2>
+    <p class="mt-1 text-sm text-navy-700">From each state’s own statute. “Not settled” means the official text we read does not decide the point.</p>
+    <div class="mt-4 overflow-x-auto"><table class="w-full bg-white text-sm">
+      <thead><tr><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">State</th><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">Three classes</th><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">Class 3 minimum age</th><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">Helmet</th><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">Class 3 on bike paths</th><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">License</th></tr></thead>
+      <tbody>{ETATS.map((e) => <tr class="border-b border-navy-100"><th scope="row" class="px-3 py-2 text-left font-medium">{pageEtat(e.code) ? <a href={pageEtat(e.code)!} class="text-accent-700 underline">{e.name}</a> : e.name}</th><td class="px-3 py-2">{e.threeClass ? 'Yes' : 'No'}</td><td class="px-3 py-2">{e.class3MinAge ?? 'none set'}</td><td class="px-3 py-2">{e.helmetClass3All ? `all ages on class 3${e.helmetUnderAge ? `; under ${e.helmetUnderAge} on all` : ''}` : e.helmetUnderAge ? `under ${e.helmetUnderAge}` : e.helmet ? 'see state page' : 'no state rule'}</td><td class="px-3 py-2">{e.class3OnPaths === 'no-unless-allowed' ? 'Not unless allowed' : e.class3OnPaths === 'yes' ? 'Yes' : e.class3OnPaths === 'local' ? 'Local choice' : 'not settled'}</td><td class="px-3 py-2">{oui(e.licenseRequired)}</td></tr>)}</tbody>
+    </table></div>
+  </section>
+
+  <section class="mt-10" aria-labelledby="aides">
+    <h2 id="aides" class="text-2xl font-bold text-navy-900">Rebates open or announced: {ouverts.length}</h2>
+    <ul class="mt-3 grid gap-3 md:grid-cols-2">{ouverts.map((a) => <li class="rounded-lg border-l-4 border-[#0A3161] bg-white px-4 py-3 shadow-none ring-1 ring-navy-200"><p class="font-semibold text-navy-900">{a.name}</p><p class="text-sm text-navy-800">{a.state} · {STATUT[a.status]} · {a.amountStandard !== null ? `${usd(a.amountStandard)}${a.amountIncomeQualified ? `, ${usd(a.amountIncomeQualified)} income-qualified` : ''}` : 'amount not published'}</p></li>)}</ul>
+    <p class="mt-3 text-sm"><a href={route('e-bike-rebates', lang)} class="font-semibold text-accent-700 underline">Check the amount for your bike and household</a></p>
+  </section>
+
+  <nav class="mt-10 rounded-lg border border-navy-200 p-4" aria-label="All pages by subject">
+    {navCategories(lang, false).map((c) => <p class="mt-1 text-sm text-navy-800"><span class="font-semibold text-navy-900">{c.label}:</span> {c.links.map((l, i) => <>{i > 0 && ' · '}<a href={l.href} class="text-accent-700 underline">{l.label}</a></>)}</p>)}
+  </nav>
+  <Fond lang={lang} titre="E-bike laws across the states: classes, ages, helmets, paths, rebates"><div set:html={x.body(H)} /></Fond>
+</PageLayout>

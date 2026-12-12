@@ -1,0 +1,21 @@
+{
+ "name": "E-Bikes By State",
+ "short_name": "E-Bikes By State",
+ "description": "E-bike laws and rebates in your state: which class you may ride, where, from what age, with or without helmet, and which rebates are open, with each statute dated.",
+ "start_url": "/en/",
+ "display": "standalone",
+ "background_color": "#ffffff",
+ "theme_color": "#B31942",
+ "icons": [
+  {
+   "src": "/icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "/icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

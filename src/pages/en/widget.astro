@@ -1,0 +1,19 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { SITE_URL } from '../../data/site-config';
+import { route } from '../../i18n/routes';
+import { breadcrumbSchema } from '../../lib/seo';
+const lang = 'en';
+const code = `<iframe src="${SITE_URL}/embed/e-bike-rules-checker/" title="E-bike rules checker: what you may ride in your state" width="100%" height="820" style="border:0;max-width:1100px" loading="lazy"></iframe>`;
+---
+<PageLayout title="Embed the e-bike rules checker on your site, free of charge" description="Put the e-bike rules checker on your page with one iframe: state, age and class give the state's rule, helmet and paths, with statutes dated. No sign-up, no cookie." lang={lang} noindex={true} jsonLd={[breadcrumbSchema([{ name: 'Home', path: route('home', lang) }, { name: 'Widget', path: route('widget', lang) }])]} breadcrumbs={[{ label: 'Widget' }]} showAuthor={false}>
+  <Fragment slot="bandeau"><h1 class="mt-3 text-3xl font-bold text-white md:text-4xl">Embed the e-bike rules checker</h1><p class="mt-2 max-w-3xl text-lg text-white">One line of code, no account, no fee. Bike clubs, schools, trail groups and local newsrooms use it to answer “can my kid ride this?”.</p></Fragment>
+  <div class="prose prose-slate max-w-none">
+    <pre class="overflow-x-auto rounded-lg bg-[#0A3161] p-4 text-sm text-white"><code>{code}</code></pre>
+    <p>Conditions: keep the credit line under the checker visible, do not alter it, and accept that it comes without warranty. When a state changes its law we update it here and your page follows by itself.</p>
+    <p>Answers are computed in your visitor’s browser: nothing goes through our servers and the frame sets no cookie on your site. Questions: <a href={route('contact', lang)}>contact page</a>.</p>
+  </div>
+  <div class="mt-8 overflow-hidden rounded-xl border border-navy-200">
+    <iframe src="/embed/e-bike-rules-checker/" title="E-bike rules checker: what you may ride in your state" width="100%" height="820" style="border:0" loading="lazy"></iframe>
+  </div>
+</PageLayout>

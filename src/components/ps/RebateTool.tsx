@@ -1,0 +1,65 @@
+/**
+ * « Which e-bike rebates can I get? »: state, bike price, income-qualified household, cargo bike → programs open, on a
+ * waitlist or announced, with the amount for this price; closed programs listed as closed. Engine: lib/engine/aides.ts.
+ */
+import { useEffect, useState } from 'react';
+import SelectField from '../ui/SelectField';
+import NumberField from '../ui/NumberField';
+import Toggle from '../ui/Toggle';
+import { Shell, Head, Note, EtapeSuivante } from '../calc/kit';
+import { ETATS, etat as fiche } from '../../lib/engine/regles';
+import { aidesPour, STATUT } from '../../lib/engine/aides';
+import { P } from '../../lib/engine/params';
+import { CLE_ETAT } from './RulesTool';
+
+interface Props { id: string; lang?: 'en'; etat?: string }
+const EX = P.exemple.valeurs;
+const usd = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+const jour = (iso: string) => new Date(iso.length === 7 ? `${iso}-01T12:00:00Z` : `${iso}T12:00:00Z`).toLocaleDateString('en-US', iso.length === 7 ? { month: 'long', year: 'numeric' } : { month: 'long', day: 'numeric', year: 'numeric' });
+
+export default function RebateTool({ id, etat: etatPage }: Props) {
+  const [etat, setEtat] = useState<string>(etatPage ?? '');
+  const [prix, setPrix] = useState<number>(EX.prixVelo);
+  const [modeste, setModeste] = useState<string>('');
+  const [cargo, setCargo] = useState<string>('no');
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const toucher = (k: string) => setTouched((t) => (t[k] ? t : { ...t, [k]: true }));
+  useEffect(() => { if (etatPage) return; let mem: string | null = null; try { mem = localStorage.getItem(CLE_ETAT); } catch { /* storage blocked */ } if (mem && fiche(mem)) setEtat(mem); }, []);
+  const choisir = (x: string) => { toucher('state'); setEtat(x); try { if (x) localStorage.setItem(CLE_ETAT, x); } catch { /* storage blocked */ } };
+  const e = etat ? fiche(etat) : undefined;
+  const form = (
+    <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
+      {!etatPage && <SelectField id={`${id}-state`} label="Where you live" value={etat} onChange={choisir} options={[{ value: '', label: 'Choose your state' }, ...ETATS.map((s) => ({ value: s.code, label: s.name }))]} />}
+      <NumberField id={`${id}-price`} label="Bike price before tax" value={prix} onChange={(x) => { toucher('price'); setPrix(x); }} max={20000} unit="$" />
+      <Toggle id={`${id}-income`} label="Household income under the program’s limit?" value={modeste} onChange={(x) => { toucher('income'); setModeste(x); }} options={[{ value: 'no', label: 'No' }, { value: 'yes', label: 'Yes' }, { value: 'unsure', label: 'Not sure' }]} />
+      <Toggle id={`${id}-cargo`} label="Cargo e-bike?" value={cargo} onChange={(x) => { toucher('cargo'); setCargo(x); }} options={[{ value: 'no', label: 'No' }, { value: 'yes', label: 'Yes' }]} />
+    </div>
+  );
+  let result;
+  if (!e) {
+    result = <><p className="text-sm font-medium text-navy-700">Rebates where you live</p><p data-attente className="mt-1 text-lg font-semibold text-navy-900">Choose your state to see the programs.</p></>;
+  } else {
+    const r = aidesPour(e.code, prix, modeste === 'yes', cargo === 'yes');
+    const ouverts = r.programmes;
+    result = (
+      <>
+        <Head label={`${e.name}: largest single rebate for a ${usd(prix)} bike`} value={r.total > 0 ? usd(r.total) : ouverts.length ? 'Amount not published' : 'No program open'} sub={modeste === 'unsure' ? 'Shown at the standard amount: the income-qualified amount is higher where a program has one.' : undefined} />
+        {ouverts.length > 0 && <ul className="mt-3 space-y-3 text-sm">
+          {ouverts.map(({ aide: a, montant, prixDepasse }) => (
+            <li key={a.id} className="rounded-lg border border-navy-200 bg-white p-3">
+              <p className="font-semibold text-navy-900">{a.name}</p>
+              <p className="text-navy-800">{STATUT[a.status]}{a.closes ? `, until ${jour(a.closes)}` : ''}{a.area ? ` · ${a.area}` : ''} · {a.admin}</p>
+              <p className="mt-1 text-navy-900">{prixDepasse ? `Not for this bike: price cap ${usd(a.priceCap!)}.` : montant !== null ? `${usd(montant)} for this bike${a.howItWorks ? `, ${a.howItWorks}` : ''}.` : 'Amount not published by the program.'}</p>
+              {a.incomeRule && <p className="text-navy-700">Income rule: {a.incomeRule}</p>}
+              <a href={a.officialUrl} target="_blank" rel="nofollow noopener noreferrer" className="font-medium text-accent-700 underline">Official page</a> <span className="text-navy-700">· read on {jour(a.readOn)}</span>
+            </li>
+          ))}
+        </ul>}
+        {r.clos.length > 0 && <p className="mt-3 text-sm text-navy-800"><span className="font-semibold">Closed or paused: </span>{r.clos.map((a) => a.name).join('; ')}.</p>}
+        <EtapeSuivante texte={ouverts.length ? 'Apply before you buy: most vouchers are only valid at a participating shop, and most refunds need the receipt dated after approval.' : 'No state or city program is open for now; programs reopen with new funding, so check again before a purchase.'} />
+        <Note>Programs stack only where both official pages say so: the large figure shows the largest single program. Nothing you type is sent anywhere.</Note>
+      </>
+    );
+  }
+  return <Shell id={id} lang="en" form={form} result={result} exemple={{ touched, suppose: `Example for a ${usd(EX.prixVelo)} bike`, champs: [...(!etatPage ? [{ options: ETATS, choisir: 'state' }] : []), {}, { options: ['no', 'yes'], choisir: 'income' }, { options: ['no', 'yes'] }] }} />;
+}

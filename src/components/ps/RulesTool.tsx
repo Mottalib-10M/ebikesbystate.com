@@ -1,0 +1,98 @@
+/**
+ * « What may I ride here? »: state + rider's age + the bike's class (or a model sheet's bike) → the state rule applied.
+ * Engine: lib/engine/regles.ts (`verdict` is the only place a rule is applied). First render: no state, no class, the
+ * site's example age; the remembered state and the link are applied after mount (RECETTE §17.5).
+ */
+import { useEffect, useState } from 'react';
+import SelectField from '../ui/SelectField';
+import NumberField from '../ui/NumberField';
+import Toggle from '../ui/Toggle';
+import { Shell, Head, Rows, Note, EtapeSuivante } from '../calc/kit';
+import { REPLI, Chevron } from '../calc/MiniSim';
+import { ETATS, etat as fiche, nomEtat, verdict, type Classe } from '../../lib/engine/regles';
+import { modele as ficheModele, nomModele, classeModele } from '../../lib/engine/modeles';
+import { aidesEtat, actif } from '../../lib/engine/aides';
+import { P } from '../../lib/engine/params';
+import { readParams, updateURL } from '../../lib/url-state';
+
+interface Props { id: string; lang?: 'en'; classe?: Classe; etat?: string; modele?: string; methodHref?: string;
+  /** Pages of the site: state code → path, and the rebates and class-finder pages. */
+  pagesEtats: Record<string, string>; aidesHref: string; classesHref: string }
+const EX = P.exemple.valeurs;
+export const CLE_ETAT = 'ebs-etat';
+const CLASSES = [{ value: '1', label: 'Class 1' }, { value: '2', label: 'Class 2' }, { value: '3', label: 'Class 3' }];
+
+export default function RulesTool({ id, classe: classePage, etat: etatPage, modele: slugModele, methodHref, pagesEtats, aidesHref, classesHref }: Props) {
+  const m = slugModele ? ficheModele(slugModele) : undefined;
+  const cm = m ? classeModele(m) : null;
+  const [etat, setEtat] = useState<string>(etatPage ?? '');
+  const [libre, setLibre] = useState(false);
+  const [memo, setMemo] = useState<string>('');
+  const [age, setAge] = useState<number>(EX.age);
+  const [classe, setClasse] = useState<string>(classePage ? String(classePage) : cm?.classe ? String(cm.classe) : '');
+  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  const toucher = (k: string) => setTouched((t) => (t[k] ? t : { ...t, [k]: true }));
+  useEffect(() => {
+    const u = readParams(window.location.search);
+    let mem: string | null = null;
+    try { mem = localStorage.getItem(CLE_ETAT); } catch { /* storage blocked */ }
+    if (mem && fiche(mem)) setMemo(mem);
+    if (!etatPage) { const c = u.get('state') ?? mem; if (c && fiche(c)) setEtat(c); }
+    const a = Number(u.get('age')); if (a > 0 && a < 120) setAge(a);
+    const k = u.get('class'); if (!classePage && !m && k && ['1', '2', '3'].includes(k)) setClasse(k);
+  }, []);
+  useEffect(() => { updateURL({ state: etatPage && !libre ? undefined : etat || undefined, age: age !== EX.age ? age : undefined, class: classePage || m ? undefined : classe || undefined }); }, [etat, age, classe]);
+
+  const choisirEtat = (x: string) => { toucher('state'); setEtat(x); try { if (x) { localStorage.setItem(CLE_ETAT, x); setMemo(x); } else { localStorage.removeItem(CLE_ETAT); setMemo(''); } } catch { /* storage blocked */ } };
+  const oublier = () => { try { localStorage.removeItem(CLE_ETAT); } catch { /* storage blocked */ } setMemo(''); if (!etatPage) setEtat(''); };
+  const e = etat ? fiche(etat) : undefined;
+  const k = classe ? (Number(classe) as Classe) : null;
+  const montrerSelect = !etatPage || libre;
+
+  const form = (
+    <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
+      {montrerSelect
+        ? <SelectField id={`${id}-state`} label="Your state" value={etat} onChange={choisirEtat} options={[{ value: '', label: 'Choose your state' }, ...ETATS.map((s) => ({ value: s.code, label: s.name }))]} help={memo && !etatPage ? `Kept on this device only.` : undefined} />
+        : <div className="sm:col-span-2 text-sm text-navy-800" data-fixe>Showing {nomEtat(etatPage!)} on this page. <button type="button" className="font-medium text-accent-700 underline" onClick={() => setLibre(true)}>Change</button>{memo && memo !== etatPage && <> · <button type="button" className="font-medium text-accent-700 underline" onClick={() => { setLibre(true); setEtat(memo); }}>Show your choice: {nomEtat(memo)}</button></>}</div>}
+      <NumberField id={`${id}-age`} label="Rider’s age" value={age} onChange={(x) => { toucher('age'); setAge(x); }} max={110} unit="yrs" help="Age rules differ for class 3 and for helmets." />
+      {m
+        ? <div className="sm:col-span-2 text-sm text-navy-800" data-fixe>Bike: <strong>{nomModele(m)}</strong>, {cm?.classe ? `class ${cm.classe}${cm.mixte ? ' with a throttle' : ''}` : 'outside the classes'} from its maker’s figures.{cm?.mixte && <> <button type="button" className="font-medium text-accent-700 underline" onClick={() => { toucher('class'); setClasse(classe === '3' ? '2' : '3'); }}>{classe === '3' ? 'Ride it in its class 2 setting' : 'Back to class 3'}</button></>}</div>
+        : !classePage && <Toggle className="sm:col-span-2" id={`${id}-class`} label="Your bike’s class (on the label near the pedals)" value={classe} onChange={(x) => { toucher('class'); setClasse(x); }} options={CLASSES} />}
+      {!m && !classePage && <p className="sm:col-span-2 -mt-3 text-sm text-navy-700">No label? <a href={classesHref} className="font-medium text-accent-700 underline">Find the class from the bike’s speed and motor</a>.</p>}
+      {memo && !etatPage && <p className="sm:col-span-2 -mt-3 text-sm text-navy-700">Your state is remembered on this device. <button type="button" className="font-medium text-accent-700 underline" onClick={oublier}>Forget it</button></p>}
+    </div>
+  );
+
+  let result;
+  if (m && !cm?.classe) {
+    result = (<><Head label={nomModele(m)} value="Not an e-bike under state law" sub={cm?.pourquoi} /><EtapeSuivante texte="Ask the seller for its moped or motorcycle papers before riding it on public roads." /></>);
+  } else if (!e || !k) {
+    result = (<><p className="text-sm font-medium text-navy-700">Your answer</p><p data-attente className="mt-1 text-lg font-semibold text-navy-900">{!e && !k ? 'Choose your state and your bike’s class.' : !e ? 'Choose your state.' : 'Choose your bike’s class.'}</p><Note>The answer uses the state’s own statute, read on {new Date(P.retrieved_at + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}.</Note></>);
+  } else {
+    const v = verdict(e, k, age);
+    const aides = aidesEtat(e.code).filter(actif);
+    const page = pagesEtats[e.code];
+    const ensuite = aides.length
+      ? { texte: `${aides.length === 1 ? 'One rebate program is' : `${aides.length} rebate programs are`} open or announced in ${e.name}.`, lien: ['See the amounts', aidesHref] as [string, string] }
+      : page && !etatPage ? { texte: `${e.name}: the statute, the exceptions and what changed recently.`, lien: [`Open the ${e.name} page`, page] as [string, string] }
+        : { texte: 'Check the label on your bike’s frame: it must show the class, the top assisted speed and the motor’s wattage in most states.' };
+    result = (
+      <>
+        <Head label={`${e.name}, rider aged ${age}`} value={`class ${k}${m ? ` · ${nomModele(m)}` : ''}`} reponse={v.reponse} ton={v.ton} verdict />
+        {v.avertissements.map((a) => <p key={a} className="mt-2 text-sm text-navy-900">{a}</p>)}
+        <Rows rows={v.lignes} />
+        <EtapeSuivante {...ensuite} />
+        <details data-details className="group mt-3 border-t border-navy-200 pt-3 text-sm">
+          <summary className={REPLI}>Sources<Chevron /></summary>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-navy-800">
+            {e.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="nofollow noopener noreferrer" className="underline">{s.label}</a>, read on {new Date(s.readOn + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</li>)}
+          </ul>
+          <Note>A city, county or park can add rules on top of the state’s (sidewalks, trails). Nothing you type is sent anywhere. {methodHref ? <a href={methodHref} className="underline">How each state was read</a> : null}</Note>
+        </details>
+      </>
+    );
+  }
+  const suppose = `Example for a rider aged ${EX.age}${etatPage ? ` in ${nomEtat(etatPage)}` : ''}`;
+  const champs = [...(montrerSelect ? [{ options: ETATS, choisir: 'Choose your state' }] : []), {}, ...(!m && !classePage ? [{ options: CLASSES, choisir: 'class' }] : [])];
+  return <Shell id={id} lang="en" form={form} result={result} exemple={{ touched, suppose, champs }} />;
+}

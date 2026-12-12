@@ -1,0 +1,65 @@
+import { describe, it, expect } from 'vitest';
+import { classer, verdict, casque, type Etat } from './regles';
+import { montant, type Aide } from './aides';
+import { trajet, coutCharge, coutMile } from './couts';
+
+const base: Etat = {
+  code: 'ZZ', name: 'Testland', threeClass: true, definitionCite: null, definitionUrl: null, maxWatts: 750, class1Mph: 20, class2Mph: 20, class3Mph: 28,
+  licenseRequired: false, registrationRequired: false, insuranceRequired: false, class3MinAge: 16, minAgeAny: null,
+  helmet: null, helmetUnderAge: 18, helmetClass3All: true, bikePaths: null, class3OnPaths: 'no-unless-allowed', sidewalks: null,
+  labelRequired: true, notes: [], sources: [], unverified: [],
+};
+
+describe('classer (three-class model)', () => {
+  it('pedal assist to 20 mph, no throttle: class 1', () => expect(classer({ assistMph: 20, throttle: false, throttleMph: 0, watts: 500 }).classe).toBe(1));
+  it('throttle to 20 mph: class 2', () => expect(classer({ assistMph: 20, throttle: true, throttleMph: 20, watts: 750 }).classe).toBe(2));
+  it('pedal assist to 28 mph: class 3', () => expect(classer({ assistMph: 28, throttle: false, throttleMph: 0, watts: 750 })).toMatchObject({ classe: 3, mixte: false }));
+  it('28 mph assist with a throttle: class 3, flagged mixed', () => expect(classer({ assistMph: 28, throttle: true, throttleMph: 20, watts: 500 })).toMatchObject({ classe: 3, mixte: true }));
+  it('above 750 W: outside the classes', () => expect(classer({ assistMph: 20, throttle: false, throttleMph: 0, watts: 1000 }).classe).toBeNull());
+  it('a state ceiling above 750 W is used when the state is given', () => expect(classer({ assistMph: 20, throttle: false, throttleMph: 0, watts: 1000 }, { ...base, maxWatts: 1000 }).classe).toBe(1));
+  it('above 28 mph: outside the classes', () => expect(classer({ assistMph: 30, throttle: false, throttleMph: 0, watts: 500 }).classe).toBeNull());
+  it('throttle past 20 mph: outside the classes', () => expect(classer({ assistMph: 20, throttle: true, throttleMph: 25, watts: 500 }).classe).toBeNull());
+  it('missing figures: no class, a prompt', () => expect(classer({ assistMph: 0, throttle: false, throttleMph: 0, watts: 0 }).classe).toBeNull());
+});
+
+describe('verdict', () => {
+  it('class 3 under the minimum age: no', () => expect(verdict(base, 3, 15).ton).toBe('defavorable'));
+  it('class 3 at the minimum age: yes with a helmet', () => expect(verdict(base, 3, 16)).toMatchObject({ ton: 'attention', reponse: 'Yes, with a helmet' }));
+  it('class 1 adult: yes', () => expect(verdict(base, 1, 35).ton).toBe('favorable'));
+  it('class 1 at 17: helmet', () => expect(casque(base, 1, 17).requis).toBe(true));
+  it('a null field is never turned into a rule', () => {
+    const v = verdict({ ...base, licenseRequired: null }, 1, 35);
+    expect(v.lignes.find(([l]) => l === 'Driver’s license')?.[1]).toMatch(/not settled/);
+  });
+  it('a state without classes is flagged', () => expect(verdict({ ...base, threeClass: false }, 2, 35).ton).toBe('attention'));
+  it('no helmet rule at all: unknown, not « not required »', () => expect(casque({ ...base, helmetUnderAge: null, helmetClass3All: null }, 1, 35).requis).toBeNull());
+});
+
+const aide: Aide = { id: 't', state: 'ZZ', level: 'state', name: 'T', admin: 'A', status: 'open', statusDetail: null, amountStandard: 300, amountIncomeQualified: 1200, amountCargoExtra: 200, incomeRule: null, priceCap: null, pctCap: null, eligibility: [], howItWorks: null, opens: null, closes: null, officialUrl: 'https://x.gov', readOn: '2026-12-12', notes: null, unverified: [] };
+describe('montant', () => {
+  it('standard', () => expect(montant(aide, 1500, false)).toBe(300));
+  it('income-qualified', () => expect(montant(aide, 1500, true)).toBe(1200));
+  it('cargo extra', () => expect(montant(aide, 3000, false, true)).toBe(500));
+  it('never above the price', () => expect(montant(aide, 800, true)).toBe(800));
+  it('share-of-price cap', () => expect(montant({ ...aide, pctCap: 50 }, 1000, true)).toBe(500));
+  it('income-qualified share cap (Rhode Island 75 %)', () => expect(montant({ ...aide, amountIncomeQualified: 750, pctCap: 30, pctCapIQ: 75 }, 800, true)).toBe(600));
+  it('price bands (Austin Energy)', () => {
+    const b = { ...aide, paliers: [{ min: 500, max: 999, std: 200, iq: 300 }, { min: 1000, max: 1999, std: 400, iq: 700 }, { min: 2000, max: null, std: 600, iq: 1300 }] };
+    expect(montant(b, 1500, false)).toBe(400); expect(montant(b, 2500, true)).toBe(1300); expect(montant(b, 400, false)).toBe(0);
+  });
+  it('no amount published: null', () => expect(montant({ ...aide, amountStandard: null, amountIncomeQualified: null }, 1000, false)).toBeNull());
+});
+
+describe('couts', () => {
+  it('one charge of 500 Wh at 20 ¢', () => expect(coutCharge(500, 20)).toBeCloseTo(0.1, 6));
+  it('per mile', () => expect(coutMile(500, 50, 20)).toBeCloseTo(0.002, 6));
+  it('zero range gives zero, not Infinity', () => expect(coutMile(500, 0, 20)).toBe(0));
+  it('commute: 5 mi each way, 4 days, 48 weeks', () => {
+    const r = trajet({ milesAller: 5, jours: 4, semaines: 48, whMile: 20, centsKwh: 18, prixVelo: 1500, ans: 5, centsMileVoiture: 76 });
+    expect(r.milesAn).toBe(1920);
+    expect(r.voitureAn).toBeCloseTo(1459.2, 6);
+    expect(r.electriciteAn).toBeCloseTo(6.912, 6);
+    expect(r.ecartAn).toBeCloseTo(1459.2 - 6.912 - 300, 6);
+  });
+  it('zero miles: no payback', () => expect(trajet({ milesAller: 0, jours: 4, semaines: 48, whMile: 20, centsKwh: 18, prixVelo: 1500, ans: 5, centsMileVoiture: 76 }).amortiMois).toBeNull());
+});

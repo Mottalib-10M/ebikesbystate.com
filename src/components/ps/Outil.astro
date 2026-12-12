@@ -1,0 +1,27 @@
+---
+/** The page's tool, from its `outil` entry. Paths of the pages the tools link to are resolved here, at build time. */
+import RulesTool from './RulesTool';
+import ClassTool from './ClassTool';
+import RebateTool from './RebateTool';
+import CommuteTool from './CommuteTool';
+import BatteryTool from './BatteryTool';
+import ModelTable from './ModelTable';
+import { route, ROUTES } from '../../i18n/routes';
+import { PAGES } from '../../lib/guides';
+import type { Outil } from '../../lib/guide-types';
+interface Props { lang: 'en'; id: string; outil: Outil; methodHref?: string; titre?: string }
+const { lang, id, outil: o, methodHref, titre = 'E-bikes' } = Astro.props;
+const has = (x: string) => ROUTES.some((r) => r.id === x);
+const pagesEtats = Object.fromEntries(PAGES.filter((p) => p.group === 'etat').map((p) => [p.id.replace('etat-', '').toUpperCase(), route(p.id, lang)]));
+const fiches = Object.fromEntries(PAGES.filter((p) => p.modele).map((p) => [p.modele!, route(p.id, lang)]));
+const aidesHref = has('e-bike-rebates') ? route('e-bike-rebates', lang) : route('home', lang);
+const classesHref = has('e-bike-classes') ? route('e-bike-classes', lang) : route('home', lang);
+const pagesClasses = { c3: has('class-3-e-bike') ? route('class-3-e-bike', lang) : route('home', lang), c2: has('class-2-e-bike') ? route('class-2-e-bike', lang) : route('home', lang), home: route('home', lang) };
+const commuteHref = has('e-bike-vs-car-cost') ? route('e-bike-vs-car-cost', lang) : route('home', lang);
+---
+{o.kind === 'regles' && <RulesTool client:load lang={lang} id={id} classe={o.classe} etat={o.etat} modele={o.modele} methodHref={methodHref} pagesEtats={pagesEtats} aidesHref={aidesHref} classesHref={classesHref} />}
+{o.kind === 'classe' && <ClassTool client:load lang={lang} id={id} pages={pagesClasses} />}
+{o.kind === 'aides' && <RebateTool client:load lang={lang} id={id} etat={o.etat} />}
+{o.kind === 'trajet' && <CommuteTool client:load lang={lang} id={id} aidesHref={aidesHref} methodHref={methodHref} />}
+{o.kind === 'batterie' && <BatteryTool client:load lang={lang} id={id} modele={o.modele} commuteHref={commuteHref} />}
+{o.kind === 'modeles' && <ModelTable client:load lang={lang} id={id} categorie={o.categorie} fiches={fiches} titre={titre} />}
