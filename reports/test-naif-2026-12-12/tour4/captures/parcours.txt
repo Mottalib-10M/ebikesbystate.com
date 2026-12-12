@@ -1,0 +1,22 @@
+01 / → /en/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /en/e-bike-rebates/
+03 même page, replis ouverts (« 03-en-e-bike-rebates-replis-… »)
+04 /en/class-2-e-bike/
+04 même page, replis ouverts (« 04-en-class-2-e-bike-replis-… »)
+05 /en/rad-radrunner-plus/
+05 même page, replis ouverts (« 05-en-rad-radrunner-plus-replis-… »)
+06 /en/e-bike-laws-washington/
+06 même page, replis ouverts (« 06-en-e-bike-laws-washington-replis-… »)
+07 /en/electric-mountain-bike/
+07 même page, replis ouverts (« 07-en-electric-mountain-bike-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+08 /en/ → /en/?state=OH&age=42&class=1 (gestes : choisir=#accueil-state=OH · taper=#accueil-age=42 · cliquer=[aria-labelledby="accueil-class-label"] button:has-text("Class 1"))
+08 même page, replis ouverts (« 08-en-OH-42-Class-1-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /en/e-bike-rebates/ (gestes : choisir=#outil-e-bike-rebates-state=MI · taper=#outil-e-bike-rebates-price=1600 · cliquer=[aria-labelledby="outil-e-bike-rebates-income-label"] button:has-text("No"))
+09 même page, replis ouverts (« 09-en-e-bike-rebates-MI-1600-No-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+10 /en/class-3-e-bike/ → /en/class-3-e-bike/?state=AZ&age=64 (gestes : choisir=#outil-class-3-e-bike-state=AZ · taper=#outil-class-3-e-bike-age=64)
+10 même page, replis ouverts (« 10-en-class-3-e-bike-AZ-64-replis-… »)

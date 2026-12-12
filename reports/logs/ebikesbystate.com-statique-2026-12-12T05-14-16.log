@@ -101,3 +101,103 @@ Identité légale complète, aucune mention provisoire.
 
 . : 48 pages, 0 à corriger, 0 question(s) de FAQ recyclée(s)
 . : 50 pages, 0 cible(s) morte(s), 0 lien(s) a corriger, 0 route(s) vide(s)
+check-sources: 219 source(s) (145 vivante(s) il y a moins de 24 h, non redemandée(s)), 0 morte(s), 11 injoignable(s), 57 bloquée(s) aux robots
+  ~ connexion (ECONNREFUSED) https://www.legislature.mi.gov/documents/mcl/pdf/MCL-257-13E.pdf  (injoignable après 3 essais : serveur en panne ? à revérifier)
+  ~ connexion (UND_ERR_CONNECT_TIMEOUT) https://ilga.gov/legislation/ilcs/documents/062500050K1-140.10.htm  (injoignable après 3 essais : serveur en panne ? à revérifier)
+  ~ connexion (UND_ERR_CONNECT_TIMEOUT) https://legislature.idaho.gov/statutesrules/idstat/title49/t49ch1/sect49-106/  (injoignable après 3 essais : serveur en panne ? à revérifier)
+  ~ connexion (UND_ERR_CONNECT_TIMEOUT) https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section1  (injoignable après 3 essais : serveur en panne ? à revérifier)
+  ~ connexion (UND_ERR_CONNECT_TIMEOUT) https://nebraskalegislature.gov/laws/statutes.php?statute=60-614.02  (injoignable après 3 essais : serveur en panne ? à revérifier)
+  ~ connexion (UND_ERR_CONNECT_TIMEOUT) https://pub.njleg.gov/Bills/2024/PL25/285_.HTM  (injoignable après 3 essais : serveur en panne ? à revérifier)
+  ~ connexion (ENOTFOUND) https://x.gov  (injoignable après 3 essais : serveur en panne ? à revérifier)
+  ~ connexion (UND_ERR_CONNECT_TIMEOUT) https://codes.ohio.gov/ohio-revised-code/section-4511.01  (injoignable après 3 essais : serveur en panne ? à revérifier)
+  ~ connexion (UND_ERR_CONNECT_TIMEOUT) https://webserver.rilegislature.gov/Statutes/TITLE31/31-19.7/31-19.7-1.htm  (injoignable après 3 essais : serveur en panne ? à revérifier)
+  ~ connexion (UND_ERR_CONNECT_TIMEOUT) https://www.oregonlegislature.gov/bills_laws/ors/ors801.html  (injoignable après 3 essais : serveur en panne ? à revérifier)
+  ~ connexion (UND_ERR_CONNECT_TIMEOUT) https://docs.legis.wisconsin.gov/2019/related/acts/34.pdf  (injoignable après 3 essais : serveur en panne ? à revérifier)
+  ? 403 https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5  (à vérifier à la main)
+  ? 403 https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21213  (à vérifier à la main)
+  ? 403 https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21212  (à vérifier à la main)
+  ? 403 https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21207.5  (à vérifier à la main)
+  ? 403 https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21206  (à vérifier à la main)
+  ? 403 https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=24016  (à vérifier à la main)
+  ? 403 https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB1167  (à vérifier à la main)
+  ? 403 https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB2346  (à vérifier à la main)
+  ? 403 https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1569  (à vérifier à la main)
+  ? 403 https://www.leg.state.nv.us/NRS/NRS-484B.html  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20250301/https://ilga.gov/legislation/ilcs/documents/062500050K11-1517.htm  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20260906/https://www.ilga.gov/documents/legislation/PublicActs/104/104-0854.htm  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20260928/https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section1  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20261107/https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter85/Section11B3~4  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20261109/https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter85/Section11B  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20250223/https://www.legislature.mi.gov/documents/mcl/pdf/MCL-257-13E.pdf  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20250223/https://www.legislature.mi.gov/documents/mcl/pdf/MCL-257-662A.pdf  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/2026/https://nebraskalegislature.gov/laws/statutes.php?statute=60-614.02  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20260910/https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB138.pdf  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20260715/https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=50680  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20261210/https://www.leg.state.nv.us/NRS/NRS-484B.html  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20261211/https://www.leg.state.nv.us/NRS/NRS-482.html  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20261211/https://www.leg.state.nv.us/NRS/NRS-483.html  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20261211/https://www.leg.state.nv.us/NRS/NRS-485.html  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20260912/https://gc.nh.gov/rsa/html/XXI/259/259-27-a.htm  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20260910/https://gc.nh.gov/rsa/html/XXI/265/265-144-a.htm  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20250703/https://gc.nh.gov/rsa/html/XXI/265/265-144.htm  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20261117/https://pub.njleg.gov/Bills/2024/PL25/285_.HTM  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20261019/https://nmlegis.gov/Sessions/23%20Regular/final/SB0069.pdf  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20264601/https://www.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2025-2026/SL2026-46.html  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20261024/https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-4.01.html  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20260825/https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-171.9.html  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20261017/https://codes.ohio.gov/ohio-revised-code/section-4511.01  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/2026/https://codes.ohio.gov/ohio-revised-code/section-4511.522  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/2026/https://codes.ohio.gov/ohio-revised-code/section-4511.711  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/2026/https://codes.ohio.gov/ohio-revised-code/section-4501.01  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20261120/https://www.oregonlegislature.gov/bills_laws/ors/ors801.html  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20261204/https://www.oregonlegislature.gov/bills_laws/ors/ors814.html  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20261117/https://www.oregonlegislature.gov/bills_laws/ors/ors807.html  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20261116/https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2026orLaw0101.pdf  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20260912/https://webserver.rilegislature.gov/Statutes/TITLE31/31-19.7/31-19.7-1.htm  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/2026/https://webserver.rilegislature.gov/Statutes/TITLE31/31-19.7/31-19.7-2.htm  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/2026/https://webserver.rilegislature.gov/Statutes/TITLE31/31-19.7/31-19.7-3.htm  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/2026/https://webserver.rilegislature.gov/Statutes/TITLE31/31-1/31-1-3.htm  (à vérifier à la main)
+  ? 429 https://web.archive.org/web/20260810/https://docs.legis.wisconsin.gov/2019/related/acts/34.pdf  (à vérifier à la main)
+  ? 403 https://nmlegis.gov/Sessions/23%20Regular/final/SB0069.pdf  (à vérifier à la main)
+  ? 403 https://www.nysenate.gov/legislation/laws/VAT/102-C  (à vérifier à la main)
+  ? 403 https://www.nysenate.gov/legislation/laws/VAT/1242  (à vérifier à la main)
+  ? 403 https://www.nysenate.gov/legislation/laws/VAT/1238  (à vérifier à la main)
+  ? 403 https://www.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2025-2026/SL2026-46.html  (à vérifier à la main)
+  ? 403 https://publications.tnsosfiles.com/acts/109/pub/pc0823.pdf  (à vérifier à la main)
+  ? 403 https://publications.tnsosfiles.com/acts/114/pub/pc0651.pdf  (à vérifier à la main)
+  ? 403 https://energyoffice.colorado.gov/ebike-tax-credit  (à vérifier à la main)
+  ? 403 https://energyoffice.colorado.gov/ebike-rebates  (à vérifier à la main)
+  ? 403 https://drive.ri.gov/erika-niedowski-memorial-electric-bicycle-rebate-program  (à vérifier à la main)
+  ? 403 https://raleighnc.gov/e-bike  (à vérifier à la main)
+  ? 403 https://gc.nh.gov/rsa/html/XXI/259/259-27-a.htm  (à vérifier à la main)
+   (avertissement) /en/cheap-electric-bike/ : liste courte réglée d'avance (outil-cheap-electric-bike-sort) dans « outil-cheap-electric-bike » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/e-bike-models-compared/ : liste courte réglée d'avance (outil-e-bike-models-compared-sort) dans « outil-e-bike-models-compared » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/electric-bike-for-adults/ : liste courte réglée d'avance (outil-electric-bike-for-adults-sort) dans « outil-electric-bike-for-adults » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/electric-cargo-bike/ : liste courte réglée d'avance (outil-electric-cargo-bike-sort) dans « outil-electric-cargo-bike » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/fat-tire-electric-bike/ : liste courte réglée d'avance (outil-fat-tire-electric-bike-sort) dans « outil-fat-tire-electric-bike » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+   (avertissement) /en/folding-electric-bike/ : liste courte réglée d'avance (outil-folding-electric-bike-sort) dans « outil-folding-electric-bike » — si le choix est décisif : des boutons, sans valeur d'avance (`choisir`, §17.1)
+. : 37 page(s) de contenu, 0 sans simulateur, 0 défaut(s) d'outil (doublon, citation)
+. : 39 pages, 0 avec hreflang, 0 à corriger
+. : site anglophone, contrôle sans objet.
+check-portefeuille : 0 paragraphe(s) copiés, 0 site(s) du portefeuille liés, 60 sites comparés.
+check-cookies : 0 défaut (49 pages, Clarity sur 0, GA4 sur 0, langues en)
+check-droits : 48 page(s) lues dans dist ; licences citées : CC BY ; workflow planifié : non
+  (a) liens soumis à autorisation (citer l’organisme sans lien : titre, adresse en texte, date) : 0
+  (b) relais juridique présenté comme officiel (lien vers le texte officiel, ou « relais non officiel ») : 0
+  (c) copie web.archive.org présentée comme officielle (écrire « copie archivée du JJ/MM/AAAA ») : 0
+  (d) attribution de licence absente du pied de page : 0
+  (e) promesse de mise à jour sans workflow planifié (écrire « lu le JJ/MM/AAAA, mise à jour manuelle ») : 0
+check-droits : 0 défaut
+check-copie : sans objet (pas de data/textes-sources/*.txt)
+  trame        ok         site le plus proche : atarrank.com (26 % de blocs en commun)
+  chiffres     ok         date de mise à jour visible · 3 source(s) officielle(s) liée(s)
+  credibilite  ok         À propos lié · méthode liée
+  reseau       ok         liens vers : aucun site du portefeuille
+  publicite    ok         0 emplacement(s) publicitaire(s) sur l’accueil
+check-regles : 386 accueils comparés, 0 règle(s) KO ou à revoir
+check-motcle : 0/37 page(s) où le terme-clé du titre manque {}
+check-charte : 46 fichier(s), 24 couleur(s) de la charte, 0 couple(s) fond / texte trop pâle(s)
+check-reste-autre-site : 9 page(s) de service et légales, 7 fichier(s) du gabarit, 0 reste(s) d’un autre site
+  ?? mise à jour automatique : état illisible (gh absent ou dépôt sans remote)
+check-google : 39 page(s) lues, 0 défaut(s), 1 à regarder
+relever-statique : check:statique vert relevé pour 6c7a17f (reports/logs/.statique-ok)
