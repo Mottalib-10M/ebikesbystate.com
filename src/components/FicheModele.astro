@@ -5,9 +5,10 @@ import { dateLongue } from '../lib/helpers';
 interface Props { m: Modele }
 const { m } = Astro.props;
 const c = classeModele(m);
-const usd = (n: number | null) => (n === null ? null : n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }));
+// Prix cité tel que le fabricant l'affiche (cents compris quand il en met) : même chiffre que dans le texte de la fiche.
+const usd = (n: number | null) => (n === null ? null : n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }));
 const lignes: Array<[string, string | null]> = [
-  ['Price on the maker’s site', usd(m.priceUsd) && (m.listPriceUsd && m.listPriceUsd !== m.priceUsd ? `${usd(m.priceUsd)} (list ${usd(m.listPriceUsd)})` : usd(m.priceUsd))],
+  ['Price on the maker’s site', usd(m.priceUsd) && (m.listPriceUsd && m.listPriceUsd !== m.priceUsd ? `${usd(m.priceUsd)} (was ${usd(m.listPriceUsd)})` : usd(m.priceUsd))],
   ['Class', m.classes ?? (c.classe ? `class ${c.classe}` : null)],
   ['Motor', m.motorW ? `${m.motorW} W${m.motorPeakW && !/peak/i.test(m.motorType ?? '') ? `, ${m.motorPeakW} W peak` : ''}${m.motorType ? `, ${m.motorType}` : ''}` : m.motorType],
   ['Battery', m.batteryWh ? `${m.batteryWh} Wh` : null],

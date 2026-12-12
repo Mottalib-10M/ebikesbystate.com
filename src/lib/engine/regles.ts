@@ -5,6 +5,8 @@
  * state law » or « not confirmed », never a guess.
  */
 import RAW from '../../data/etats.json';
+import CLAIR from '../../data/chemins-clair.json';
+const CLAIR_ = CLAIR as unknown as Record<string, { c12: string; c3?: string }>;
 
 export interface SourceEtat { label: string; url: string; readOn: string; facts?: string[] }
 export interface Etat {
@@ -93,10 +95,13 @@ export function enClair(t: string): string {
   return out.replace(/\s+([.,;])/g, '$1').trim();
 }
 export function chemins(e: Etat, classe: Classe): string {
-  if (classe === 3 && e.class3OnPaths === 'no-unless-allowed') return 'Roads and bike lanes, yes. Bike paths and multi-use trails: no, unless the path’s owner allows class 3.';
-  if (classe === 3 && e.class3OnPaths === 'local') return 'Roads and bike lanes, yes. Trails and paths: the local authority or trail owner decides.';
-  if (!e.bikePaths) return 'Roads and bike lanes, yes. Paths and trails: not settled by the state text we read.';
-  return `Roads and bike lanes, yes. Paths and trails, as the state text reads: ${enClair(e.bikePaths)}`;
+  const c = CLAIR_[e.code];
+  const tete = (t: string) => (/^Roads/.test(t) ? t : `Roads and bike lanes: yes. ${t}`);
+  if (classe === 3 && c?.c3) return tete(c.c3);
+  if (classe === 3 && e.class3OnPaths === 'no-unless-allowed') return 'Roads and bike lanes: yes. Bike paths and multi-use trails: no, unless the path’s owner allows class 3.';
+  if (classe === 3 && e.class3OnPaths === 'local') return 'Roads and bike lanes: yes. Trails and paths: the local authority or trail owner decides.';
+  if (c) return tete(c.c12);
+  return 'Roads and bike lanes: yes. Paths and trails: not settled by the state text we read.';
 }
 
 /**

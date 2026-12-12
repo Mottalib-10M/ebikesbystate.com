@@ -62,7 +62,7 @@ export default function RulesTool({ id, classe: classePage, etat: etatPage, mode
       {m && !cm?.inconnu
         ? <div className="sm:col-span-2 text-sm text-navy-800" data-fixe>Bike: <strong>{nomModele(m)}</strong>, {cm?.mixte ? `${classe === '3' ? 'ridden in its class 3 setting' : 'ridden as class 2, its other setting is class 3'}` : cm?.classe ? `class ${cm.classe}` : 'outside the classes'}, from its maker’s figures.{cm?.mixte && <> <button type="button" className="font-medium text-accent-700 underline" onClick={() => { toucher('class'); setClasse(classe === '3' ? '2' : '3'); }}>{classe === '3' ? 'Switch to its class 2 setting' : 'Switch to its class 3 setting'}</button></>}</div>
         : !m && !classePage && <Toggle className="sm:col-span-2" id={`${id}-class`} label="Your bike’s class (on the label near the pedals)" value={classe} onChange={(x) => { toucher('class'); setClasse(x); }} options={CLASSES} />}
-      {!m && !classePage && <p className="sm:col-span-2 -mt-3 text-sm text-navy-700">No label? <a href={classesHref} className="font-medium text-accent-700 underline">Find the class from the bike’s speed and motor</a>.</p>}
+      {(!m || cm?.inconnu) && !classePage && <p className="sm:col-span-2 -mt-3 text-sm text-navy-700">Class 1: pedal help only, to 20 mph. Class 2: has a throttle, to 20 mph. Class 3: pedal help to 28 mph. No label? <a href={classesHref} className="font-medium text-accent-700 underline">Find the class from the bike’s speed and motor</a>.</p>}
       {memo && !etatPage && <p className="sm:col-span-2 -mt-3 text-sm text-navy-700">Your state is remembered on this device. <button type="button" className="font-medium text-accent-700 underline" onClick={oublier}>Forget it</button></p>}
     </div>
   );

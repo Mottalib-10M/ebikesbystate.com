@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { classer, verdict, casque, enClair, type Etat } from './regles';
+import { classer, verdict, casque, enClair, chemins, type Etat } from './regles';
 import { montant, type Aide } from './aides';
 import { trajet, coutCharge, coutMile } from './couts';
 
@@ -50,6 +50,12 @@ describe('montant', () => {
     expect(montant(b, 1500, false)).toBe(400); expect(montant(b, 2500, true)).toBe(1300); expect(montant(b, 400, false)).toBe(0);
   });
   it('no amount published: null', () => expect(montant({ ...aide, amountStandard: null, amountIncomeQualified: null }, 1000, false)).toBeNull());
+});
+
+describe('chemins en clair', () => {
+  it('a state sentence, roads first', () => expect(chemins({ ...base, code: 'FL' }, 1)).toMatch(/^Roads and bike lanes: yes\. Bike and multi-use paths: yes/));
+  it('no double « Roads » (New York)', () => expect(chemins({ ...base, code: 'NY' }, 2)).toMatch(/^Roads posted at 30 mph/));
+  it('class 3 kept off paths where the state says so', () => expect(chemins({ ...base, code: 'AZ' }, 3)).toMatch(/no, unless the path’s owner allows class 3/));
 });
 
 describe('enClair', () => {

@@ -72,7 +72,7 @@ const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No
 
 
   <section class="mt-10" aria-labelledby="aides">
-    <h2 id="aides" class="text-2xl font-bold text-navy-900">Rebates open or announced: {ouverts.length}</h2>
+    <h2 id="aides" class="text-2xl font-bold text-navy-900">Rebate programs open, announced or unconfirmed: {ouverts.length}</h2>
     <ol class="mt-3 grid gap-3 md:grid-cols-2">{ouverts.map((a) => <li class="rounded-lg border-l-4 border-[#0A3161] bg-white px-4 py-3 shadow-none ring-1 ring-navy-200"><p class="font-semibold text-navy-900">{a.name}</p><p class="text-sm text-navy-800">{a.area ?? a.state} · {a.status === 'upcoming' && a.opens ? 'Opens soon' : STATUT[a.status]} · {a.amountStandard !== null ? `${usd(a.amountStandard)}${a.amountIncomeQualified ? `, ${usd(a.amountIncomeQualified)} income-qualified` : ''}` : a.amountIncomeQualified !== null ? `${usd(a.amountIncomeQualified)} income-qualified only` : a.paliers ? 'amount by price band' : 'amount not published'}</p></li>)}</ol>
     <p class="mt-3 text-sm"><a href={route('e-bike-rebates', lang)} class="font-semibold text-accent-700 underline">Check the amount for your bike and household</a></p>
   </section>
