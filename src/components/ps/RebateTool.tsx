@@ -69,7 +69,7 @@ export default function RebateTool({ id, etat: etatPage }: Props) {
         </ul>}
         {r.clos.length > 0 && <p className="mt-3 text-sm text-navy-800"><span className="font-semibold">Closed or paused: </span>{r.clos.map((a) => a.name).join('; ')}.</p>}
         <EtapeSuivante {...etape(ouverts.filter((p) => p.montant && !p.prixDepasse).sort((x, y) => (y.montant ?? 0) - (x.montant ?? 0))[0]?.aide ?? ouverts[0]?.aide)} />
-        <Note>You can usually use one program; two add up only where both official pages say so, so the large figure is the biggest single one. Nothing you type is sent anywhere.</Note>
+        <Note>The large figure counts one program, not a sum: two add up only where the official pages say so, as each program’s line shows. A program listed may pay more if you qualify. Nothing you type is sent anywhere.</Note>
       </>
     );
   }
