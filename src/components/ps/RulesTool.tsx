@@ -78,7 +78,7 @@ export default function RulesTool({ id, classe: classePage, etat: etatPage, mode
     if (focus) {
       const ligne = (l: string) => v0.lignes.find(([x]) => x === l)?.[1] ?? '';
       const lic = ligne('Driver’s license');
-      if (focus === 'license') { v.reponse = lic === 'Required' ? 'A license is required' : lic === 'Not required' ? 'No license needed' : 'License: not settled'; v.ton = lic === 'Required' ? 'attention' : lic === 'Not required' ? 'favorable' : 'attention'; }
+      if (focus === 'license') { const req = /^Required/.test(lic); v.reponse = req ? 'A license is required' : lic === 'Not required' ? 'No license needed' : 'License: not settled'; v.ton = lic === 'Not required' ? 'favorable' : 'attention'; }
       if (focus === 'helmet') { const c = casque(e, k, age); v.reponse = c.requis === true ? 'Helmet required' : c.requis === false ? 'No helmet required by state law' : 'Helmet rule not settled'; v.ton = c.requis === false ? 'favorable' : 'attention'; }
       if (focus === 'paths') { v.reponse = k === 3 && e.class3OnPaths === 'no-unless-allowed' ? 'Not on paths unless allowed' : e.class3OnPaths === null && !e.bikePaths ? 'Path rule not settled' : 'Paths: see the rule below'; v.ton = 'attention'; }
       const premier = focus === 'license' ? ['Driver’s license', 'Registration and plate', 'Insurance'] : focus === 'helmet' ? ['Helmet'] : ['Where you can ride', 'Sidewalks'];

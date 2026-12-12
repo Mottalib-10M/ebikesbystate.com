@@ -5,7 +5,7 @@ date d'effet future -> valeur retirée et note datée (échéance), champs manqu
 import json, re, sys, glob, os
 R = os.path.expanduser('~/Documents/GitHub/reports/etude-ve-velo-pays-2026-12-12/construction/ebikesbystate/recherche')
 OUT = os.path.join(os.path.dirname(__file__), '../../src/data/etats.json')
-CHAMPS = ['code','name','threeClass','definitionCite','definitionUrl','maxWatts','class1Mph','class2Mph','class3Mph','licenseRequired','registrationRequired','insuranceRequired','class3MinAge','minAgeAny','helmet','helmetUnderAge','helmetClass3All','bikePaths','class3OnPaths','sidewalks','labelRequired','notes','sources','unverified','autreRegime']
+CHAMPS = ['code','name','threeClass','definitionCite','definitionUrl','maxWatts','class1Mph','class2Mph','class3Mph','licenseRequired','registrationRequired','insuranceRequired','class3MinAge','minAgeAny','helmet','helmetUnderAge','helmetClass3All','bikePaths','class3OnPaths','sidewalks','labelRequired','notes','sources','unverified','autreRegime','licenseNote']
 # Règles datées dans le futur au 2026-12-12 : non appliquées avant leur date (echeances.json).
 FUTUR = {'IL': {'minAgeAny': None}}
 # Juridictions hors des trois classes : la phrase que le vérificateur affiche (tirée des notes du relevé).
@@ -26,7 +26,10 @@ for f in sorted(glob.glob(os.path.join(R, 'lois-g*.json'))):
         o['notes'] = o['notes'] or []; o['unverified'] = o['unverified'] or []; o['sources'] = o['sources'] or []
         for k, v in FUTUR.get(o['code'], {}).items(): o[k] = v
         if o['code'] in AUTRE: o['autreRegime'] = AUTRE[o['code']]
+        if o['code'] == 'NJ': o['licenseNote'] = 'Required: a driver’s license, or an e-bike or moped license (available from 15), under P.L.2025, c.285.'
         for s in o['sources']:
+            # Libellés écrits en français par les relevés : remis en anglais (le site est en anglais).
+            s['label'] = re.sub(r"\s*\(site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du ([0-9-]+)\)( \(archived copy\))?", lambda m: f" (official site unavailable when checked; read on the Internet Archive copy of {m.group(1)})", s['label'])
             m = re.search(r'(?:Wayback|Internet Archive|archived)', s['label'], re.I)
             if m and 'web.archive.org' not in s['url']:
                 d = re.search(r'(\d{4})-(\d{2})(?:-(\d{2}))?', s['label'])

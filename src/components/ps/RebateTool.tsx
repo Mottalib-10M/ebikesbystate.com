@@ -17,6 +17,15 @@ const EX = P.exemple.valeurs;
 const usd = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
 const jour = (iso: string) => new Date(iso.length === 7 ? `${iso}-01T12:00:00Z` : `${iso}T12:00:00Z`).toLocaleDateString('en-US', iso.length === 7 ? { month: 'long', year: 'numeric' } : { month: 'long', day: 'numeric', year: 'numeric' });
 
+/** The next step for the program that pays the most: what to do, at the register or on the program's page. */
+function etape(a?: import('../../lib/engine/aides').Aide): { texte: string; lien?: [string, string] } {
+  if (!a) return { texte: 'No state or city program is open for now; programs reopen with new funding, so check again before a purchase.' };
+  const h = a.howItWorks ?? '';
+  if (/register|off the price/.test(h)) return { texte: `${a.name}: taken off the price at a participating shop, nothing to apply for first.`, lien: ['Participating shops', a.officialUrl] };
+  if (/after purchase|check/.test(h)) return { texte: `${a.name}: buy first, keep the dated receipt, then claim on the ${a.admin} page.`, lien: ['Open the official page', a.officialUrl] };
+  return { texte: `${a.name}: apply on the ${a.admin} page${a.status === 'upcoming' && a.opens ? ` when it opens` : ''}, before you buy.`, lien: ['Open the official page', a.officialUrl] };
+}
+
 export default function RebateTool({ id, etat: etatPage }: Props) {
   const [etat, setEtat] = useState<string>(etatPage ?? '');
   const [prix, setPrix] = useState<number>(EX.prixVelo);
@@ -43,24 +52,25 @@ export default function RebateTool({ id, etat: etatPage }: Props) {
     const ouverts = r.programmes;
     result = (
       <>
-        <Head label={`Your rebate in ${e.name} for a ${usd(prix)} bike`} value={r.total > 0 ? usd(r.total) : ouverts.length ? 'Amount not published' : 'No program open'} sub={r.total > 0 ? `Net cost after this rebate: about ${usd(Math.max(0, prix - r.total))} before sales tax${modeste === 'unsure' ? '; shown at the standard amount, the income-qualified one is higher where a program has one' : ''}.` : undefined} />
+        <Head label={`Your rebate in ${e.name} for a ${usd(prix)} bike`} value={r.total > 0 ? usd(r.total) : ouverts.length ? 'Amount not published' : 'No program open'} sub={r.total > 0 ? `Net cost after this rebate: about ${usd(Math.max(0, prix - r.total))} before sales tax.${modeste === 'unsure' ? ' This is the amount anyone eligible gets; with a low enough income you may get more, see each program.' : ''}` : undefined} />
         {ouverts.length > 0 && <ul className="mt-3 space-y-3 text-sm">
           {ouverts.map(({ aide: a, montant, prixDepasse }) => (
             <li key={a.id} className="rounded-lg border border-navy-200 bg-white p-3">
               <p className="font-semibold text-navy-900">{a.name}</p>
-              <p className="text-navy-800">{STATUT[a.status]}{a.closes ? `, until ${jour(a.closes)}` : ''}{a.area ? ` · ${a.area}` : ''} · {a.admin}</p>
-              <p className="mt-1 text-navy-900">{prixDepasse ? `Not for this bike: price cap ${usd(a.priceCap!)}.` : montant !== null ? `${usd(montant)} for this bike${a.howItWorks ? `, ${a.howItWorks}` : ''}.` : 'Amount not published by the program.'}</p>
-              {(a.amountStandard !== null || a.amountIncomeQualified !== null) && <p className="text-navy-800">{a.amountStandard !== null ? `${usd(a.amountStandard)} for any eligible resident` : 'No amount for all residents'}{a.amountIncomeQualified !== null ? `; ${usd(a.amountIncomeQualified)} if the household qualifies` : ''}.</p>}
+              <p className="text-navy-800">{a.status === 'upcoming' && a.opens ? `Opens ${jour(a.opens)}` : `${STATUT[a.status]}${a.closes && a.status !== 'upcoming' ? `, until ${jour(a.closes)}` : ''}`}{a.area && !a.admin.includes(a.area) ? ` · ${a.area}` : ''} · {a.admin}</p>
+              {a.statusDetail && <p className="text-navy-800">{a.statusDetail}</p>}
+              <p className="mt-1 text-navy-900">{prixDepasse ? `Not for this bike: price cap ${usd(a.priceCap!)}.` : montant !== null ? `${usd(montant)} for this bike${a.howItWorks ? `, ${a.howItWorks}` : ''}.` : a.amountIncomeQualified !== null ? `Only for qualifying households: ${usd(a.amountIncomeQualified)}.` : 'Amount not published by the program.'}</p>
+              {(a.amountStandard !== null && a.amountIncomeQualified !== null) && <p className="text-navy-800">{`${usd(a.amountStandard!)} for any eligible resident; ${usd(a.amountIncomeQualified!)} if the household qualifies`}.</p>}
               {a.incomeRule && <p className="text-navy-700">Income rule: {a.incomeRule}</p>}
               <a href={a.officialUrl} target="_blank" rel="nofollow noopener noreferrer" className="font-medium text-accent-700 underline">Official page</a> <span className="text-navy-700">· read on {jour(a.readOn)}</span>
             </li>
           ))}
         </ul>}
         {r.clos.length > 0 && <p className="mt-3 text-sm text-navy-800"><span className="font-semibold">Closed or paused: </span>{r.clos.map((a) => a.name).join('; ')}.</p>}
-        <EtapeSuivante texte={ouverts.length ? `${ouverts[0].aide.howItWorks && /after purchase|check/.test(ouverts[0].aide.howItWorks) ? 'Buy, keep the dated receipt, then claim on' : 'Apply before you buy, on'} the ${ouverts[0].aide.admin} page; then buy at a participating shop if the program asks for one.` : 'No state or city program is open for now; programs reopen with new funding, so check again before a purchase.'} lien={ouverts.length ? ['Open the official page', ouverts[0].aide.officialUrl] : undefined} />
+        <EtapeSuivante {...etape(ouverts.filter((p) => p.montant && !p.prixDepasse).sort((x, y) => (y.montant ?? 0) - (x.montant ?? 0))[0]?.aide ?? ouverts[0]?.aide)} />
         <Note>You can usually use one program; two add up only where both official pages say so, so the large figure is the biggest single one. Nothing you type is sent anywhere.</Note>
       </>
     );
   }
-  return <Shell id={id} lang="en" form={form} result={result} exemple={{ touched, suppose: `Example for a ${usd(EX.prixVelo)} bike`, champs: [...(!etatPage ? [{ options: ETATS, choisir: 'state' }] : []), {}, { options: ['no', 'yes'], choisir: 'income' }, { options: ['no', 'yes'] }] }} />;
+  return <Shell id={id} lang="en" form={form} result={result} exemple={!e ? undefined : { touched, suppose: `Example for a ${usd(EX.prixVelo)} bike`, champs: [...(!etatPage ? [{ options: ETATS, choisir: 'state' }] : []), {}, { options: ['no', 'yes'], choisir: 'income' }, { options: ['no', 'yes'] }] }} />;
 }

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { classer, verdict, casque, type Etat } from './regles';
+import { classer, verdict, casque, enClair, type Etat } from './regles';
 import { montant, type Aide } from './aides';
 import { trajet, coutCharge, coutMile } from './couts';
 
@@ -50,6 +50,11 @@ describe('montant', () => {
     expect(montant(b, 1500, false)).toBe(400); expect(montant(b, 2500, true)).toBe(1300); expect(montant(b, 400, false)).toBe(0);
   });
   it('no amount published: null', () => expect(montant({ ...aide, amountStandard: null, amountIncomeQualified: null }, 1000, false)).toBeNull());
+});
+
+describe('enClair', () => {
+  it('drops nested statute citations without orphan parentheses', () => expect(enClair('E-bikes may be ridden where bicycles are allowed, including bicycle or multiuse paths (§ 316.20655(7)). A city may restrict.')).toBe('E-bikes may be ridden where bicycles are allowed, including bicycle or multiuse paths.'));
+  it('keeps a plain parenthesis', () => expect(enClair('Allowed (with care) on paths.')).toBe('Allowed (with care) on paths.'));
 });
 
 describe('couts', () => {

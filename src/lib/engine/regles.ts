@@ -18,6 +18,8 @@ export interface Etat {
   labelRequired: boolean | null; notes: string[]; sources: SourceEtat[]; unverified: string[];
   /** Short plain-English label of how a state that does not use the three classes treats an e-bike. */
   autreRegime?: string | null;
+  /** What the license line says when the state text gives more than yes or no (New Jersey). */
+  licenseNote?: string | null;
 }
 
 export const ETATS: Etat[] = (RAW as unknown as Etat[]).slice().sort((a, b) => a.name.localeCompare(b.name));
@@ -75,7 +77,21 @@ export function casque(e: Etat, classe: Classe, age: number): { requis: boolean 
 
 /** Where a class may ride: road, bike path, sidewalk. */
 /** First sentence of a rule as read, without statute citations: what fits on one result line. The full text stays in « Details ». */
-export const enClair = (t: string) => t.split(/(?<=\.)\s/)[0].replace(/\s*\([^)]*(§|Code|RCW|ILCS|Stat|C\.R\.S|MCL|N\.J\.S\.A|Pa\.C\.S|AB |SB |HB )[^)]*\)/g, '').trim();
+export function enClair(t: string): string {
+  const phrase = t.split(/(?<=\.)\s/)[0];
+  // Balanced removal of parenthetical citations, nested ones included (« (§ 316.20655(7)) »).
+  let out = '', i = 0;
+  while (i < phrase.length) {
+    if (phrase[i] === '(') {
+      let d = 0, j = i;
+      for (; j < phrase.length; j++) { if (phrase[j] === '(') d++; else if (phrase[j] === ')') { d--; if (d === 0) break; } }
+      const grp = phrase.slice(i, j + 1);
+      if (/§|Code|RCW|ILCS|Stat|C\.R\.S|MCL|N\.J\.S\.A|Pa\.C\.S|\b(AB|SB|HB|VC)\b|\d+-\d+/.test(grp)) { out = out.replace(/\s+$/, ''); i = j + 1; continue; }
+    }
+    out += phrase[i]; i++;
+  }
+  return out.replace(/\s+([.,;])/g, '$1').trim();
+}
 export function chemins(e: Etat, classe: Classe): string {
   if (classe === 3 && e.class3OnPaths === 'no-unless-allowed') return 'Roads and bike lanes, yes. Bike paths and multi-use trails: no, unless the path’s owner allows class 3.';
   if (classe === 3 && e.class3OnPaths === 'local') return 'Roads and bike lanes, yes. Trails and paths: the local authority or trail owner decides.';
@@ -108,7 +124,7 @@ export function verdict(e: Etat, classe: Classe, age: number): Verdict {
   lignes.push(['Helmet', c.texte]);
   lignes.push(['Where you can ride', chemins(e, classe)]);
   lignes.push(['Sidewalks', e.sidewalks ? enClair(e.sidewalks) : 'Not settled by the state text: check your city’s rule.']);
-  lignes.push(['Driver’s license', oui(e.licenseRequired, 'Required', 'Not required')]);
+  lignes.push(['Driver’s license', e.licenseRequired && e.licenseNote ? e.licenseNote : oui(e.licenseRequired, 'Required', 'Not required')]);
   lignes.push(['Registration and plate', oui(e.registrationRequired, 'Required', 'Not required')]);
   lignes.push(['Insurance', oui(e.insuranceRequired, 'Required', 'Not required')]);
   if (classe === 3 && e.class3MinAge !== null) lignes.push(['Minimum age, class 3', `${e.class3MinAge}`]);

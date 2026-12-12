@@ -1,0 +1,22 @@
+01 / → /en/
+02 menu ☰ ouvert (rubriques dépliées)
+01 même page, replis ouverts (« 01-accueil-replis-… »)
+03 /en/e-bike-rebates/
+03 même page, replis ouverts (« 03-en-e-bike-rebates-replis-… »)
+04 /en/class-3-e-bike/
+04 même page, replis ouverts (« 04-en-class-3-e-bike-replis-… »)
+05 /en/tern-gsd-s10/
+05 même page, replis ouverts (« 05-en-tern-gsd-s10-replis-… »)
+06 /en/e-bike-laws-new-jersey/
+06 même page, replis ouverts (« 06-en-e-bike-laws-new-jersey-replis-… »)
+07 /en/cheap-electric-bike/
+07 même page, replis ouverts (« 07-en-cheap-electric-bike-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+08 /en/ → /en/?state=FL&age=38&class=3 (gestes : choisir=#accueil-state=FL · taper=#accueil-age=38 · cliquer=[aria-labelledby="accueil-class-label"] button:has-text("Class 3"))
+08 même page, replis ouverts (« 08-en-FL-38-Class-3-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+09 /en/e-bike-rebates/ (gestes : choisir=#outil-e-bike-rebates-state=CO · taper=#outil-e-bike-rebates-price=1800 · cliquer=[aria-labelledby="outil-e-bike-rebates-income-label"] button:has-text("Not sure"))
+09 même page, replis ouverts (« 09-en-e-bike-rebates-CO-1800-Not-sure-replis-… »)
+-- téléphone neuf : mémoire vide, les gestes qui suivent sont tapés de zéro
+10 /en/do-you-need-a-license-for-an-e-bike/ → /en/do-you-need-a-license-for-an-e-bike/?state=NJ&age=66&class=1 (gestes : choisir=#outil-do-you-need-a-license-for-an-e-bike-state=NJ · taper=#outil-do-you-need-a-license-for-an-e-bike-age=66 · cliquer=[aria-labelledby="outil-do-you-need-a-license-for-an-e-bike-class-label"] button:has-text("Class 1"))
+10 même page, replis ouverts (« 10-en-do-you-need-a-license-for-an-e-bike-N-replis-… »)
