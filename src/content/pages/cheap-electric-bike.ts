@@ -25,7 +25,7 @@ export default defineGuide({
       { q: 'How much battery do I need on a budget bike?', a: 'Start from your round trip, then compare batteries in watt-hours rather than range claims, which each maker measures in its own easy conditions. The battery page turns any pack and range into watt-hours per mile, so you can see which claims are optimistic before you choose.' },
     ],
     body: (h) => `
-<h2>Low-priced bikes on this site</h2>
+<h2>Cheap electric bikes on this site</h2>
 ${tableModeles(h, 'cheap', 'Maker figures and list prices, read on each product page.')}
 <h2>Where the savings come from</h2>
 <p>Makers reach a low price the same way: a hub motor rather than a mid-drive, a smaller battery, simpler components, and sales online without a dealer. None of that changes the legal class, which depends only on how the motor helps and where it stops. A cheap bike can be a perfectly legal class 2, and an expensive one can be an unlicensed moped if it is unlocked past 28 mph.</p>

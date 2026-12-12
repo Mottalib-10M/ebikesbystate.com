@@ -1,5 +1,5 @@
 import { defineGuide } from '../../lib/guide-types';
-import { ETATS } from '../../lib/engine/regles';
+import { ETATS, cellule } from '../../lib/engine/regles';
 import { nb } from '../../lib/blocs';
 
 const parAge = () => { const m = new Map<number, string[]>(); ETATS.forEach((e) => { if (e.helmetUnderAge !== null) m.set(e.helmetUnderAge, [...(m.get(e.helmetUnderAge) ?? []), e.name]); }); return [...m.entries()].sort((a, b) => a[0] - b[0]); };
@@ -22,8 +22,8 @@ export default defineGuide({
       { q: 'Does a bicycle helmet count for an e-bike?', a: 'In the state texts we read, the helmet required on an e-bike is a bicycle helmet, often one meeting a named safety standard. Helmets built for higher speeds exist and are worth a look for a class 3 rider, but the state texts we read do not require them.' },
     ],
     body: (h) => `
-<h2>Helmet age, class 3 helmet rule and minimum ages</h2>
-${h.table(['State', 'Helmet under age', 'Helmet on class 3, all ages', 'Class 3 minimum age', 'Minimum age, any e-bike'], ETATS.map((e) => [e.name, e.helmetUnderAge ?? 'none set', e.helmetClass3All === null ? 'not settled' : e.helmetClass3All ? 'Yes' : 'No', e.class3MinAge ?? 'none set', e.minAgeAny ?? 'none set']), 'From each state’s official text, read in December 2026.')}
+<h2>E-bike helmet and age laws in every state</h2>
+${h.table(['State', 'Helmet under age', 'Helmet on class 3, all ages', 'Class 3 minimum age', 'Minimum age, any e-bike'], ETATS.map((e) => [e.name, cellule(e, 'helmetUnderAge'), e.helmetClass3All === null ? 'not settled' : e.helmetClass3All ? 'Yes' : 'No', cellule(e, 'class3MinAge'), cellule(e, 'minAgeAny')]), 'From each state’s official text, read in December 2026.')}
 <h2>Why helmet rules follow class 3</h2>
 <p>A fall at 28 mph is a different event from a fall at 15. States that adopted the three classes wrote a helmet rule for class 3 riders of every age, while leaving class 1 and 2 under the general bicycle helmet age, often 16 or 18. The result is that the same adult may ride a class 1 bareheaded and need a helmet on a class 3 in the same state.</p>
 <h2>Parents: the two questions to ask</h2>

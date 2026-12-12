@@ -115,3 +115,13 @@ export function verdict(e: Etat, classe: Classe, age: number): Verdict {
 
 /** States ranked by how much of their rule the official text settles (used on the method page). */
 export const nbVerifies = (e: Etat) => 14 - e.unverified.length;
+
+/** A number field shown in a table: the value, « none set » when the text was read and sets none, « not settled » otherwise. */
+export const cellule = (e: Etat, champ: 'class3MinAge' | 'minAgeAny' | 'helmetUnderAge') => (e[champ] !== null ? String(e[champ]) : e.unverified.includes(champ) || e.threeClass === null ? 'not settled' : 'none set');
+/** The helmet rule in a few words, for tables. */
+export function casqueCourt(e: Etat): string {
+  const c3 = e.helmetClass3All ? 'all ages on class 3' : '';
+  const age = e.helmetUnderAge !== null ? `under ${e.helmetUnderAge}` : '';
+  if (c3 || age) return [c3, age && (c3 ? `${age} on all` : age)].filter(Boolean).join('; ');
+  return cellule(e, 'helmetUnderAge') === 'not settled' ? 'not settled' : 'none in state law';
+}

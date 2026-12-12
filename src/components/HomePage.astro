@@ -13,7 +13,7 @@ import { route, type Locale } from '../i18n/routes';
 import { navCategories } from '../i18n/nav';
 import { helpers } from '../lib/helpers';
 import { P } from '../lib/engine/params';
-import { ETATS, chemins } from '../lib/engine/regles';
+import { ETATS, cellule, casqueCourt } from '../lib/engine/regles';
 import { AIDES, actif, STATUT } from '../lib/engine/aides';
 import { MODELES, nomModele, classeModele } from '../lib/engine/modeles';
 import { PAGES } from '../lib/guides';
@@ -52,7 +52,7 @@ const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No
     <p class="mt-1 text-sm text-navy-700">From each state’s own statute. “Not settled” means the official text we read does not decide the point.</p>
     <h3 class="mt-4 text-base font-semibold text-navy-900">Class 3 age, helmet, paths and license, state by state</h3><div class="mt-2 overflow-x-auto"><table class="w-full bg-white text-sm">
       <thead><tr><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">State</th><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">Three classes</th><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">Class 3 minimum age</th><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">Helmet</th><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">Class 3 on bike paths</th><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">License</th></tr></thead>
-      <tbody>{ETATS.map((e) => <tr class="border-b border-navy-100"><th scope="row" class="px-3 py-2 text-left font-medium">{pageEtat(e.code) ? <a href={pageEtat(e.code)!} class="text-accent-700 underline">{e.name}</a> : e.name}</th><td class="px-3 py-2">{e.threeClass ? 'Yes' : 'No'}</td><td class="px-3 py-2">{e.class3MinAge ?? 'none set'}</td><td class="px-3 py-2">{e.helmetClass3All ? `all ages on class 3${e.helmetUnderAge ? `; under ${e.helmetUnderAge} on all` : ''}` : e.helmetUnderAge ? `under ${e.helmetUnderAge}` : e.helmet ? 'see state page' : 'no state rule'}</td><td class="px-3 py-2">{e.class3OnPaths === 'no-unless-allowed' ? 'Not unless allowed' : e.class3OnPaths === 'yes' ? 'Yes' : e.class3OnPaths === 'local' ? 'Local choice' : 'not settled'}</td><td class="px-3 py-2">{oui(e.licenseRequired)}</td></tr>)}</tbody>
+      <tbody>{ETATS.map((e) => <tr class="border-b border-navy-100"><th scope="row" class="px-3 py-2 text-left font-medium">{pageEtat(e.code) ? <a href={pageEtat(e.code)!} class="text-accent-700 underline">{e.name}</a> : e.name}</th><td class="px-3 py-2">{e.threeClass === null ? 'not settled' : e.threeClass ? 'Yes' : 'No'}</td><td class="px-3 py-2">{cellule(e, 'class3MinAge')}</td><td class="px-3 py-2">{casqueCourt(e)}</td><td class="px-3 py-2">{e.class3OnPaths === 'no-unless-allowed' ? 'Not unless allowed' : e.class3OnPaths === 'yes' ? 'Yes' : e.class3OnPaths === 'local' ? 'Local choice' : 'not settled'}</td><td class="px-3 py-2">{oui(e.licenseRequired)}</td></tr>)}</tbody>
     </table><p class="mt-2 text-xs text-navy-700">Choose a state in the checker to see the statute behind each cell; state pages add the detail.</p></div>
   </section>
 

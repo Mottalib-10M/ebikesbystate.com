@@ -31,7 +31,7 @@ export default function RulesTool({ id, classe: classePage, etat: etatPage, mode
   const [libre, setLibre] = useState(false);
   const [memo, setMemo] = useState<string>('');
   const [age, setAge] = useState<number>(EX.age);
-  const [classe, setClasse] = useState<string>(classePage ? String(classePage) : cm?.classe ? String(cm.classe) : '');
+  const [classe, setClasse] = useState<string>(classePage ? String(classePage) : cm?.mixte ? '2' : cm?.classe ? String(cm.classe) : '');
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const toucher = (k: string) => setTouched((t) => (t[k] ? t : { ...t, [k]: true }));
   useEffect(() => {
@@ -60,7 +60,7 @@ export default function RulesTool({ id, classe: classePage, etat: etatPage, mode
       {m && cm?.inconnu && <p className="sm:col-span-2 text-sm text-navy-800" data-fixe>Bike: <strong>{nomModele(m)}</strong>. Its maker’s page does not give the class: choose the one on the frame label.</p>}
       {m && cm?.inconnu && <Toggle className="sm:col-span-2" id={`${id}-class`} label="Class on the frame label" value={classe} onChange={(x) => { toucher('class'); setClasse(x); }} options={CLASSES} />}
       {m && !cm?.inconnu
-        ? <div className="sm:col-span-2 text-sm text-navy-800" data-fixe>Bike: <strong>{nomModele(m)}</strong>, {cm?.classe ? `class ${cm.classe}${cm.mixte ? ' with a throttle' : ''}` : 'outside the classes'} from its maker’s figures.{cm?.mixte && <> <button type="button" className="font-medium text-accent-700 underline" onClick={() => { toucher('class'); setClasse(classe === '3' ? '2' : '3'); }}>{classe === '3' ? 'Ride it in its class 2 setting' : 'Back to class 3'}</button></>}</div>
+        ? <div className="sm:col-span-2 text-sm text-navy-800" data-fixe>Bike: <strong>{nomModele(m)}</strong>, {cm?.mixte ? `${classe === '3' ? 'ridden in its class 3 setting' : 'ridden as class 2, its other setting is class 3'}` : cm?.classe ? `class ${cm.classe}` : 'outside the classes'}, from its maker’s figures.{cm?.mixte && <> <button type="button" className="font-medium text-accent-700 underline" onClick={() => { toucher('class'); setClasse(classe === '3' ? '2' : '3'); }}>{classe === '3' ? 'Switch to its class 2 setting' : 'Switch to its class 3 setting'}</button></>}</div>
         : !m && !classePage && <Toggle className="sm:col-span-2" id={`${id}-class`} label="Your bike’s class (on the label near the pedals)" value={classe} onChange={(x) => { toucher('class'); setClasse(x); }} options={CLASSES} />}
       {!m && !classePage && <p className="sm:col-span-2 -mt-3 text-sm text-navy-700">No label? <a href={classesHref} className="font-medium text-accent-700 underline">Find the class from the bike’s speed and motor</a>.</p>}
       {memo && !etatPage && <p className="sm:col-span-2 -mt-3 text-sm text-navy-700">Your state is remembered on this device. <button type="button" className="font-medium text-accent-700 underline" onClick={oublier}>Forget it</button></p>}

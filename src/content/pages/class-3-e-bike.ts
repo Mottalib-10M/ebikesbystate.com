@@ -1,5 +1,5 @@
 import { defineGuide } from '../../lib/guide-types';
-import { ETATS } from '../../lib/engine/regles';
+import { ETATS, cellule } from '../../lib/engine/regles';
 import { nb } from '../../lib/blocs';
 import { MODELES, classeModele, nomModele } from '../../lib/engine/modeles';
 
@@ -16,7 +16,7 @@ export default defineGuide({
     description: 'Class 3 e-bike rules for 2026: pedal help to 28 mph, the minimum age in each state, helmets at any age, bike path access and where a class 3 may ride.',
     h1: 'Class 3 e-bike: who may ride one, and where, in your state',
     intro: () => `A class 3 e-bike helps you pedal up to 28 mph. In ${nb((e) => e.class3MinAge !== null)} jurisdictions it has a minimum age, and in ${nb((e) => !!e.helmetClass3All)} a helmet is required at any age. Choose your state and age.`,
-    resume: (h) => { const a = ages(); return `A class 3 e-bike has no throttle in most state definitions and its motor helps until 28 mph, eight more than a class 1. That speed is why states treat it apart. ${a.length ? `The minimum age to ride one is ${a.map(([n, s]) => `${n} in ${s.length} ${s.length === 1 ? 'jurisdiction' : 'jurisdictions'}`).join(', ')}` : 'Minimum ages vary'}; elsewhere the state text we read sets none. ${nb((e) => !!e.helmetClass3All)} jurisdictions require every class 3 rider to wear a helmet, whatever the age. Shared-use paths and trails are the other line: ${nb((e) => e.class3OnPaths === 'no-unless-allowed')} jurisdictions keep a class 3 off them unless the owner of the path opens them, so a class 3 belongs on roads and in bike lanes. Federal law only covers bikes under 20 mph on the motor alone (${h.src('usc_2085', '15 U.S.C. § 2085')}); a class 3 exists because states wrote it into their vehicle codes.`; },
+    resume: (h) => { const a = ages(); return `A class 3 e-bike has no throttle in most state definitions and its motor helps until 28 mph, eight more than a class 1. That speed is why states treat it apart. ${a.length ? `The minimum age to ride one is ${a.map(([n, s]) => `${n} in ${s.length} ${s.length === 1 ? 'jurisdiction' : 'jurisdictions'}`).join(', ')}` : 'Minimum ages vary'}; elsewhere the state text we read sets none or does not settle it. ${nb((e) => !!e.helmetClass3All)} jurisdictions require every class 3 rider to wear a helmet, whatever the age. Shared-use paths and trails are the other line: ${nb((e) => e.class3OnPaths === 'no-unless-allowed')} jurisdictions keep a class 3 off them unless the owner of the path opens them, so a class 3 belongs on roads and in bike lanes. Federal law only covers bikes under 20 mph on the motor alone (${h.src('usc_2085', '15 U.S.C. § 2085')}); a class 3 exists because states wrote it into their vehicle codes.`; },
     faqs: () => [
       { q: 'Can a 15-year-old ride a class 3 e-bike?', a: `In the ${nb((e) => e.class3MinAge !== null && e.class3MinAge > 15)} jurisdictions that set the class 3 age above 15, no, not even on a bike they own. In states with no class 3 age, yes, but a helmet is usually required at that age. Choose the state and the age in the checker for the exact answer.` },
       { q: 'Is a class 3 e-bike allowed on bike paths?', a: `In ${nb((e) => e.class3OnPaths === 'no-unless-allowed')} jurisdictions, not unless the agency that runs the path allows it; ${nb((e) => e.class3OnPaths === 'local')} leave it to local choice. On-street bike lanes are open to class 3 in states that use the classes. Look for a sign at the path entrance.` },
@@ -25,8 +25,8 @@ export default defineGuide({
       { q: 'How fast can I ride a class 3 e-bike?', a: 'The motor stops helping at 28 mph; you can go faster under your own power or downhill, like any cyclist, within the posted speed limit. Some cities and parks set lower limits on paths. The class is about where the motor stops, not a speed you are allowed to keep everywhere.' },
     ],
     body: (h) => { const a = ages(); return `
-<h2>Class 3 minimum ages, state by state</h2>
-${h.table(['Minimum age', 'Jurisdictions'], a.map(([n, s]) => [`${n}`, s.join(', ')]), `From each state’s statute, read in December 2026. ${ETATS.length - a.reduce((t, [, s]) => t + s.length, 0)} jurisdictions set no class 3 age in the text we read.`)}
+<h2>Class 3 e-bike laws: minimum ages, state by state</h2>
+${h.table(['Minimum age', 'Jurisdictions'], a.map(([n, s]) => [`${n}`, s.join(', ')]), `From each state’s statute, read in December 2026. ${ETATS.filter((e) => cellule(e, 'class3MinAge') === 'none set').length} jurisdictions set no class 3 age in the text we read; for ${ETATS.filter((e) => cellule(e, 'class3MinAge') === 'not settled').length} the text we could read does not settle it.`)}
 <h2>Why class 3 is treated apart</h2>
 <p>Twenty-eight miles an hour is the speed of urban traffic on many streets, and well above what people walking, running and riding ordinary bicycles expect on a shared path. States that adopted the classes chose to let class 3 bikes use the road and the bike lane, where speeds are already high, and to keep them off paths unless a local manager decides the path is wide and quiet enough. Age limits and helmet rules follow the same logic.</p>
 <h2>Who a class 3 suits</h2>

@@ -9,7 +9,7 @@ const usd = (n: number | null) => (n === null ? null : n.toLocaleString('en-US',
 const lignes: Array<[string, string | null]> = [
   ['Price on the maker’s site', usd(m.priceUsd) && (m.listPriceUsd && m.listPriceUsd !== m.priceUsd ? `${usd(m.priceUsd)} (list ${usd(m.listPriceUsd)})` : usd(m.priceUsd))],
   ['Class', m.classes ?? (c.classe ? `class ${c.classe}` : null)],
-  ['Motor', m.motorW ? `${m.motorW} W${m.motorPeakW ? `, ${m.motorPeakW} W peak` : ''}${m.motorType ? `, ${m.motorType}` : ''}` : null],
+  ['Motor', m.motorW ? `${m.motorW} W${m.motorPeakW && !/peak/i.test(m.motorType ?? '') ? `, ${m.motorPeakW} W peak` : ''}${m.motorType ? `, ${m.motorType}` : ''}` : m.motorType],
   ['Battery', m.batteryWh ? `${m.batteryWh} Wh` : null],
   ['Claimed range', m.rangeMi ? `${m.rangeMi} miles` : null],
   ['Energy at the top claimed range', whParMile(m) ? `${whParMile(m)!.toFixed(1)} Wh per mile` : null],
