@@ -32,7 +32,7 @@ for f in sorted(glob.glob(os.path.join(R, 'lois-g*.json'))):
             s['label'] = re.sub(r"\s*\(site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du ([0-9-]+)\)( \(archived copy\))?", lambda m: f" (official site unavailable when checked; read on the Internet Archive copy of {m.group(1)})", s['label'])
             m = re.search(r'(?:Wayback|Internet Archive|archived)', s['label'], re.I)
             if m and 'web.archive.org' not in s['url']:
-                d = re.search(r'(\d{4})-(\d{2})(?:-(\d{2}))?', s['label'])
+                d = re.search(r'(?:copy of|copie[^0-9]*du|capture|copy)\D{0,12}(\d{4})-(\d{2})(?:-(\d{2}))?', s['label']) or re.search(r'(20[12]\d)-(0[1-9]|1[0-2])-(\d{2})', s['label'])
                 stamp = (d.group(1) + d.group(2) + (d.group(3) or '01')) if d else '2026'
                 s['url'] = f"https://web.archive.org/web/{stamp}/{s['url']}"
                 if 'archive' not in s['label'].lower(): s['label'] += ' (archived copy)'
