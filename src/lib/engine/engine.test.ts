@@ -76,6 +76,7 @@ describe('lieuAide', () => {
 
 describe('adulte, règle d’âge introuvable', () => {
   it('neutral answer, never Yes', () => { const v = verdict({ ...base, minAgeAny: null, unverified: ['minAgeAny'] }, 1, 30); expect(v.neutre).toBe(true); expect(v.reponse).not.toMatch(/^Yes/); });
+  it('class 3 helmet rule named on a class 2 answer', () => { expect(casque(ETATS.find((x) => x.code === 'AL')!, 2, 33).texte).toMatch(/required on a class 3 at any age/); });
   it('minor: caution', () => { const v = verdict({ ...base, minAgeAny: null, unverified: ['minAgeAny'] }, 1, 14); expect(v.neutre).toBe(false); expect(v.ton).toBe('attention'); });
 });
 

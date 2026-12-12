@@ -59,7 +59,11 @@
   "howItWorks": "taken off the price at the register",
   "pctCapIQ": null,
   "paliers": null,
-  "combineCap": null
+  "combineCap": null,
+  "hausse": {
+   "le": "2027-01-01",
+   "montant": 450
+  }
  },
  {
   "id": "co-ceo-rebate",

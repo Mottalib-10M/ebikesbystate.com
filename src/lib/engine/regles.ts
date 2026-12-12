@@ -75,7 +75,7 @@ export function casque(e: Etat, classe: Classe, age: number): { requis: boolean 
   if (e.helmetUnderAge !== null && age < e.helmetUnderAge) return { requis: true, texte: `Required in ${e.name} for riders under ${e.helmetUnderAge}.` };
   const ageIncertain = e.helmetUnderAge === null && e.unverified.includes('helmetUnderAge');
   const c3Incertain = classe === 3 && e.helmetClass3All === null;
-  if (ageIncertain || c3Incertain) return { requis: null, texte: `No ${e.name} helmet rule${c3Incertain && !ageIncertain ? ' for class 3' : ''} found in its e-bike law. A city or park can require one, and at e-bike speeds a helmet is wise.` };
+  if (ageIncertain || c3Incertain) return { requis: null, texte: `No ${e.name} helmet rule${c3Incertain && !ageIncertain ? ' for class 3' : ''} found in its e-bike law${classe !== 3 && e.helmetClass3All ? ` for a class ${classe} (one is required on a class 3 at any age)` : ''}. A city or park can require one, and at e-bike speeds a helmet is wise.` };
   return { requis: false, texte: `Not required by ${e.name} law at ${age}${classe === 3 ? ' on a class 3' : ''}; a city can still require one.` };
 }
 
@@ -132,7 +132,7 @@ export function verdict(e: Etat, classe: Classe, age: number): Verdict {
   const c = casque(e, classe, age);
   if (ton !== 'defavorable' && e.threeClass !== null && (flou('minAgeAny') || (classe === 3 && flou('class3MinAge')))) {
     ton = 'attention';
-    if (age >= 18) { neutre = true; reponse = `No age limit found in ${e.name}’s e-bike law`; }
+    if (age >= 18) { neutre = true; reponse = `Nothing in ${e.name}’s e-bike law stops a rider aged ${age}`; }
     else reponse = classe === 3 && flou('class3MinAge') ? `No ${e.name} age rule found for class 3: check local rules` : `No ${e.name} age rule found: check local rules`;
   } else if (c.requis && ton === 'favorable') { ton = 'attention'; reponse = `Yes, with a helmet`; }
   else if (c.requis === null && ton === 'favorable') { ton = 'attention'; reponse = 'Allowed; no state helmet rule found'; }

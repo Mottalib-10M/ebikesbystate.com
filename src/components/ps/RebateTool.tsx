@@ -52,7 +52,7 @@ export default function RebateTool({ id, etat: etatPage }: Props) {
     const ouverts = r.programmes;
     result = (
       <>
-        <Head label={`Your rebate ${lieuAide(r, e.name)} for a ${usd(prix)} bike`} value={r.total > 0 ? usd(r.total) : ouverts.length ? 'Amount not published' : 'No program open'} sub={r.total > 0 ? `Net cost after this rebate: about ${usd(Math.max(0, prix - r.total))} before sales tax.${modeste === 'unsure' ? ' This is the amount anyone eligible gets; with a low enough income you may get more, see each program.' : ''}` : undefined} />
+        <Head label={`Your rebate ${lieuAide(r, e.name)} for a ${usd(prix)} bike`} value={r.total > 0 ? usd(r.total) : ouverts.length ? 'Amount not published' : 'No program open'} sub={r.total > 0 ? `Net cost after this rebate: about ${usd(Math.max(0, prix - r.total))} before sales tax.${modeste === 'unsure' ? ' This is the amount anyone eligible gets; with a low enough income you may get more, see each program.' : ''}${(() => { const h = ouverts.find((p) => p.aide.hausse && P.retrieved_at < p.aide.hausse.le && p.montant === r.total)?.aide.hausse; return h ? ` Buying on or after ${jour(h.le)}? This discount rises to ${usd(h.montant)} (net about ${usd(Math.max(0, prix - h.montant))}).` : ''; })()}` : undefined} />
         {ouverts.length > 0 && <ul className="mt-3 space-y-3 text-sm">
           {ouverts.map(({ aide: a, montant, prixDepasse }) => (
             <li key={a.id} className="rounded-lg border border-navy-200 bg-white p-3">

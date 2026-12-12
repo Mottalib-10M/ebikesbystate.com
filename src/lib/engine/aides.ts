@@ -20,6 +20,8 @@ export interface Aide {
   paliers?: Array<{ min: number; max: number | null; std: number; iq: number }> | null;
   /** Cap on all public help combined, as a share of the price (Denver). */
   combineCap?: number | null;
+  /** Announced raise of a flat amount on a date (Colorado: $450 from 2027-01-01). */
+  hausse?: { le: string; montant: number };
 }
 export const AIDES: Aide[] = (RAW as unknown as Aide[]).slice().sort((a, b) => a.state.localeCompare(b.state) || a.name.localeCompare(b.name));
 export const STATUT: Record<Statut, string> = { open: 'Open', waitlist: 'Waitlist', upcoming: 'Not open yet', closed: 'Closed', paused: 'Paused', unclear: 'Status not confirmed' };
