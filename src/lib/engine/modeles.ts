@@ -3,10 +3,10 @@
  * under a free license (author, license, source). A figure the maker page did not show is null, never filled in.
  */
 import RAW from '../../data/modeles.json';
-import { classer, PLAFONDS, type Classe, type Etat } from './regles';
+import { classer, PLAFONDS, type Classe, type Etat, type Classement } from './regles';
 import type { Categorie } from '../guide-types';
 
-export interface Photo { file: string; sourcePage: string; author: string; license: string; licenseUrl: string; year?: string | null; alt: string; width?: number; height?: number }
+export interface Photo { file: string; sourcePage: string; author: string; license: string; licenseUrl: string; year?: string | null; alt: string; width?: number; height?: number; note?: string | null }
 export interface Modele {
   slug: string; brand: string; model: string; category: Categorie[];
   priceUsd: number | null; listPriceUsd: number | null; classes: string | null;
@@ -22,7 +22,21 @@ export const parCategorie = (c?: Categorie) => (c ? MODELES.filter((m) => m.cate
 
 /** The bike as the class engine sees it; a null figure falls back to the federal ceiling, and the page says so. */
 export const commeVelo = (m: Modele) => ({ assistMph: m.topAssistMph ?? PLAFONDS.mph12, throttle: !!m.throttle, throttleMph: m.throttle ? PLAFONDS.mph12 : 0, watts: m.motorW ?? PLAFONDS.watts });
-export const classeModele = (m: Modele, e?: Etat) => classer(commeVelo(m), e);
+/**
+ * Class of a bike: the class its maker prints, when it does (« Class 2 (convertible to Class 3) » = a class 3 with a
+ * throttle); else the class its figures give; else unknown (`inconnu`), never the federal default guessed in.
+ */
+export function classeModele(m: Modele, e?: Etat): Classement & { inconnu: boolean } {
+  const t = m.classes ?? '';
+  const ks = [...t.matchAll(/Class\s*([123])/gi)].map((x) => Number(x[1]) as Classe);
+  if (ks.length) {
+    const max = Math.max(...ks) as Classe;
+    const mixte = max === 3 && (!!m.throttle || ks.includes(2));
+    return { classe: max, mixte, inconnu: false, pourquoi: `The maker labels it ${t}.` };
+  }
+  if (m.topAssistMph === null || m.motorW === null) return { classe: null, mixte: false, inconnu: true, pourquoi: 'The maker’s page does not give the class, or the speed and motor figures that decide it.' };
+  return { ...classer(commeVelo(m), e), inconnu: false };
+}
 /** Class the bike can be ridden as when a state bars its top setting: a class 3 with a throttle can be set to class 2. */
 export const classeRepli = (m: Modele): Classe | null => (classeModele(m).mixte ? 2 : null);
 /** Watt-hours per mile at the maker's top claimed range (the most favorable figure the maker gives). */

@@ -3,7 +3,7 @@ import { ETATS } from '../../lib/engine/regles';
 import { nb, noms } from '../../lib/blocs';
 import { MODELES, classeModele, nomModele } from '../../lib/engine/modeles';
 
-const sans = () => ETATS.filter((e) => !e.threeClass).map((e) => e.code);
+const sans = () => ETATS.filter((e) => e.threeClass === false).map((e) => e.code);
 const autresW = () => ETATS.filter((e) => e.maxWatts !== null && e.maxWatts !== 750);
 const etiquette = () => nb((e) => e.labelRequired === true);
 
@@ -14,10 +14,10 @@ export default defineGuide({
   en: {
     slug: 'e-bike-classes', nav: 'E-bike classes', card: 'Class 1, 2 or 3 from the speed, the throttle and the motor',
     title: 'E-Bike Classes 2026: Class 1, 2 and 3 Explained (US)',
-    description: 'E-bike classes in the US for 2026: what makes a bike class 1, 2 or 3, the 20 and 28 mph cut-offs, the 750 W ceiling, the label, and which bikes fall outside every class.',
+    description: 'E-bike classes in the US for 2026: what makes a bike class 1, 2 or 3, the 20 and 28 mph cut-offs, the 750 W ceiling, the label, and bikes outside the classes.',
     h1: 'E-bike classes 1, 2 and 3: which one is your bike?',
     intro: () => `E-bike classes come from two questions: does the motor help only while you pedal or also with a throttle, and does it stop helping at 20 or 28 mph. Type your bike’s figures to get its class.`,
-    resume: (h) => `Class 1: the motor helps only while you pedal and stops at 20 mph. Class 2: a throttle can move the bike without pedaling, and the motor still stops at 20 mph. Class 3: the motor helps only while you pedal, up to 28 mph. All three share a motor ceiling, ${h.P.federal.watts} W in the federal definition and in most states, and fully working pedals. ${nb((e) => e.threeClass)} of the ${ETATS.length} jurisdictions on this site use these classes in their vehicle code${sans().length ? `; ${noms(sans())} ${sans().length === 1 ? 'does' : 'do'} not` : ''}. The class is printed on a label that ${etiquette()} states require makers to fix to the frame, with the top assisted speed and the motor’s wattage. A bike that goes past these limits, or can be unlocked to do so, is not an e-bike in the eyes of the law: it becomes a moped or a motor vehicle, with a license, a plate and insurance.`,
+    resume: (h) => `Class 1: the motor helps only while you pedal and stops at 20 mph. Class 2: a throttle can move the bike without pedaling, and the motor still stops at 20 mph. Class 3: the motor helps only while you pedal, up to 28 mph. All three share a motor ceiling, ${h.P.federal.watts} W in the federal definition and in most states, and fully working pedals. ${nb((e) => e.threeClass === true)} of the ${ETATS.length} jurisdictions on this site use these classes in their vehicle code${sans().length ? `; ${noms(sans())} ${sans().length === 1 ? 'does' : 'do'} not` : ''}. The class is printed on a label that ${etiquette()} states require makers to fix to the frame, with the top assisted speed and the motor’s wattage. A bike that goes past these limits, or can be unlocked to do so, is not an e-bike in the eyes of the law: it becomes a moped or a motor vehicle, with a license, a plate and insurance.`,
     faqs: (h) => [
       { q: 'What is the difference between class 2 and class 3?', a: 'The throttle and the top assisted speed. A class 2 has a throttle that moves the bike without pedaling and its motor stops at 20 mph. A class 3 has no throttle in most state definitions and helps you pedal up to 28 mph. Class 3 often carries a minimum age and stays off shared paths unless allowed.' },
       { q: 'Is a 1,000 W e-bike legal?', a: `Not as an e-bike in states that use the federal ${h.P.federal.watts} W ceiling: above it, the bike is treated as a moped or motor vehicle. ${autresW().length ? `${noms(autresW().map((e) => e.code))} ${autresW().length === 1 ? 'sets' : 'set'} a different ceiling in ${autresW().length === 1 ? 'its' : 'their'} definition.` : ''} Peak power printed next to the nominal power does not count: the law looks at the continuous rating.` },

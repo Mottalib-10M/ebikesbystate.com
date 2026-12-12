@@ -32,7 +32,9 @@ describe('verdict', () => {
     expect(v.lignes.find(([l]) => l === 'Driver’s license')?.[1]).toMatch(/not settled/);
   });
   it('a state without classes is flagged', () => expect(verdict({ ...base, threeClass: false }, 2, 35).ton).toBe('attention'));
-  it('no helmet rule at all: unknown, not « not required »', () => expect(casque({ ...base, helmetUnderAge: null, helmetClass3All: null }, 1, 35).requis).toBeNull());
+  it('helmet age not settled by the text: unknown, not « not required »', () => expect(casque({ ...base, helmetUnderAge: null, unverified: ['helmetUnderAge'] }, 1, 35).requis).toBeNull());
+  it('no helmet age in a text that was read: not required', () => expect(casque({ ...base, helmetUnderAge: null, helmetClass3All: false }, 3, 35).requis).toBe(false));
+  it('state not read at all: not confirmed', () => expect(verdict({ ...base, threeClass: null }, 1, 35).reponse).toBe('Not confirmed'));
 });
 
 const aide: Aide = { id: 't', state: 'ZZ', level: 'state', name: 'T', admin: 'A', status: 'open', statusDetail: null, amountStandard: 300, amountIncomeQualified: 1200, amountCargoExtra: 200, incomeRule: null, priceCap: null, pctCap: null, eligibility: [], howItWorks: null, opens: null, closes: null, officialUrl: 'https://x.gov', readOn: '2026-12-12', notes: null, unverified: [] };

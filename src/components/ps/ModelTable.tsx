@@ -12,18 +12,18 @@ import { P } from '../../lib/engine/params';
 import { CLE_ETAT } from './RulesTool';
 import type { Categorie } from '../../lib/guide-types';
 
-interface Props { id: string; lang?: 'en'; categorie?: Categorie; fiches: Record<string, string>; titre: string }
+interface Props { id: string; lang?: 'en'; categorie?: Categorie; triDefaut?: Tri; fiches: Record<string, string>; titre: string }
 const EX = P.exemple.valeurs;
-const usd = (n: number | null) => (n === null ? 'not shown' : n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }));
 type Tri = 'price' | 'weight' | 'battery' | 'range';
+const usd = (n: number | null) => (n === null ? 'not shown' : n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }));
 const TRIS: Array<{ value: Tri; label: string }> = [{ value: 'price', label: 'Lowest price first' }, { value: 'weight', label: 'Lightest first' }, { value: 'battery', label: 'Biggest battery first' }, { value: 'range', label: 'Longest claimed range first' }];
 const cle = (m: Modele, t: Tri) => (t === 'price' ? m.priceUsd ?? 1e9 : t === 'weight' ? m.weightLb ?? 1e9 : t === 'battery' ? -(m.batteryWh ?? 0) : -(m.rangeMaxMi ?? 0));
 
-export default function ModelTable({ id, categorie, fiches, titre }: Props) {
+export default function ModelTable({ id, categorie, triDefaut = 'price', fiches, titre }: Props) {
   const tous = parCategorie(categorie);
   const plafondDefaut = Math.max(EX.prixVelo, Math.min(...tous.map((m) => m.priceUsd ?? 1e9)));
   const [budget, setBudget] = useState<number>(plafondDefaut);
-  const [tri, setTri] = useState<Tri>('price');
+  const [tri, setTri] = useState<Tri>(triDefaut);
   const [etat, setEtat] = useState<string>('');
   const [age, setAge] = useState<number>(EX.age);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
@@ -33,7 +33,7 @@ export default function ModelTable({ id, categorie, fiches, titre }: Props) {
   const dedans = tous.filter((m) => m.priceUsd !== null && m.priceUsd <= budget).sort((a, b) => cle(a, tri) - cle(b, tri));
   const pourVous = (m: Modele) => {
     const c = classeModele(m, e);
-    if (!c.classe) return 'Not an e-bike under the law';
+    if (!c.classe) return c.inconnu ? 'Class not published by the maker: read the frame label' : 'Not an e-bike under the law';
     if (!e) return `Class ${c.classe}${c.mixte ? ' (throttle)' : ''}`;
     const v = verdict(e, c.classe, age);
     return `${v.reponse}${c.mixte ? '; or ride it as class 2' : ''}`;

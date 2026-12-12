@@ -24,7 +24,7 @@ const lignes: Array<[string, string | null]> = [
 <figure class="not-prose mb-6 grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:items-start">
   <div>
     <img src={m.photo.file} alt={m.photo.alt} width={m.photo.width ?? 1000} height={m.photo.height ?? 667} class="h-auto w-full rounded-lg border border-navy-200 bg-navy-50" fetchpriority="high" />
-    <figcaption class="mt-2 text-xs text-navy-700">Photo: {m.photo.author}{m.photo.year ? `, ${m.photo.year}` : ''}, <a href={m.photo.licenseUrl} rel="nofollow noopener" class="underline">{m.photo.license}</a>, <a href={m.photo.sourcePage} rel="nofollow noopener" class="underline">source</a>. Resized only.</figcaption>
+    <figcaption class="mt-2 text-xs text-navy-700">Photo: {m.photo.author}{m.photo.year ? `, ${m.photo.year}` : ''}, <a href={m.photo.licenseUrl} rel="nofollow noopener" class="underline">{m.photo.license}</a>, <a href={m.photo.sourcePage} rel="nofollow noopener" class="underline">source</a>. Resized only.{m.photo.note && <span class="block">{m.photo.note}</span>}</figcaption>
   </div>
   <div>
     <table class="w-full text-sm" data-chrome>

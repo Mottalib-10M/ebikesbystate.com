@@ -19,9 +19,9 @@ const classesHref = has('e-bike-classes') ? route('e-bike-classes', lang) : rout
 const pagesClasses = { c3: has('class-3-e-bike') ? route('class-3-e-bike', lang) : route('home', lang), c2: has('class-2-e-bike') ? route('class-2-e-bike', lang) : route('home', lang), home: route('home', lang) };
 const commuteHref = has('e-bike-vs-car-cost') ? route('e-bike-vs-car-cost', lang) : route('home', lang);
 ---
-{o.kind === 'regles' && <RulesTool client:load lang={lang} id={id} classe={o.classe} etat={o.etat} modele={o.modele} methodHref={methodHref} pagesEtats={pagesEtats} aidesHref={aidesHref} classesHref={classesHref} />}
+{o.kind === 'regles' && <RulesTool client:load lang={lang} id={id} classe={o.classe} etat={o.etat} modele={o.modele} focus={o.focus} methodHref={methodHref} pagesEtats={pagesEtats} aidesHref={aidesHref} classesHref={classesHref} />}
 {o.kind === 'classe' && <ClassTool client:load lang={lang} id={id} pages={pagesClasses} />}
 {o.kind === 'aides' && <RebateTool client:load lang={lang} id={id} etat={o.etat} />}
 {o.kind === 'trajet' && <CommuteTool client:load lang={lang} id={id} aidesHref={aidesHref} methodHref={methodHref} />}
 {o.kind === 'batterie' && <BatteryTool client:load lang={lang} id={id} modele={o.modele} commuteHref={commuteHref} />}
-{o.kind === 'modeles' && <ModelTable client:load lang={lang} id={id} categorie={o.categorie} fiches={fiches} titre={titre} />}
+{o.kind === 'modeles' && <ModelTable client:load lang={lang} id={id} categorie={o.categorie} triDefaut={o.tri} fiches={fiches} titre={titre} />}

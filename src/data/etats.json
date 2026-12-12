@@ -1,1 +1,3411 @@
-[]
+[
+ {
+  "code": "AL",
+  "name": "Alabama",
+  "threeClass": true,
+  "definitionCite": "Ala. Code § 32-1-1.1(16), as amended by Act 2021-134 (HB 99)",
+  "definitionUrl": "https://alaleg.gov/files/pdf/SearchableInstruments/2021RS/PrintFiles/HB99-Enr.pdf",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "Class 3: all operators and passengers (Ala. Code § 32-5A-267(j)). Class 1 and 2: no e-bike-specific rule in § 32-5A-267; the general bicycle helmet law was not read on an official source.",
+  "helmetUnderAge": null,
+  "helmetClass3All": true,
+  "bikePaths": "E-bikes may be ridden where bicycles are allowed, including bicycle and multi-use paths. After notice and a public hearing, a county or municipality may ban class 1/2 on a path for safety reasons and may ban class 3 on bicycle or multi-use paths. Natural-surface non-motorized trails are outside this rule.",
+  "class3OnPaths": "local",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Motor must be LESS than 750 W (statute wording).",
+   "Class 3 must have a speedometer (§ 32-5A-267(k)).",
+   "Act 2021-134 signed March 16, 2021; effective the first day of the third month after approval (Section 4).",
+   "2024 SB 283 (enrolled) re-enacts the same definition in § 32-1-1.1 without changing the classes.",
+   "Bills to require helmets on all classes / set an age 14 floor for class 1-2 (SB 113 of 2022, SB 73 of 2023) were not confirmed as enacted: not counted.",
+   "No 2025-2026 Alabama e-bike reform found (search budget ran out before an exhaustive check)."
+  ],
+  "sources": [
+   {
+    "label": "Alabama HB 99 (2021 RS) enrolled = Act 2021-134 (alaleg.gov)",
+    "url": "https://alaleg.gov/files/pdf/SearchableInstruments/2021RS/PrintFiles/HB99-Enr.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "license",
+     "registration",
+     "insurance",
+     "label",
+     "paths",
+     "class3MinAge",
+     "helmet",
+     "speedometer"
+    ]
+   },
+   {
+    "label": "Alabama SB 283 (2024 RS) enrolled (alaleg.gov)",
+    "url": "https://alaleg.gov/files/pdf/SearchableInstruments/2024RS/SB283-enr.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition"
+    ]
+   }
+  ],
+  "unverified": [
+   "helmetUnderAge",
+   "sidewalks",
+   "minAgeAny"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "AK",
+  "name": "Alaska",
+  "threeClass": false,
+  "definitionCite": null,
+  "definitionUrl": null,
+  "maxWatts": null,
+  "class1Mph": null,
+  "class2Mph": null,
+  "class3Mph": null,
+  "licenseRequired": null,
+  "registrationRequired": null,
+  "insuranceRequired": null,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": null,
+  "helmetUnderAge": null,
+  "helmetClass3All": null,
+  "bikePaths": null,
+  "class3OnPaths": null,
+  "sidewalks": null,
+  "labelRequired": null,
+  "notes": [
+   "No statewide e-bike definition in traffic law. AS 28.90.990(a)(22) defines 'motor-driven cycle' as a motorcycle, motor scooter, motorized bicycle or similar conveyance with an engine of 50 cc or less; 13 AAC 40.010 defines 'bicycle' as propelled exclusively by human power. How an e-bike is classified on public roads is not settled by these texts.",
+   "HB 8 (33rd Legislature) would have made e-bikes bicycles with three classes and a 750 W cap; it passed House 39-1 and Senate 18-1 but was VETOED by the Governor on 2023-07-20 (akleg.gov bill history).",
+   "Alaska State Parks only: 11 AAC 12.990(15) defines electric bicycle (< 750 W) with class 1 (< 500 W, pedal assist to 20 mph), class 2 (20 mph) and class 3 (28 mph). Applies to state park units, not to roads.",
+   "Anchorage reportedly has its own municipal e-bike rules (not read on an official source).",
+   "No 2025-2026 statewide e-bike law found on akleg.gov (34th Legislature HB 8 is an unrelated holidays bill)."
+  ],
+  "sources": [
+   {
+    "label": "Alaska Statutes AS 28.90.990 (akleg.gov)",
+    "url": "https://www.akleg.gov/basis/statutes.asp?media=print&secStart=28.90.990&secEnd=28.90.990",
+    "readOn": "2026-12-12",
+    "facts": [
+     "motor-driven cycle definition"
+    ]
+   },
+   {
+    "label": "13 AAC 40.010 definitions (akleg.gov)",
+    "url": "https://www.akleg.gov/basis/aac.asp?media=print&secStart=13.40.010&secEnd=13.40.010",
+    "readOn": "2026-12-12",
+    "facts": [
+     "bicycle definition"
+    ]
+   },
+   {
+    "label": "11 AAC 12.990 state parks definitions (akleg.gov)",
+    "url": "https://www.akleg.gov/basis/aac.asp?media=print&secStart=11.12.990&secEnd=11.12.990",
+    "readOn": "2026-12-12",
+    "facts": [
+     "state parks e-bike classes"
+    ]
+   },
+   {
+    "label": "HB 8, 33rd Legislature, bill history (akleg.gov)",
+    "url": "https://www.akleg.gov/basis/Bill/Detail/33?Root=HB%20%208",
+    "readOn": "2026-12-12",
+    "facts": [
+     "veto 2023"
+    ]
+   }
+  ],
+  "unverified": [
+   "definition",
+   "maxWatts",
+   "class1Mph",
+   "class2Mph",
+   "class3Mph",
+   "licenseRequired",
+   "registrationRequired",
+   "insuranceRequired",
+   "class3MinAge",
+   "minAgeAny",
+   "helmet",
+   "helmetUnderAge",
+   "helmetClass3All",
+   "bikePaths",
+   "class3OnPaths",
+   "sidewalks",
+   "labelRequired"
+  ],
+  "autreRegime": "Alaska has no statewide e-bike law: a 2023 bill creating the three classes was vetoed, and the classes exist only in the State Parks rules. On roads, how an e-bike is treated is not settled by the texts we read."
+ },
+ {
+  "code": "AZ",
+  "name": "Arizona",
+  "threeClass": true,
+  "definitionCite": "A.R.S. § 28-101(29)",
+  "definitionUrl": "https://www.azleg.gov/ars/28/00101.htm",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": "A.R.S. § 28-819 contains no helmet rule for e-bikes; no statewide helmet rule was verified. Some cities set their own (not read).",
+  "helmetUnderAge": null,
+  "helmetClass3All": null,
+  "bikePaths": "Class 1 and 2 may use bicycle and multiuse paths; the local authority or state agency may prohibit them. Class 3 not allowed on bicycle or multiuse paths unless within or adjacent to a highway/roadway or the path authority allows it.",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Motor must be LESS than 750 W; the definition covers bicycles and tricycles.",
+   "E-bikes are exempt from title, registration, vehicle license tax, driver license and insurance provisions (§ 28-819(B)).",
+   "Local authorities may regulate e-bikes (§ 28-819(A)): city rules on age/helmets exist (e.g. Chandler, Scottsdale) but were not read on official pages here.",
+   "Label required on bikes from January 1, 2019 (§ 28-819(C)).",
+   "2025-2026 Arizona reform not checked: search budget exhausted."
+  ],
+  "sources": [
+   {
+    "label": "A.R.S. § 28-101 definitions (azleg.gov)",
+    "url": "https://www.azleg.gov/ars/28/00101.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "A.R.S. § 28-819 electric bicycles (azleg.gov)",
+    "url": "https://www.azleg.gov/ars/28/00819.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "license",
+     "registration",
+     "insurance",
+     "label",
+     "paths",
+     "helmet"
+    ]
+   }
+  ],
+  "unverified": [
+   "helmetUnderAge",
+   "helmetClass3All",
+   "sidewalks",
+   "class3MinAge",
+   "minAgeAny"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "AR",
+  "name": "Arkansas",
+  "threeClass": true,
+  "definitionCite": "Ark. Code § 27-51-1702 (Act 956 of 2017)",
+  "definitionUrl": "https://www.arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2017R%2FPublic%2F&file=956.pdf&ddBienniumSession=2017%2F2017R",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "Class 3: operators and passengers under 21 must wear a helmet meeting 16 C.F.R. part 1203 (§ 27-51-1706(b)). Class 1 and 2: no rule in the Electric Bicycle Act.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "Class 1 and 2 allowed on bicycle and multi-use paths where bicycles are permitted; the local authority may prohibit them. Class 3 not allowed unless the path is within or adjacent to a highway/roadway or the local authority permits.",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Motor must be LESS than 750 W.",
+   "An electric bicycle is not a motor vehicle and is exempt from insurance, licensing, registration, operator's licenses and titles (§ 27-51-1703).",
+   "Class 3 under-16 riders may be passengers on a bike designed for passengers; class 3 needs a speedometer.",
+   "Act 956 approved 2017-04-07; label required from January 1, 2018.",
+   "No 2025 amendment to the Electric Bicycle Act found on arkleg.gov (checked via search, not exhaustive)."
+  ],
+  "sources": [
+   {
+    "label": "Arkansas Act 956 of 2017 (HB 2185), Electric Bicycle Act (arkleg.state.ar.us)",
+    "url": "https://www.arkleg.state.ar.us/Acts/FTPDocument?path=%2FACTS%2F2017R%2FPublic%2F&file=956.pdf&ddBienniumSession=2017%2F2017R",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "license",
+     "registration",
+     "insurance",
+     "label",
+     "paths",
+     "class3MinAge",
+     "helmet"
+    ]
+   }
+  ],
+  "unverified": [
+   "helmetUnderAge",
+   "sidewalks",
+   "minAgeAny"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "CA",
+  "name": "California",
+  "threeClass": true,
+  "definitionCite": "Cal. Veh. Code § 312.5",
+  "definitionUrl": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "Class 3: all riders and passengers (VC § 21213(b)). Class 1 and 2: under 18 (general bicycle helmet law, VC § 21212(a)).",
+  "helmetUnderAge": 18,
+  "helmetClass3All": true,
+  "bikePaths": "No statewide class 3 ban on bike paths since AB 1909 (2022). Local authorities may ban e-bikes or any class on equestrian, hiking or recreational trails; State Parks may ban them on its paths (VC § 21207.5). Local authorities may regulate bicycle operation on bicycle facilities (VC § 21206).",
+  "class3OnPaths": "local",
+  "sidewalks": "Local authorities may regulate bicycle operation on pedestrian facilities (VC § 21206). AB 2346 (2026) adds a 10 mph prima facie speed limit on sidewalks.",
+  "labelRequired": true,
+  "notes": [
+   "Motor may not EXCEED 750 W (≤ 750 W). Class 1 and 3 may have a walk mode up to 3.7 mph (SB 1271, effective 2025-01-01).",
+   "VC § 24016(b): no financial responsibility, driver's license, registration or plate requirement; an e-bike is not a motor vehicle. AB 545 (2025) bans selling products/apps that make an e-bike exceed the definition (effective 2026-01-01).",
+   "AB 544 (2025, effective 2026-01-01): rear red reflector or red light required at all hours; CHP online e-bike course can clear a minor's helmet citation.",
+   "AB 875 (2025, effective 2026-01-01): police may impound an out-of-definition electric 'e-moto' ridden without a license, or a class 3 ridden by someone under 16.",
+   "SB 1271 (2024): e-bike batteries/chargers must be certified by an accredited lab from 2026-01-01; rentals from 2028-01-01.",
+   "SB 1167 (approved 2026-09-30): rewrites § 312.5(c) to bar selling/labeling as 'e-bike' anything over 750 W, over 20 mph on motor alone, assisting above 28 mph, modifiable to do so, without pedals, or any moped/motor-driven cycle/e-moto; labels must add brand and maker; classification labels may only be sold/installed by physical retailers or repair shops. Effective 2027-01-01 (regular statute), some parts operative 2028-01-01.",
+   "AB 2346 (approved 2026-09-30): class 2 e-bikes sold from 2029-01-01 need a speedometer; all e-bikes sold from 2029-01-01 need front and rear lamps; local authorities may set 10/15/20 mph limits on bike paths and multiuse trails; 10 mph prima facie limit on sidewalks.",
+   "AB 1569 (approved 2026-08-27): state e-bike safety and training program for grades 7-12 by 2028-03-01.",
+   "A 2026 law lets San Mateo County cities bar under-12s from class 1/2 e-bikes (reported in press, bill text not read)."
+  ],
+  "sources": [
+   {
+    "label": "Cal. Veh. Code § 312.5 (leginfo.legislature.ca.gov)",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=312.5",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "label"
+    ]
+   },
+   {
+    "label": "Cal. Veh. Code § 21213 (leginfo.legislature.ca.gov)",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21213",
+    "readOn": "2026-12-12",
+    "facts": [
+     "class3MinAge",
+     "helmet"
+    ]
+   },
+   {
+    "label": "Cal. Veh. Code § 21212 (leginfo.legislature.ca.gov)",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21212",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmetUnderAge"
+    ]
+   },
+   {
+    "label": "Cal. Veh. Code § 21207.5 (leginfo.legislature.ca.gov)",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21207.5",
+    "readOn": "2026-12-12",
+    "facts": [
+     "paths"
+    ]
+   },
+   {
+    "label": "Cal. Veh. Code § 21206 (leginfo.legislature.ca.gov)",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=21206",
+    "readOn": "2026-12-12",
+    "facts": [
+     "paths",
+     "sidewalks"
+    ]
+   },
+   {
+    "label": "Cal. Veh. Code § 24016 (leginfo.legislature.ca.gov)",
+    "url": "https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=24016",
+    "readOn": "2026-12-12",
+    "facts": [
+     "license",
+     "registration",
+     "insurance",
+     "tampering"
+    ]
+   },
+   {
+    "label": "CHP: new laws taking effect in 2026 (chp.ca.gov)",
+    "url": "https://www.chp.ca.gov/news-alerts/news-list/new-year-new-laws--chp-highlights-public-safety-laws-taking-effect-in-2026",
+    "readOn": "2026-12-12",
+    "facts": [
+     "AB 544",
+     "AB 875",
+     "SB 1271"
+    ]
+   },
+   {
+    "label": "SB 1167 (2025-2026), chaptered (leginfo.legislature.ca.gov)",
+    "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB1167",
+    "readOn": "2026-12-12",
+    "facts": [
+     "2026 reform"
+    ]
+   },
+   {
+    "label": "AB 2346 (2025-2026), chaptered (leginfo.legislature.ca.gov)",
+    "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB2346",
+    "readOn": "2026-12-12",
+    "facts": [
+     "2026 reform",
+     "sidewalks"
+    ]
+   },
+   {
+    "label": "AB 1569 (2025-2026), chaptered (leginfo.legislature.ca.gov)",
+    "url": "https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1569",
+    "readOn": "2026-12-12",
+    "facts": [
+     "2026 reform"
+    ]
+   }
+  ],
+  "unverified": [
+   "minAgeAny"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "CO",
+  "name": "Colorado",
+  "threeClass": true,
+  "definitionCite": "C.R.S. § 42-1-102(28.5)",
+  "definitionUrl": "https://leg.colorado.gov/bill_files/40757/download",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": null,
+  "registrationRequired": false,
+  "insuranceRequired": null,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "Class 3: riders and passengers under 18 must wear a CPSC/ASTM bicycle helmet (C.R.S. § 42-4-1412(15)(b)). No class 1/2 rule in the e-bike statute.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "Class 1 and 2 may ride on bike or pedestrian paths where bicycles may travel; a local authority may prohibit them. Class 3 not allowed on a bike or pedestrian path unless the path is within a street or highway or the local authority permits it (C.R.S. § 42-4-1412(14)).",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Motor not exceeding 750 W (≤ 750 W); two or three wheels.",
+   "E-bikes are excluded from the definition of 'motor vehicle' (§ 42-1-102(58)) and exempt from registration (§ 42-3-103(1)(b)(I)); license and insurance exemptions not read as explicit text.",
+   "Under-16s may ride a class 3 only as a passenger on a bike designed for passengers.",
+   "HB25-1197 (signed 2025-05-28, effective 2025-08-06, ch. 279): modified or easily reconfigurable vehicles are not e-bikes; new 'multiple mode' e-bike category; from 2027-01-01 the label must show the highest class or each class a multi-mode bike can run in; ban on false 'e-bike' labelling and disclosure duty (deceptive trade practice); sellers must disclose watts, top speed, class and the under-16 class 3 ban; lithium-ion batteries must be certified (UL 2849 / EN 15194).",
+   "Class 3 must have a speedometer (§ 42-4-221(10)(c))."
+  ],
+  "sources": [
+   {
+    "label": "HB25-1197 signed act (leg.colorado.gov)",
+    "url": "https://leg.colorado.gov/bill_files/40757/download",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "label",
+     "2025 reform"
+    ]
+   },
+   {
+    "label": "HB25-1197 bill page (leg.colorado.gov)",
+    "url": "https://leg.colorado.gov/bills/hb25-1197",
+    "readOn": "2026-12-12",
+    "facts": [
+     "2025 reform dates"
+    ]
+   },
+   {
+    "label": "HB17-1151 signed act (leg.colorado.gov)",
+    "url": "https://leg.colorado.gov/bill_files/70671/download",
+    "readOn": "2026-12-12",
+    "facts": [
+     "registration",
+     "paths",
+     "class3MinAge",
+     "helmet",
+     "label",
+     "motor vehicle exclusion"
+    ]
+   }
+  ],
+  "unverified": [
+   "licenseRequired",
+   "insuranceRequired",
+   "helmetUnderAge",
+   "sidewalks",
+   "minAgeAny"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "CT",
+  "name": "Connecticut",
+  "threeClass": true,
+  "definitionCite": "Conn. Gen. Stat. § 14-1(31) (classes § 14-1(13)-(15))",
+  "definitionUrl": "https://www.cga.ct.gov/2026/sup/chap_246.htm",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": null,
+  "registrationRequired": null,
+  "insuranceRequired": null,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "All ages, all classes: no person may ride or be a passenger on an electric bicycle without a helmet meeting ANSI, CPSC, ASTM or Snell standards (§ 14-289k(f)).",
+  "helmetUnderAge": null,
+  "helmetClass3All": true,
+  "bikePaths": "Class 3 may not be ridden on any bicycle or multiuse trail or path. Class 2 not allowed on natural-surface non-motorized trails unless a local ordinance permits. Otherwise e-bikes may go where bicycles may, unless a local ordinance prohibits (§ 14-289k(b)-(d)).",
+  "class3OnPaths": "no",
+  "sidewalks": "Allowed unless prohibited by town/city/borough ordinance or State Traffic Administration regulation; must yield to pedestrians and give an audible signal before passing (§ 14-286(a)).",
+  "labelRequired": true,
+  "notes": [
+   "Motor must be FEWER than 750 W; dirt bikes and ATVs are not e-bikes.",
+   "Helmet required for every rider of every class: stricter than the model law.",
+   "E-bikes are excluded from the definition of 'motor vehicle' (§ 14-1(60)); explicit license/registration/insurance exemptions not read.",
+   "Public Act 25-159 (effective 2025-10-01): class 1 removed from the natural-surface trail restriction (now class 2 only); violations of § 14-289k are infractions; ban on modifying an e-bike out of its class without relabelling, fines $100-$300; new § 14-289n: throttle vehicles able to exceed 20 mph on motor alone, or built/modifiable to exceed the definition, are not e-bikes and sellers must give a written 'not an electric bicycle' statement.",
+   "Text read in the 2026 Supplement (revised to January 1, 2026)."
+  ],
+  "sources": [
+   {
+    "label": "Conn. Gen. Stat. ch. 246, § 14-1, 2026 Supplement (cga.ct.gov)",
+    "url": "https://www.cga.ct.gov/2026/sup/chap_246.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "motor vehicle exclusion"
+    ]
+   },
+   {
+    "label": "Conn. Gen. Stat. ch. 248, §§ 14-286, 14-289k, 14-289l, 14-289n, 2026 Supplement (cga.ct.gov)",
+    "url": "https://www.cga.ct.gov/2026/sup/chap_248.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmet",
+     "class3MinAge",
+     "paths",
+     "sidewalks",
+     "label",
+     "2025 reform"
+    ]
+   }
+  ],
+  "unverified": [
+   "licenseRequired",
+   "registrationRequired",
+   "insuranceRequired",
+   "minAgeAny"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "DE",
+  "name": "Delaware",
+  "threeClass": true,
+  "definitionCite": "21 Del. C. § 101(18)",
+  "definitionUrl": "https://delcode.delaware.gov/title21/c001/index.html",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "Class 3: all operators and passengers (§ 4198P(i)). Class 1 and 2: under 18 (general bicycle helmet law, § 4198K(a)).",
+  "helmetUnderAge": 18,
+  "helmetClass3All": true,
+  "bikePaths": "E-bikes (all classes) may be ridden anywhere bicycles are allowed, including bicycle and multi-use paths. A local authority or state agency may prohibit operation on a path after notice and public hearing for safety or legal reasons, and may ban e-bikes on natural-surface non-motorized trails.",
+  "class3OnPaths": "yes",
+  "sidewalks": "Not allowed on sidewalks (including those open to bicycles) while using the electric motor (§ 4198P(g)(3)).",
+  "labelRequired": true,
+  "notes": [
+   "Motor less than or equal to 750 W; two or three wheels; seat required. Class 3 cut-off is 'no less than 20 and no more than 28 mph'.",
+   "Exempt from financial responsibility/insurance, driver's licenses, registration, titles and plates (§ 4198P(b)).",
+   "Class 3 needs a speedometer; under-16s may ride as passengers on a class 3 designed for passengers.",
+   "Current e-bike regime from HB 19 (83 Del. Laws c. 505, signed 2022-10-26); label required from January 1, 2023.",
+   "2026: HS 1 for HB 439 'Truth in E-Bike Marketing Act' (85 Del. Laws c. 532, signed and effective 2026-09-24): bans advertising electric mopeds/motorcycles as 'electric bicycle' or 'e-bike', requires written disclosure of class, power and registration/licence/insurance duties, bars mopeds from paths, bike lanes and sidewalks, and flags e-bike/moped crashes on the state crash website."
+  ],
+  "sources": [
+   {
+    "label": "21 Del. C. ch. 1, § 101 (delcode.delaware.gov)",
+    "url": "https://delcode.delaware.gov/title21/c001/index.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "21 Del. C. ch. 41, subch. XII, §§ 4198K, 4198P (delcode.delaware.gov)",
+    "url": "https://delcode.delaware.gov/title21/c041/sc12/index.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "license",
+     "registration",
+     "insurance",
+     "label",
+     "paths",
+     "sidewalks",
+     "class3MinAge",
+     "helmet"
+    ]
+   },
+   {
+    "label": "DelDOT, Biking in Delaware: e-bikes (deldot.gov)",
+    "url": "https://deldot.gov/Programs/bike/biking_in_delaware/index.shtml?dc=ebikes",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "sidewalks"
+    ]
+   },
+   {
+    "label": "HS 1 for HB 439, 153rd General Assembly (legis.delaware.gov)",
+    "url": "https://legis.delaware.gov/BillDetail/143560",
+    "readOn": "2026-12-12",
+    "facts": [
+     "2026 reform"
+    ]
+   }
+  ],
+  "unverified": [
+   "minAgeAny"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "DC",
+  "name": "District of Columbia",
+  "threeClass": false,
+  "definitionCite": "D.C. Code § 50-2201.02(11A) ('motorized bicycle')",
+  "definitionUrl": "https://code.dccouncil.gov/us/dc/council/code/sections/50-2201.02",
+  "maxWatts": null,
+  "class1Mph": null,
+  "class2Mph": null,
+  "class3Mph": null,
+  "licenseRequired": false,
+  "registrationRequired": null,
+  "insuranceRequired": false,
+  "class3MinAge": null,
+  "minAgeAny": 16,
+  "helmet": "Under 16: helmet required on bicycles (D.C. Code § 50-1605, definitions § 50-1609). DDOT: riders over 16 are not required to wear one.",
+  "helmetUnderAge": 16,
+  "helmetClass3All": null,
+  "bikePaths": null,
+  "class3OnPaths": null,
+  "sidewalks": "Allowed except in the Central Business District; yield to pedestrians and give an audible signal (DDOT E-Bike Guide).",
+  "labelRequired": null,
+  "notes": [
+   "The D.C. Code does not use classes 1/2/3: an e-bike is a 'motorized bicycle' = 2 or 3 wheels of at least 16 inches, post-mounted seat, fully operative pedals, and a motor unable to propel it above 20 mph on level ground. No wattage in the Code definition.",
+   "DDOT's E-Bike Guide states a legal e-bike in DC has a motor under 750 W, max 20 mph on motor alone, weighs no more than 100 lbs and has operable pedals; this goes beyond the Code text read (no wattage or weight in § 50-2201.02).",
+   "Motorized bicycles are excluded from 'motor vehicle' (§ 50-2201.02(11)). DDOT: no license or insurance needed; minimum age 16.",
+   "Class 3-type bikes (28 mph assist) do not fit the 20 mph motorized-bicycle definition: status not settled by the texts read.",
+   "Code read as current through 2026-11-09; no 2025-2026 e-bike reform seen."
+  ],
+  "sources": [
+   {
+    "label": "D.C. Code § 50-2201.02 definitions (code.dccouncil.gov)",
+    "url": "https://code.dccouncil.gov/us/dc/council/code/sections/50-2201.02",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "motor vehicle exclusion"
+    ]
+   },
+   {
+    "label": "D.C. Code § 50-1609 helmet definitions (code.dccouncil.gov)",
+    "url": "https://code.dccouncil.gov/us/dc/council/code/sections/50-1609",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmetUnderAge"
+    ]
+   },
+   {
+    "label": "DDOT, District of Columbia E-Bike Guide (ddot.dc.gov)",
+    "url": "https://ddot.dc.gov/sites/default/files/dc/sites/ddot/E-Bike%20Guide_FINAL.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "license",
+     "insurance",
+     "minAgeAny",
+     "helmet",
+     "sidewalks"
+    ]
+   },
+   {
+    "label": "DDOT, Bicycle laws (ddot.dc.gov)",
+    "url": "https://ddot.dc.gov/page/bicycle-laws",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmetUnderAge"
+    ]
+   }
+  ],
+  "unverified": [
+   "maxWatts",
+   "registrationRequired",
+   "bikePaths",
+   "class3OnPaths",
+   "labelRequired",
+   "helmetClass3All"
+  ],
+  "autreRegime": "The District has no classes: an e-bike is a “motorized bicycle” whose motor cannot push it past 20 mph, so a 28 mph bike does not fit the definition."
+ },
+ {
+  "code": "FL",
+  "name": "Florida",
+  "threeClass": true,
+  "definitionCite": "Fla. Stat. § 316.003(23)",
+  "definitionUrl": "https://www.flsenate.gov/Laws/Statutes/2025/316.003",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": "Under 16: bicycle helmet required for riders and passengers (§ 316.2065(3)(d)), which applies to e-bikes as they carry the duties of bicycles (§ 316.20655(1)). No class 3-specific rule.",
+  "helmetUnderAge": 16,
+  "helmetClass3All": false,
+  "bikePaths": "E-bikes may be ridden where bicycles are allowed, including bicycle or multiuse paths (§ 316.20655(7)). A municipality, county or state agency may restrict or prohibit e-bikes on paths and trail networks, and on beaches and dunes.",
+  "class3OnPaths": "yes",
+  "sidewalks": "Local governments may adopt ordinances on e-bike operation on sidewalks (§ 316.20655(1)); otherwise bicycle sidewalk rules apply: yield to pedestrians, audible signal before passing (§ 316.2065(10)).",
+  "labelRequired": true,
+  "notes": [
+   "Motor must be LESS than 750 W; bicycle or tricycle with a seat.",
+   "2025: ch. 2025-149 (CS/SB 462, approved 2025-06-19, effective 2025-07-01) lets local governments set minimum ages for e-bikes, require a government photo ID while riding, and offer e-bike training (§ 316.20655(8)-(9)). Check city/county ordinances.",
+   "2026: CS/SB 382 (10 mph cap on sidewalks near pedestrians, yield/audible signal on shared paths, micromobility task force) was VETOED on 2026-06-25: not law.",
+   "Label required from January 1, 2021; tampering without relabelling prohibited."
+  ],
+  "sources": [
+   {
+    "label": "Fla. Stat. § 316.003 (2025) (flsenate.gov)",
+    "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.003",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "Fla. Stat. § 316.20655 (2025) (flsenate.gov)",
+    "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.20655",
+    "readOn": "2026-12-12",
+    "facts": [
+     "license",
+     "registration",
+     "insurance",
+     "label",
+     "paths",
+     "sidewalks",
+     "local age rules"
+    ]
+   },
+   {
+    "label": "Fla. Stat. § 316.2065 (2025) (flsenate.gov)",
+    "url": "https://www.flsenate.gov/Laws/Statutes/2025/316.2065",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmet",
+     "sidewalks"
+    ]
+   },
+   {
+    "label": "Laws of Florida ch. 2025-149 (laws.flrules.org)",
+    "url": "https://laws.flrules.org/2025/149",
+    "readOn": "2026-12-12",
+    "facts": [
+     "2025 reform"
+    ]
+   },
+   {
+    "label": "CS/SB 382 (2026) bill history (flsenate.gov)",
+    "url": "https://www.flsenate.gov/Session/Bill/2026/382",
+    "readOn": "2026-12-12",
+    "facts": [
+     "2026 veto"
+    ]
+   }
+  ],
+  "unverified": [],
+  "autreRegime": null
+ },
+ {
+  "code": "GA",
+  "name": "Georgia",
+  "threeClass": true,
+  "definitionCite": "O.C.G.A. § 40-1-1(15.3); classes § 40-6-300",
+  "definitionUrl": "https://gov.georgia.gov/document/signed-legislation/hb-454pdf/download",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 15,
+  "minAgeAny": null,
+  "helmet": "Class III: every operator and passenger (O.C.G.A. § 40-6-303(c)). No class I/II rule in the e-bike part; the general bicycle helmet law was not read on an official source.",
+  "helmetUnderAge": null,
+  "helmetClass3All": true,
+  "bikePaths": "Class I and II may use any bicycle or shared use path where bicycles are allowed; a local authority or state agency may prohibit them. Class III not allowed on such paths unless within or adjacent to a highway or permitted by the path authority. Natural-surface non-motorized trails are regulated by their manager.",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Georgia uses 'electric assisted bicycle' and Roman numerals (class I, II, III). Motor 'not more than 750 watts' (≤ 750 W) per DPS.",
+   "Georgia DPS chart (07/2024): no registration (O.C.G.A. § 40-2-20(b)(6)), no insurance, no age or license for class I/II, class III riders must be 15 or older but need no license.",
+   "Class III must have a speedometer; label required on bikes made from January 1, 2020 (HB 454, 2019).",
+   "Caveat: the HB 454 PDF loses strike-through formatting, so the struck/kept wording of § 40-1-1(15.3) and § 40-6-351 was cross-checked against the DPS chart.",
+   "2025-2026 Georgia reform not checked exhaustively (search budget exhausted)."
+  ],
+  "sources": [
+   {
+    "label": "Georgia HB 454 (2019), as passed, signed legislation (gov.georgia.gov)",
+    "url": "https://gov.georgia.gov/document/signed-legislation/hb-454pdf/download",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "label",
+     "paths",
+     "class3MinAge",
+     "helmet",
+     "license"
+    ]
+   },
+   {
+    "label": "Georgia DPS-34 Low-speed & small vehicles chart, 07/2024 (dps.georgia.gov)",
+    "url": "https://dps.georgia.gov/document/document/dps-34-low-speed-vehicles-trifold-july-2024/download",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "license",
+     "registration",
+     "insurance",
+     "class3MinAge"
+    ]
+   }
+  ],
+  "unverified": [
+   "helmetUnderAge",
+   "sidewalks",
+   "minAgeAny"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "HI",
+  "name": "Hawaii",
+  "threeClass": true,
+  "definitionCite": "Haw. Rev. Stat. § 291C-1, as amended by Act 259 (2026) (HB 2021 CD1)",
+  "definitionUrl": "https://data.capitol.hawaii.gov/sessions/session2026/bills/HB2021_CD1_.pdf",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": null,
+  "registrationRequired": true,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "Under 18: bicycle helmet required on a bicycle (HRS § 291C-150(a), age raised from 16 to 18 by Act 259); 'bicycle' in HRS § 291C-1 now includes an electric bicycle. No all-ages class 3 rule found.",
+  "helmetUnderAge": 18,
+  "helmetClass3All": null,
+  "bikePaths": "Counties may, by ordinance, post bicycle lanes and bicycle paths to keep motor-equipped bicycles off them (HRS § 291C-145(g)). High-speed electric devices (> 750 W or > 28 mph) are banned from roads, bike lanes, paths and sidewalks.",
+  "class3OnPaths": "local",
+  "sidewalks": "Class 1, 2 and 3 e-bikes may ride on sidewalks at no more than 10 mph, except in business districts or where a county ordinance prohibits; counties may add restrictions (HRS § 291C-145(g)).",
+  "labelRequired": true,
+  "notes": [
+   "Act 259 (HB 2021 HD2 SD2 CD1), signed 2026-07-15 and effective on approval: replaces 'low-speed electric bicycle' with 'electric bicycle' (motor no more than 750 W, ≤ 750 W) and adds class 1/2/3 definitions; class 3 must have a speedometer.",
+   "Age: no one under 16 may operate a class 2 OR class 3 e-bike unless under direct supervision of a parent, guardian or adult 18+ physically present (HRS § 291C-143.5).",
+   "Registration: e-bikes must be registered with a permanent $30 fee; riding an unregistered e-bike on a public roadway, sidewalk or bicycle facility may lead to citation or temporary impoundment (HRS § 249-14(b)).",
+   "No insurance required for a road-legal, classified e-bike. New safe-riding rules: all wheels on the ground, no wheelies/stunts, no standing on the seat.",
+   "Labels (class, top assisted speed, wattage) required; sellers must post signage and give buyers a booklet on state e-bike laws. HDOT will adopt implementing rules."
+  ],
+  "sources": [
+   {
+    "label": "Hawaii HB 2021 CD1 (2026) = Act 259 (data.capitol.hawaii.gov)",
+    "url": "https://data.capitol.hawaii.gov/sessions/session2026/bills/HB2021_CD1_.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "registration",
+     "insurance",
+     "label",
+     "paths",
+     "sidewalks",
+     "class3MinAge",
+     "helmet"
+    ]
+   },
+   {
+    "label": "HDOT: New law enacted to improve electric bicycle safety, 2026-07-16 (hidot.hawaii.gov)",
+    "url": "https://hidot.hawaii.gov/blog/2026/07/16/new-law-enacted-to-improve-electric-bicycle-safety/",
+    "readOn": "2026-12-12",
+    "facts": [
+     "2026 reform",
+     "effective date"
+    ]
+   }
+  ],
+  "unverified": [
+   "licenseRequired",
+   "helmetClass3All",
+   "minAgeAny"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "ID",
+  "name": "Idaho",
+  "threeClass": null,
+  "definitionCite": "Idaho Code § 49-106 (not read)",
+  "definitionUrl": "https://legislature.idaho.gov/statutesrules/idstat/title49/t49ch1/sect49-106/",
+  "maxWatts": null,
+  "class1Mph": null,
+  "class2Mph": null,
+  "class3Mph": null,
+  "licenseRequired": null,
+  "registrationRequired": null,
+  "insuranceRequired": null,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": null,
+  "helmetUnderAge": null,
+  "helmetClass3All": null,
+  "bikePaths": null,
+  "class3OnPaths": null,
+  "sidewalks": null,
+  "labelRequired": null,
+  "notes": [
+   "legislature.idaho.gov did not answer (connection timeouts via curl, crawl4ai and WebFetch) on 2026-12-12: no official text read, every field left null.",
+   "To check: Idaho Code §§ 49-106 (definition), 49-725/49-726/49-728 (e-bike rules), 2019 HB 76 (e-bike law), and 2026 bills H 880 (e-bike definition / e-moto exclusion) and H 500 (due care) whose enactment was not verified."
+  ],
+  "sources": [],
+  "unverified": [
+   "threeClass",
+   "definition",
+   "maxWatts",
+   "class1Mph",
+   "class2Mph",
+   "class3Mph",
+   "licenseRequired",
+   "registrationRequired",
+   "insuranceRequired",
+   "class3MinAge",
+   "minAgeAny",
+   "helmet",
+   "helmetUnderAge",
+   "helmetClass3All",
+   "bikePaths",
+   "class3OnPaths",
+   "sidewalks",
+   "labelRequired"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "IL",
+  "name": "Illinois",
+  "threeClass": true,
+  "definitionCite": "625 ILCS 5/1-140.10",
+  "definitionUrl": "https://ilga.gov/legislation/ilcs/documents/062500050K1-140.10.htm",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "No statewide e-bike helmet requirement in 625 ILCS 5/11-1517 (as amended by P.A. 104-0854). Local ordinances may differ.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "Allowed on bicycle paths unless the State agency, municipality, county or local authority with jurisdiction bans e-bikes or a specific class; from 2027-01-01 park, forest preserve, conservation and transit districts may also regulate them by ordinance (11-1517(f)).",
+  "class3OnPaths": "yes",
+  "sidewalks": "Prohibited statewide (625 ILCS 5/11-1517(g)).",
+  "labelRequired": true,
+  "notes": [
+   "Strict definition: less than 750 W (\"less than 750 watts\").",
+   "P.A. 104-0854 (SB 3484, effective 2027-01-01): new minimum age 15 for class 1 and class 2 (minAgeAny applies from 2027-01-01; until 2026-12-31 no minimum for class 1/2); class 3 stays 16.",
+   "P.A. 104-0854 (from 2027-01-01): an operator under 18 may not carry a passenger unless the passenger is a sibling, stepsibling, child or stepchild; any electric bicycle that is not a low-speed electric bicycle is a motor driven cycle; local governments (including home rule units) may not regulate low-speed e-bikes except as the section authorizes.",
+   "Class 3 must have a speedometer in mph.",
+   "No license/registration/insurance: low-speed e-bikes are excluded from the definition of motor vehicle (625 ILCS 5/1-146) and are not mopeds or motor driven cycles (1-140.10)."
+  ],
+  "sources": [
+   {
+    "label": "625 ILCS 5/1-140.10 and 5/11-1517 (ilga.gov), read via Wayback Machine copy of 2025-03/04 because ilga.gov did not answer from this network (archived copy)",
+    "url": "https://web.archive.org/web/20250301/https://ilga.gov/legislation/ilcs/documents/062500050K11-1517.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "label",
+     "class3MinAge",
+     "sidewalks",
+     "bikePaths"
+    ]
+   },
+   {
+    "label": "Public Act 104-0854 (SB 3484), full text (ilga.gov), read via Wayback Machine copy of 2026-09-06 (archived copy)",
+    "url": "https://web.archive.org/web/20260906/https://www.ilga.gov/documents/legislation/PublicActs/104/104-0854.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "minAgeAny",
+     "passengers",
+     "motor vehicle exclusion",
+     "effective 2027-01-01",
+     "local preemption"
+    ]
+   }
+  ],
+  "unverified": [
+   "helmetUnderAge"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "IN",
+  "name": "Indiana",
+  "threeClass": true,
+  "definitionCite": "Ind. Code § 9-13-2-49.2 (classes: §§ 9-13-2-26.6 to 26.8)",
+  "definitionUrl": "https://iga.in.gov/ic/2026/Title_9.html#9-13-2-49.2",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 15,
+  "minAgeAny": null,
+  "helmet": "Class 3: operators and passengers under 18. No statewide helmet rule for class 1 and 2.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "Class 1 and 2 allowed on any bicycle or multipurpose path where bicycles are permitted unless a statute, rule or local ordinance says otherwise; class 3 not allowed unless the path is within or adjacent to a roadway or the local authority/state agency authorizes it. Natural-surface nonmotorized trails are regulated by the agency in charge.",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Motor power output not greater than 750 W.",
+   "E-bike is not a motor vehicle; exempt from driver's license (IC 9-24), financial responsibility (IC 9-25), title (IC 9-17) and registration (IC 9-18.1).",
+   "Under-15 riders may be passengers on a class 3 designed for passengers.",
+   "No 2025-2026 amendment found: section history ends at P.L.156-2020 in the 2026 Indiana Code."
+  ],
+  "sources": [
+   {
+    "label": "Indiana Code 2026, Title 9 (iga.in.gov): IC 9-13-2-26.6/26.7/26.8/49.2 and IC 9-21-11-13.1",
+    "url": "https://iga.in.gov/ic/2026/Title_9.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "license",
+     "registration",
+     "insurance",
+     "label",
+     "class3MinAge",
+     "helmet",
+     "bikePaths"
+    ]
+   }
+  ],
+  "unverified": [
+   "sidewalks"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "IA",
+  "name": "Iowa",
+  "threeClass": true,
+  "definitionCite": "Iowa Code § 321.1(36A)",
+  "definitionUrl": "https://www.legis.iowa.gov/docs/code/321.1.pdf",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "No helmet requirement in Iowa Code § 321.235B.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "All classes may be ridden wherever bicycles are allowed, including bicycle lanes, bikeways and bicycle or multi-use paths; class 3 limited to the posted speed limit on bicycle lanes and multi-use paths, or 20 mph if none is posted.",
+  "class3OnPaths": "yes",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Iowa uses the term \"low-speed electric bicycle\"; motor of less than 750 W.",
+   "Not subject to licensure, registration, titling, inspection, proof of financial liability coverage or driver's license (321.235B(8)).",
+   "Class 3 must have a speedometer in mph; under-16 riders may be passengers.",
+   "Three-class system from 2021 Acts ch. 125; no 2025-2026 change in Iowa Code 2026."
+  ],
+  "sources": [
+   {
+    "label": "Iowa Code 2026 § 321.1 (legis.iowa.gov)",
+    "url": "https://www.legis.iowa.gov/docs/code/321.1.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "Iowa Code 2026 § 321.235B (legis.iowa.gov)",
+    "url": "https://www.legis.iowa.gov/docs/code/321.235B.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "label",
+     "class3MinAge",
+     "license",
+     "registration",
+     "insurance",
+     "bikePaths"
+    ]
+   }
+  ],
+  "unverified": [
+   "sidewalks"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "KS",
+  "name": "Kansas",
+  "threeClass": true,
+  "definitionCite": "K.S.A. 8-1489",
+  "definitionUrl": "https://ksrevisor.gov/statutes/chapters/ch08/008_014_0089.html",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "No statewide e-bike helmet requirement in K.S.A. 8-1592b.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "May be ridden where bicycles are allowed, including bicycle lanes, bicycle or multi-use paths, trails and trail networks; a municipality, county or state agency with jurisdiction may restrict or prohibit e-bikes or a specific class on a path or trail.",
+  "class3OnPaths": "yes",
+  "sidewalks": "Set by city ordinance (cities may govern e-bike operation on sidewalks, K.S.A. 8-1592b(f)(2)).",
+  "labelRequired": true,
+  "notes": [
+   "Kansas term: \"electric-assisted bicycle\"; motor of less than 750 W; label required from 2023-01-01.",
+   "No vehicle liability insurance, driver's license, registration, title or plate; not a motor vehicle (8-1592b(b)).",
+   "Under-16 riders may be passengers on a class 3 designed for passengers.",
+   "Johnson County bans class 2 from its shared-use paved trails (KLRD memo, Jan. 2026).",
+   "HB 2459 (2025-26) proposed a helmet rule for riders 17 and under; not found enacted: K.S.A. 8-1592b history still ends at L. 2022."
+  ],
+  "sources": [
+   {
+    "label": "K.S.A. 8-1489 (ksrevisor.gov)",
+    "url": "https://ksrevisor.gov/statutes/chapters/ch08/008_014_0089.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "K.S.A. 8-1592b (ksrevisor.gov)",
+    "url": "https://ksrevisor.gov/statutes/chapters/ch08/008_015_0092b.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "license",
+     "registration",
+     "insurance",
+     "label",
+     "bikePaths",
+     "sidewalks",
+     "class3MinAge"
+    ]
+   },
+   {
+    "label": "Kansas Legislative Research Department memo on bicycle, e-bike and scooter operation (klrd.gov, Jan. 2026)",
+    "url": "https://klrd.gov/2026/01/13/kansas-laws-on-bicycle-e-bike-and-scooter-operation/",
+    "readOn": "2026-12-12",
+    "facts": [
+     "local rules"
+    ]
+   }
+  ],
+  "unverified": [],
+  "autreRegime": null
+ },
+ {
+  "code": "KY",
+  "name": "Kentucky",
+  "threeClass": false,
+  "definitionCite": null,
+  "definitionUrl": null,
+  "maxWatts": null,
+  "class1Mph": null,
+  "class2Mph": null,
+  "class3Mph": null,
+  "licenseRequired": null,
+  "registrationRequired": null,
+  "insuranceRequired": null,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": null,
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": null,
+  "class3OnPaths": null,
+  "sidewalks": null,
+  "labelRequired": null,
+  "notes": [
+   "No e-bike definition or class system found in the Kentucky Revised Statutes: KRS chapter 189 has sections on bicycles (189.287) and electric low-speed scooters (189.289) but none on electric bicycles.",
+   "Status of an e-bike is unclear: 601 KAR 14:020 defines a bicycle as a device \"propelled primarily by human power\"; KRS 186.010 defines a moped as a motorized bicycle of no more than 2 brake horsepower, 50 cc and 30 mph. Do not publish a classification without a further official source.",
+   "Under 601 KAR 14:020 a bicycle may use sidewalks unless prohibited by law or ordinance; whether this covers e-bikes is not stated.",
+   "KRS 186.010 was amended in 2026 (Ky. Acts ch. 135, effective 2026-07-15), but the text read contains no e-bike definition."
+  ],
+  "sources": [
+   {
+    "label": "KRS chapter 189 table of sections (apps.legislature.ky.gov)",
+    "url": "https://apps.legislature.ky.gov/law/statutes/chapter.aspx?id=38038",
+    "readOn": "2026-12-12",
+    "facts": [
+     "no e-bike section"
+    ]
+   },
+   {
+    "label": "KRS 189.287 (apps.legislature.ky.gov)",
+    "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=6363",
+    "readOn": "2026-12-12",
+    "facts": [
+     "bicycle regulation delegated to Transportation Cabinet"
+    ]
+   },
+   {
+    "label": "601 KAR 14:020 (apps.legislature.ky.gov)",
+    "url": "https://apps.legislature.ky.gov/law/kar/601/014/020.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "bicycle definition",
+     "sidewalks for bicycles"
+    ]
+   },
+   {
+    "label": "KRS 186.010 (apps.legislature.ky.gov)",
+    "url": "https://apps.legislature.ky.gov/law/statutes/statute.aspx?id=57824",
+    "readOn": "2026-12-12",
+    "facts": [
+     "moped definition",
+     "2026 amendment"
+    ]
+   }
+  ],
+  "unverified": [
+   "definitionCite",
+   "maxWatts",
+   "class1Mph",
+   "class2Mph",
+   "class3Mph",
+   "licenseRequired",
+   "registrationRequired",
+   "insuranceRequired",
+   "helmet",
+   "bikePaths",
+   "class3OnPaths",
+   "sidewalks",
+   "labelRequired"
+  ],
+  "autreRegime": "Kentucky’s statutes have no e-bike definition: whether one counts as a bicycle or a moped is not settled by the texts we read."
+ },
+ {
+  "code": "LA",
+  "name": "Louisiana",
+  "threeClass": true,
+  "definitionCite": "La. R.S. 32:1(25)",
+  "definitionUrl": "https://www.legis.la.gov/legis/Law.aspx?d=88016",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 12,
+  "minAgeAny": null,
+  "helmet": "Class 3: all operators and passengers ($50 fine, waived on proof of helmet purchase). Class 1 and 2: R.S. 32:199 requires a helmet under 12 on a \"bicycle\", but defines bicycle as human-powered; whether it covers e-bikes is not stated.",
+  "helmetUnderAge": null,
+  "helmetClass3All": true,
+  "bikePaths": "Allowed wherever bicycles are allowed; an authority with jurisdiction over a shared-use trail or path may ban class 1 or 2 after notice and public hearing, and may ban class 3. Natural dirt-surface nonmotorized trails are regulated by the agency in charge.",
+  "class3OnPaths": "yes",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Louisiana term: \"electric-assisted bicycle\"; motor of less than 750 W; label required from 2020-08-01.",
+   "R.S. 32:1(7) includes the electric-assisted bicycle in the definition of bicycle; R.S. 32:204(A) gives it the rights and duties of a bicycle (basis for no license/registration/insurance).",
+   "Class 3 minimum age is 12, lower than most states; under-12 may ride as passengers on a class 3 designed for passengers.",
+   "Class 3 must have a speedometer in mph."
+  ],
+  "sources": [
+   {
+    "label": "La. R.S. 32:1 (legis.la.gov)",
+    "url": "https://www.legis.la.gov/legis/Law.aspx?d=88016",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "bicycle includes e-bike"
+    ]
+   },
+   {
+    "label": "La. R.S. 32:204 (legis.la.gov)",
+    "url": "https://www.legis.la.gov/legis/Law.aspx?d=1187363",
+    "readOn": "2026-12-12",
+    "facts": [
+     "label",
+     "class3MinAge",
+     "helmet",
+     "bikePaths"
+    ]
+   },
+   {
+    "label": "La. R.S. 32:199 (legis.la.gov)",
+    "url": "https://legis.la.gov/legis/Law.aspx?d=88183",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmet under 12 for bicycles"
+    ]
+   }
+  ],
+  "unverified": [
+   "sidewalks",
+   "helmetUnderAge"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "ME",
+  "name": "Maine",
+  "threeClass": true,
+  "definitionCite": "29-A M.R.S. § 101(22-B)",
+  "definitionUrl": "https://www.legislature.maine.gov/legis/statutes/29-A/title29-Asec101.html",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "Operators and passengers under 16 on any electric bicycle.",
+  "helmetUnderAge": 16,
+  "helmetClass3All": false,
+  "bikePaths": "Class 1 and 2 allowed wherever bicycles are permitted, including bicycle paths, unless the authority with jurisdiction prohibits them; class 3 not allowed on a bicycle path unless it is within a highway or roadway or the authority allows it; no e-bike on nonmotorized paths with significant natural surface unless authorized.",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Motor of less than 750 W.",
+   "Minimum age 16 applies to class 2 as well as class 3 (§ 2063(14)(H)); under-16 may be passengers only on a bike designed for passengers.",
+   "Not subject to financial responsibility, driver's license, registration and plate requirements (§ 2063(14)(A)).",
+   "Class 3 must have a speedometer in mph.",
+   "No 2025-2026 change: section history ends at PL 2021, c. 86 (page data extracted 2026-10-05)."
+  ],
+  "sources": [
+   {
+    "label": "29-A M.R.S. § 101 (legislature.maine.gov)",
+    "url": "https://www.legislature.maine.gov/legis/statutes/29-A/title29-Asec101.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "29-A M.R.S. § 2063 (legislature.maine.gov)",
+    "url": "https://www.legislature.maine.gov/legis/statutes/29-A/title29-Asec2063.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "license",
+     "registration",
+     "insurance",
+     "label",
+     "bikePaths",
+     "class3MinAge",
+     "helmet"
+    ]
+   }
+  ],
+  "unverified": [
+   "sidewalks"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "MD",
+  "name": "Maryland",
+  "threeClass": true,
+  "definitionCite": "Md. Code, Transp. § 11-117.1",
+  "definitionUrl": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtr/11-117.1.pdf",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "Under 16 on any bicycle, which includes electric bicycles (Transp. §§ 11-104, 21-1207.1); enforced by warning only.",
+  "helmetUnderAge": 16,
+  "helmetClass3All": false,
+  "bikePaths": "Allowed where bicycles may travel, including bike lanes; a local authority or State agency may prohibit class 1 or 2 on a bicycle path; class 3 not allowed on a bicycle path unless it is within or adjacent to a highway right-of-way or the authority allows it.",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": "Allowed unless prohibited by local ordinance (Transp. § 21-1103(b), bicycles including e-bikes).",
+  "labelRequired": null,
+  "notes": [
+   "Motor rated 750 W or less (\"750 watts or less\").",
+   "Class 3 age limit applies to operation on a public highway; under-16 may ride as passengers on a class 3 designed for passengers (§ 21-1205.2(b)).",
+   "Electric bicycle is a \"bicycle\" (§ 11-104) and excluded from \"motor vehicle\" (§ 11-135); basis for no license/registration/insurance.",
+   "Statute texts read are the 2026 Regular Session versions; no 2025-2026 e-bike change found."
+  ],
+  "sources": [
+   {
+    "label": "Md. Transp. § 11-117.1 (mgaleg.maryland.gov, 2026RS)",
+    "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtr/11-117.1.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "Md. Transp. § 11-104 (mgaleg.maryland.gov, 2026RS)",
+    "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtr/11-104.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "bicycle includes e-bike"
+    ]
+   },
+   {
+    "label": "Md. Transp. § 11-135 (mgaleg.maryland.gov, 2026RS)",
+    "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtr/11-135.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "motor vehicle exclusion"
+    ]
+   },
+   {
+    "label": "Md. Transp. § 21-1205.2 (mgaleg.maryland.gov, 2026RS)",
+    "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtr/21-1205.2.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "bikePaths",
+     "class3MinAge"
+    ]
+   },
+   {
+    "label": "Md. Transp. § 21-1207.1 (mgaleg.maryland.gov, 2026RS)",
+    "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtr/21-1207.1.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmet"
+    ]
+   },
+   {
+    "label": "Md. Transp. § 21-1103 (mgaleg.maryland.gov, 2026RS)",
+    "url": "https://mgaleg.maryland.gov/2026RS/Statute_Web/gtr/21-1103.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "sidewalks"
+    ]
+   }
+  ],
+  "unverified": [
+   "labelRequired"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "MA",
+  "name": "Massachusetts",
+  "threeClass": false,
+  "definitionCite": "Mass. Gen. Laws ch. 90, § 1",
+  "definitionUrl": "https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section1",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": null,
+  "licenseRequired": null,
+  "registrationRequired": null,
+  "insuranceRequired": null,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": "Riders and passengers 16 and younger (general bicycle helmet law, ch. 85 § 11B, applied to e-bikes by ch. 85 § 11B3/4(b)).",
+  "helmetUnderAge": 17,
+  "helmetClass3All": false,
+  "bikePaths": "Same rights as bicycles; a municipality, local authority or state agency may prohibit or regulate e-bikes on bike paths and bikeways after public notice and hearing (incl. speed limits). Natural-surface nonmotorized trails: banned unless the authority allows.",
+  "class3OnPaths": null,
+  "sidewalks": "Prohibited statewide (ch. 85 § 11B3/4(b)).",
+  "labelRequired": true,
+  "notes": [
+   "Two classes only: \"electric bicycle\" means class 1 or class 2, motor of 750 W or less. A 28 mph pedal-assist bike is not an \"electric bicycle\" under state law; its status is not settled by the text read.",
+   "helmetUnderAge 17 = statute wording \"16 years of age or younger\".",
+   "2026: Governor's Ride Safe Act (S.3077, filed 2026-05-04), House H.5562 and Senate S.3178 economic development bills contain a speed-based micromobility framework; no enacted chapter found as of 2026-12-12.",
+   "Ch. 90 § 1 excludes electric bicycles from \"motorized bicycle\"; whether they are excluded from \"motor vehicles\" (license, registration, insurance) could not be read in full."
+  ],
+  "sources": [
+   {
+    "label": "Mass. Gen. Laws ch. 90, § 1 (malegislature.gov), read via Wayback Machine copy of 2026-09-28 because malegislature.gov did not answer from this network (archived copy)",
+    "url": "https://web.archive.org/web/20260928/https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter90/Section1",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "Mass. Gen. Laws ch. 85, § 11B3/4 (malegislature.gov), read via Wayback Machine copy of 2026-11-07 (archived copy)",
+    "url": "https://web.archive.org/web/20261107/https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter85/Section11B3~4",
+    "readOn": "2026-12-12",
+    "facts": [
+     "sidewalks",
+     "bikePaths",
+     "label"
+    ]
+   },
+   {
+    "label": "Mass. Gen. Laws ch. 85, § 11B (malegislature.gov), read via Wayback Machine copy of 2026-11-09 (archived copy)",
+    "url": "https://web.archive.org/web/20261109/https://malegislature.gov/Laws/GeneralLaws/PartI/TitleXIV/Chapter85/Section11B",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmet"
+    ]
+   }
+  ],
+  "unverified": [
+   "licenseRequired",
+   "registrationRequired",
+   "insuranceRequired",
+   "class3OnPaths",
+   "class3Mph"
+  ],
+  "autreRegime": "Massachusetts defines only class 1 and class 2 e-bikes (750 W or less); a 28 mph pedal-assist bike is not an electric bicycle under its law, and its status is not settled."
+ },
+ {
+  "code": "MI",
+  "name": "Michigan",
+  "threeClass": true,
+  "definitionCite": "MCL 257.13e",
+  "definitionUrl": "https://www.legislature.mi.gov/documents/mcl/pdf/MCL-257-13E.pdf",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 14,
+  "minAgeAny": null,
+  "helmet": "Class 3: operators and passengers under 18. No statewide helmet rule for class 1 and 2.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "Class 1 allowed on paved, crushed-limestone or similar linear trails and rail trails unless the local authority or state agency regulates or bans it; class 2 and 3 only if the authority allows; natural-surface nonmotorized trails banned unless allowed. Public hearing required before any such decision.",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Motor of not greater than 750 W.",
+   "A rider is subject to the same requirements as a bicycle rider (MCL 257.662a(1)); basis for no license/registration/insurance.",
+   "Cities that ban nonemergency motor vehicles (e.g. Mackinac Island) ban e-bikes unless they allow them; Mackinac Island State Park requires a permit.",
+   "Texts read are the official PDFs as of 2025-02 (\"complete through PA 275 of 2024\"), via Wayback Machine: legislature.mi.gov refused connections from this network. 2026 bills (HB 6166, HB 6340 on licenses/helmets for minors) seen as pending, not confirmed enacted."
+  ],
+  "sources": [
+   {
+    "label": "MCL 257.13e (legislature.mi.gov), Wayback Machine copy of 2025-02-23 (archived copy)",
+    "url": "https://web.archive.org/web/20250223/https://www.legislature.mi.gov/documents/mcl/pdf/MCL-257-13E.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "MCL 257.662a (legislature.mi.gov), Wayback Machine copy of 2025-02-23 (archived copy)",
+    "url": "https://web.archive.org/web/20250223/https://www.legislature.mi.gov/documents/mcl/pdf/MCL-257-662A.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "label",
+     "class3MinAge",
+     "helmet",
+     "bikePaths"
+    ]
+   }
+  ],
+  "unverified": [
+   "sidewalks",
+   "2025-2026 amendments to MCL 257.662a"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "MN",
+  "name": "Minnesota",
+  "threeClass": true,
+  "definitionCite": "Minn. Stat. § 169.011, subd. 27 (classes: subd. 15a-15c)",
+  "definitionUrl": "https://www.revisor.mn.gov/statutes/cite/169.011",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 15,
+  "minAgeAny": 15,
+  "helmet": "No statewide e-bike helmet requirement in Minn. Stat. § 169.222.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "Class 1 and 2 may use bicycle paths, trails and shared use paths with motor engaged unless banned under §§ 85.015, 85.018 or 160.263; class 3 (and multiple-mode) allowed unless the local authority or state agency with jurisdiction prohibits it. Natural-surface nonmotorized trails and bike parks may be regulated.",
+  "class3OnPaths": "yes",
+  "sidewalks": "Bicycle rule applies: not on sidewalks in a business district unless local authorities permit; local authorities may prohibit sidewalk riding (Minn. Stat. § 169.222, subd. 4).",
+  "labelRequired": true,
+  "notes": [
+   "Motor power output of not more than 750 W; battery or drive system must be tested to a safety standard by a third-party lab; also defines \"multiple mode\" e-bikes.",
+   "Nobody under 15 may operate any electric-assisted bicycle (§ 169.222, subd. 6a(e)).",
+   "Electric-assisted bicycle is excluded from \"motor vehicle\" (§ 169.011, subd. 42) and included in \"bicycle\" (subd. 4).",
+   "Class 3 and multiple-mode bikes need a speedometer in mph.",
+   "2026: SF 3236 (helmet under 18) passed the Senate but was not enacted; § 169.222 recent history shows no 2025-2026 amendment."
+  ],
+  "sources": [
+   {
+    "label": "Minn. Stat. § 169.011 (revisor.mn.gov)",
+    "url": "https://www.revisor.mn.gov/statutes/cite/169.011",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "motor vehicle exclusion"
+    ]
+   },
+   {
+    "label": "Minn. Stat. § 169.222 (revisor.mn.gov)",
+    "url": "https://www.revisor.mn.gov/statutes/cite/169.222",
+    "readOn": "2026-12-12",
+    "facts": [
+     "minAgeAny",
+     "bikePaths",
+     "sidewalks",
+     "label"
+    ]
+   }
+  ],
+  "unverified": [],
+  "autreRegime": null
+ },
+ {
+  "code": "MS",
+  "name": "Mississippi",
+  "threeClass": true,
+  "definitionCite": "Miss. Code Ann. § 63-3-103(l)",
+  "definitionUrl": "https://billstatus.ls.state.ms.us/documents/2021/html/HB/1100-1199/HB1195SG.htm",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "No helmet requirement in Miss. Code Ann. § 63-3-1315.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "Allowed where bicycles are permitted, including bicycle lanes and bicycle or multi-use paths; an authority with jurisdiction may ban class 1 or 2 after notice and public hearing, and may ban class 3. Natural-surface nonmotorized trails are regulated by the agency in charge.",
+  "class3OnPaths": "yes",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Motor of less than 750 W; label required from 2022-01-01.",
+   "Not subject to financial responsibility, driver's license, registration, title or plate provisions; not a motor vehicle (§ 63-3-1315(2)).",
+   "Class 3 must have a speedometer in mph; under-16 may ride as passengers on a class 3 designed for passengers.",
+   "Source is the enrolled HB 1195 (2021, effective 2021-07-01) on the Legislature's bill status site; the current codified text (Lexis-hosted code) was not read and no 2025-2026 amendment was found."
+  ],
+  "sources": [
+   {
+    "label": "Mississippi HB 1195, 2021 Regular Session, as sent to Governor (billstatus.ls.state.ms.us): creates § 63-3-1315, amends § 63-3-103",
+    "url": "https://billstatus.ls.state.ms.us/documents/2021/html/HB/1100-1199/HB1195SG.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "license",
+     "registration",
+     "insurance",
+     "label",
+     "class3MinAge",
+     "bikePaths"
+    ]
+   }
+  ],
+  "unverified": [
+   "sidewalks"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "MO",
+  "name": "Missouri",
+  "threeClass": true,
+  "definitionCite": "Mo. Rev. Stat. § 301.010(15)",
+  "definitionUrl": "https://revisor.mo.gov/main/OneSection.aspx?section=301.010",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "No helmet requirement in Mo. Rev. Stat. § 307.194.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "Allowed on bicycle or multi-use paths where bicycles are allowed; the authority with jurisdiction may ban class 1 or 2 after notice and public hearing (safety or legal compliance) and may ban class 3. Natural-surface nonmotorized trails are regulated by the agency in charge.",
+  "class3OnPaths": "yes",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Motor of less than 750 W; label required from 2021-08-28.",
+   "Not subject to motor vehicle laws on registration, title, driver's licenses and financial responsibility (§ 307.194.2).",
+   "Class 3 must have a speedometer in mph; under-16 may ride as passengers on a class 3 designed for passengers.",
+   "§ 307.194 effective 2021-08-28; no 2025-2026 change found."
+  ],
+  "sources": [
+   {
+    "label": "Mo. Rev. Stat. § 301.010 (revisor.mo.gov)",
+    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=301.010",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "Mo. Rev. Stat. § 307.194 (revisor.mo.gov)",
+    "url": "https://revisor.mo.gov/main/OneSection.aspx?section=307.194",
+    "readOn": "2026-12-12",
+    "facts": [
+     "license",
+     "registration",
+     "insurance",
+     "label",
+     "class3MinAge",
+     "bikePaths"
+    ]
+   }
+  ],
+  "unverified": [
+   "sidewalks"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "MT",
+  "name": "Montana",
+  "threeClass": false,
+  "definitionCite": "Mont. Code Ann. § 61-8-102(2) and (7) (\"electrically assisted bicycle\", included in \"bicycle\")",
+  "definitionUrl": "https://archive.legmt.gov/bills/MCA/title_0610/chapter_0080/part_0010/section_0020/0610-0080-0010-0020.html",
+  "maxWatts": null,
+  "class1Mph": null,
+  "class2Mph": null,
+  "class3Mph": null,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": null,
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": null,
+  "class3OnPaths": null,
+  "sidewalks": "Bicycles (which include e-bikes) may be ridden on sidewalks unless prohibited by official traffic control devices; rider must yield to pedestrians and give an audible signal before passing (MCA 61-8-608). A moped may not use a sidewalk or bicycle path under power.",
+  "labelRequired": false,
+  "notes": [
+   "No class 1/2/3 system: one definition, \"electrically assisted bicycle\" = two tandem wheels and an electric motor that cannot propel the vehicle and a 170-lb rider faster than 20 mph on a paved level surface. No wattage limit in the definition.",
+   "An e-bike is legally a \"bicycle\" (MCA 61-8-102(2)); license/registration/insurance set to false by deduction from that status (rules apply to motor vehicles), not from an explicit exemption text.",
+   "Throttle or pedal-assist bikes that exceed 20 mph do not meet the definition and may fall under \"moped\" (max 2 brake hp, 30 mph) or motorcycle rules.",
+   "2025: SB 387 (three-class system) died in process on 2025-05-23 (status read on secondary trackers, not on leg.mt.gov). MCA 61-8-102 and 61-8-608 were amended in 2025 (Ch. 23 and Ch. 693, L. 2025) without creating classes.",
+   "No class label requirement since there are no classes."
+  ],
+  "sources": [
+   {
+    "label": "Montana Code Annotated 2025, § 61-8-102 definitions (archive.legmt.gov)",
+    "url": "https://archive.legmt.gov/bills/MCA/title_0610/chapter_0080/part_0010/section_0020/0610-0080-0010-0020.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "bicycle status",
+     "moped definition"
+    ]
+   },
+   {
+    "label": "Montana Code Annotated 2025, § 61-8-608 sidewalks and bike lanes (archive.legmt.gov)",
+    "url": "https://archive.legmt.gov/bills/MCA/title_0610/chapter_0080/part_0060/section_0080/0610-0080-0060-0080.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "sidewalks"
+    ]
+   }
+  ],
+  "unverified": [
+   "helmet",
+   "helmetUnderAge",
+   "minAgeAny",
+   "class3MinAge",
+   "bikePaths",
+   "class3OnPaths"
+  ],
+  "autreRegime": "Montana has one category, the electrically assisted bicycle, legally a bicycle: its motor cannot push it past 20 mph. A bike that goes faster on the motor falls under moped or motorcycle rules."
+ },
+ {
+  "code": "NE",
+  "name": "Nebraska",
+  "threeClass": true,
+  "definitionCite": "Neb. Rev. Stat. §§ 60-611, 60-614.02 to 60-614.04 (LB 138, 2023)",
+  "definitionUrl": "https://nebraskalegislature.gov/laws/statutes.php?statute=60-614.02",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": "No e-bike helmet requirement found in the e-bike sections enacted by LB 138 (2023); LB 138 helmet changes concern motorcycles and mopeds.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "No state class restriction; the State and any political subdivision may permit, prohibit or control the use of electric bicycles in areas under its jurisdiction (§ 60-678).",
+  "class3OnPaths": "local",
+  "sidewalks": "A bicyclist on a sidewalk has the rights and duties of a pedestrian and must yield to pedestrians (§ 60-6,317(4)); local authorities may further regulate bicycles (§ 60-6,317(5)).",
+  "labelRequired": false,
+  "notes": [
+   "Each class: 2 to 4 wheels, seat, operable pedals, motor ≤ 750 W and ≤ 1 brake horsepower. An e-bike is a \"bicycle\" (§ 60-611) and is excluded from \"motor-driven cycle\" (§ 60-640).",
+   "License/registration/insurance = false by deduction (e-bike = bicycle, excluded from motor-driven cycle); no DMV e-bike page found: dmv.nebraska.gov/node/468 only covers EPAMDs.",
+   "LB 738 (2023, e-bikes) was indefinitely postponed and folded into LB 138 (signed 2023-06-01). No 2025-2026 e-bike reform found.",
+   "nebraskalegislature.gov times out from our network: statutes read via the Wayback Machine copy and in the LB 138 slip law."
+  ],
+  "sources": [
+   {
+    "label": "Neb. Rev. Stat. §§ 60-611, 60-614.02, 60-614.04, 60-6,317 (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026) (archived copy)",
+    "url": "https://web.archive.org/web/2026/https://nebraskalegislature.gov/laws/statutes.php?statute=60-614.02",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "sidewalks"
+    ]
+   },
+   {
+    "label": "LB 138 (2023), slip law, sec. 36-44 (nebraskalegislature.gov) (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-09-10) (archived copy)",
+    "url": "https://web.archive.org/web/20260910/https://nebraskalegislature.gov/FloorDocs/108/PDF/Slip/LB138.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "class II",
+     "local regulation § 60-678",
+     "motor-driven cycle exclusion"
+    ]
+   },
+   {
+    "label": "LB 738 (2023), bill history (nebraskalegislature.gov) (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-07-15) (archived copy)",
+    "url": "https://web.archive.org/web/20260715/https://nebraskalegislature.gov/bills/view_bill.php?DocumentID=50680",
+    "readOn": "2026-12-12",
+    "facts": [
+     "reform history"
+    ]
+   }
+  ],
+  "unverified": [
+   "class3MinAge",
+   "minAgeAny",
+   "helmetUnderAge"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "NV",
+  "name": "Nevada",
+  "threeClass": true,
+  "definitionCite": "Nev. Rev. Stat. § 484B.017",
+  "definitionUrl": "https://www.leg.state.nv.us/NRS/NRS-484B.html#NRS484BSec017",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": "No state helmet requirement for e-bikes found in NRS chapter 484B; local ordinances may apply.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "Bicycle rules apply on paths set aside for bicycles, e-bikes and e-scooters (NRS 484B.760(3)); no state class restriction found.",
+  "class3OnPaths": null,
+  "sidewalks": "State law allows parking an e-bike on a sidewalk if it does not impede pedestrians (NRS 484B.450(3)); no state rule on riding on sidewalks was found.",
+  "labelRequired": true,
+  "notes": [
+   "E-bikes are excluded from \"vehicle\" for registration (NRS 482.135) and for driver licensing (NRS 483.190), and from \"motor vehicle\" for insurance (NRS 485.050).",
+   "Since 2022-01-01: manufacturer label (class, max assisted speed, wattage; Arial 9 pt). Class 3 must have a speedometer (NRS 484B.784). Motor must cut out when the rider stops pedaling or brakes.",
+   "No minimum age for class 3 in the NRS (a draft of SB 383 (2021) proposed 16; not enacted).",
+   "2025: several NRS 484B sections were amended, but none of the e-bike sections (484B.017, 484B.760, 484B.784). AB 168 (2025) on bicycles: whether it was enacted was not checked on the official site.",
+   "Local rules (Clark County, Henderson: helmets for minors, speed limits in parks) are reported in the press; not checked against the ordinances."
+  ],
+  "sources": [
+   {
+    "label": "NRS chapter 484B (484B.017, 484B.450, 484B.760, 484B.784) (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-12-10) (archived copy)",
+    "url": "https://web.archive.org/web/20261210/https://www.leg.state.nv.us/NRS/NRS-484B.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "label",
+     "paths",
+     "sidewalk parking",
+     "helmet (absence)"
+    ]
+   },
+   {
+    "label": "NRS chapter 482 (482.0287, 482.135) (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-12-11) (archived copy)",
+    "url": "https://web.archive.org/web/20261211/https://www.leg.state.nv.us/NRS/NRS-482.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "registration"
+    ]
+   },
+   {
+    "label": "NRS chapter 483 (483.067, 483.190) (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-12-11) (archived copy)",
+    "url": "https://web.archive.org/web/20261211/https://www.leg.state.nv.us/NRS/NRS-483.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "license"
+    ]
+   },
+   {
+    "label": "NRS chapter 485 (485.050) (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-12-11) (archived copy)",
+    "url": "https://web.archive.org/web/20261211/https://www.leg.state.nv.us/NRS/NRS-485.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "insurance"
+    ]
+   }
+  ],
+  "unverified": [
+   "class3OnPaths",
+   "minAgeAny"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "NH",
+  "name": "New Hampshire",
+  "threeClass": true,
+  "definitionCite": "N.H. Rev. Stat. Ann. § 259:27-a",
+  "definitionUrl": "https://gc.nh.gov/rsa/html/XXI/259/259-27-a.htm",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "Under 16: helmet on any bicycle, e-bikes included (RSA 265:144 X, e-bike = bicycle under RSA 265:144-a I). Class 3: riders and passengers under 18 (RSA 265:144-a X).",
+  "helmetUnderAge": 16,
+  "helmetClass3All": false,
+  "bikePaths": "Class 1 and 2 allowed on bicycle and multi-use paths where bicycles are allowed, unless the city, town or state agency prohibits; class 3 only on paths within or adjacent to a roadway, or if the managing authority allows. Natural-surface non-motorized trails: set by the managing authority (RSA 265:144-a VII-VIII).",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Motor < 750 W (strictly less than).",
+   "RSA 265:144-a II: an e-bike is not subject to financial responsibility, driver's license, registration, title or license plate requirements.",
+   "Label since 2020-01-01; class 3 speedometer; motor must cut out when the rider stops pedaling or brakes.",
+   "2026: HB 1533 (class 3 permit), HB 1703 (e-bike registration) and HB 1410 (out-of-class e-bikes) were all sent to interim study on 2026-02-19 (status read on a secondary tracker). The official text of 265:144-a (snapshot 2026-09-10) is unchanged since 2019.",
+   "gc.nh.gov returns 403 to our network: texts read via the Wayback Machine copy."
+  ],
+  "sources": [
+   {
+    "label": "RSA 259:27-a Electric Bicycle (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-09-12) (archived copy)",
+    "url": "https://web.archive.org/web/20260912/https://gc.nh.gov/rsa/html/XXI/259/259-27-a.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "watts"
+    ]
+   },
+   {
+    "label": "RSA 265:144-a Electric Bicycles (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-09-10) (archived copy)",
+    "url": "https://web.archive.org/web/20260910/https://gc.nh.gov/rsa/html/XXI/265/265-144-a.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "license/registration/insurance",
+     "label",
+     "paths",
+     "class 3 age",
+     "class 3 helmet"
+    ]
+   },
+   {
+    "label": "RSA 265:144 Riding on Bicycles (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2025-07-03) (archived copy)",
+    "url": "https://web.archive.org/web/20250703/https://gc.nh.gov/rsa/html/XXI/265/265-144.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmet under 16"
+    ]
+   }
+  ],
+  "unverified": [
+   "sidewalks",
+   "minAgeAny"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "NJ",
+  "name": "New Jersey",
+  "threeClass": false,
+  "definitionCite": "N.J.S.A. 39:1-1 (\"low-speed electric bicycle\", \"motorized bicycle\"), as amended by P.L.2025, c.285",
+  "definitionUrl": "https://pub.njleg.gov/Bills/2024/PL25/285_.HTM",
+  "maxWatts": null,
+  "class1Mph": 20,
+  "class2Mph": null,
+  "class3Mph": null,
+  "licenseRequired": true,
+  "registrationRequired": true,
+  "insuranceRequired": false,
+  "class3MinAge": 15,
+  "minAgeAny": 15,
+  "helmet": "Helmet required for all riders of motorized e-bikes and mopeds regardless of age (NJMVC e-bike manual 2026). For low-speed e-bikes (pedal assist ≤ 20 mph), no rule was read in an official text.",
+  "helmetUnderAge": null,
+  "helmetClass3All": true,
+  "bikePaths": "Low-speed e-bikes may use bicycle paths unless a local government or state agency prohibits it; not on unsurfaced natural-tread non-motorized trails unless allowed (C.39:4-14.16 d-e).",
+  "class3OnPaths": null,
+  "sidewalks": "Riding prohibited on sidewalks (NJMVC e-bike manual 2026); low-speed e-bikes may be parked on a sidewalk without impeding pedestrians (C.39:4-14.16 a).",
+  "labelRequired": true,
+  "notes": [
+   "No class 1/2/3 system: \"low-speed electric bicycle\" = pedal assist only, cutting out at 20 mph. Throttle bikes and pedal-assist bikes from 21 to 28 mph are \"motorized bicycles\" (moped regime). Bikes over 750 W able to exceed 28 mph = \"electric motorized bicycle\" = motorcycle.",
+   "Reform P.L.2025, c.285 (S4834), approved 2026-01-19, effective immediately: every e-bike (low-speed included) must be registered with the MVC; rider must be at least 15 with an e-bike/moped license (from 15) or a driver's license (required from age 17); 6-month grace period (until July 2026 per the MVC); MVC fees waived for 1 year; online sales of electric motorized bicycles banned for 1 year.",
+   "Insurance: not required for low-speed e-bikes, required for motorized bicycles (class 2/3 equivalents).",
+   "Exception: renting a shared low-speed e-bike under a municipal contract requires no license if the operator requires a minimum age of 16.",
+   "Label (class, top assisted speed, wattage) required on low-speed e-bikes since 2019-01-01.",
+   "class3MinAge = 15 because the class 3 equivalent is a motorized bicycle (minimum 15 with license).",
+   "Not permitted on the Garden State Parkway, the Turnpike, the Atlantic City Expressway, divided four-lane highways, or roads over 50 mph (MVC manual)."
+  ],
+  "sources": [
+   {
+    "label": "P.L.2025, c.285 (S4834 1R SS), text of the enacted law (pub.njleg.gov) (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-11-17) (archived copy)",
+    "url": "https://web.archive.org/web/20261117/https://pub.njleg.gov/Bills/2024/PL25/285_.HTM",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "license",
+     "registration",
+     "age",
+     "paths",
+     "label",
+     "effective date"
+    ]
+   },
+   {
+    "label": "NJ Motor Vehicle Commission, E-Bike Requirements (nj.gov/mvc)",
+    "url": "https://www.nj.gov/mvc/vehicletopics/ebike.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "license",
+     "registration",
+     "insurance",
+     "age",
+     "effective July 2026"
+    ]
+   },
+   {
+    "label": "NJ MVC, E-bike and Moped Manual 2026 (nj.gov/mvc)",
+    "url": "https://www.nj.gov/mvc/pdf/vehicles/EbikeManual.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmet",
+     "sidewalks",
+     "insurance",
+     "prohibited roads"
+    ]
+   }
+  ],
+  "unverified": [
+   "helmet (low-speed)",
+   "helmetUnderAge",
+   "class3OnPaths",
+   "maxWatts"
+  ],
+  "autreRegime": "New Jersey has its own categories: a pedal-assist bike that stops helping at 20 mph is a low-speed e-bike; throttle bikes and 28 mph bikes are motorized bicycles. Since January 2026 every e-bike must be registered, and riders need to be 15 with a license."
+ },
+ {
+  "code": "NM",
+  "name": "New Mexico",
+  "threeClass": true,
+  "definitionCite": "N.M. Stat. Ann. § 66-1-4.5(A) (SB 69, 2023)",
+  "definitionUrl": "https://nmlegis.gov/Sessions/23%20Regular/final/SB0069.pdf",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": null,
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "Class 1 allowed on bicycle or pedestrian paths where bicycles are allowed, unless a political subdivision prohibits; class 2 and 3 only on paths within a street or highway, or if the political subdivision allows. Natural-surface non-motorized trails: set by the managing authority (§ 66-3-709).",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "E-bikes are excluded from \"motor vehicle\" (§ 66-1-4.11(H)) and exempt from registration (§ 66-3-1(B)(12)), as amended by SB 69, effective 2023-07-01.",
+   "Label (class, top assisted speed, wattage) required for sale (§ 66-3-708); class 3 speedometer.",
+   "Under 16: may not ride a class 3 on any street, highway or path (passenger allowed).",
+   "SB 69 brings e-bikes into the Child Helmet Safety Act (\"bicycle\" includes e-bikes; \"minor\" = under 18), but the section setting the requirement (32A-24-3) was not read: helmet left null.",
+   "No 2025-2026 reform found. nmlegis.gov returns 403 to our network: SB 69 text read via the Wayback Machine copy."
+  ],
+  "sources": [
+   {
+    "label": "SB 69 (2023), final text (nmlegis.gov) (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-10-19) (archived copy)",
+    "url": "https://web.archive.org/web/20261019/https://nmlegis.gov/Sessions/23%20Regular/final/SB0069.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "watts",
+     "registration",
+     "motor vehicle exclusion",
+     "label",
+     "paths",
+     "class 3 age",
+     "effective date"
+    ]
+   }
+  ],
+  "unverified": [
+   "helmet",
+   "helmetUnderAge",
+   "sidewalks",
+   "minAgeAny"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "NY",
+  "name": "New York",
+  "threeClass": true,
+  "definitionCite": "N.Y. Veh. & Traf. Law § 102-c",
+  "definitionUrl": "https://www.nysenate.gov/legislation/laws/VAT/102-C",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 25,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": 16,
+  "helmet": "Under 14: helmet on any bicycle (VTL 1238(5)(b)). Class 3: every rider (VTL 1238(5-c)). Localities may require more (VTL 1242(3)); NYC: helmet if under 18 or working (NYC DOT).",
+  "helmetUnderAge": 14,
+  "helmetClass3All": true,
+  "bikePaths": "Not on public lands other than highways (greenways adjacent to or connected with a highway allowed), unless designated and posted by a state agency or the locality (VTL 1242(4)). Allowed on roads posted at 30 mph or less and in bike lanes (VTL 1242(8)).",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": "Prohibited unless authorized by local law; sidewalk parking allowed for personal or commercial use without blocking pedestrians (VTL 1242(5)).",
+  "labelRequired": true,
+  "notes": [
+   "Motor < 750 W, width ≤ 36 in, CPSC compliance (16 CFR 1512). Class 2 and class 3 may be throttle-propelled; class 3 is capped at 25 mph (not 28) and exists only in cities of 1 million or more, i.e. New York City (VTL 102-c(c), 1242(10)).",
+   "Minimum age 16 for every e-bike (VTL 1242(2)). Speed limits: 20 mph (class 1-2), 25 mph (class 3) (VTL 1242(9)).",
+   "Label (class, max assisted speed, wattage) required to sell since 2022-06-01 and to ride on the road (VTL 1242(11)).",
+   "Local option: cities, towns and villages may regulate speed, helmets, places, or ban e-bikes entirely (VTL 1242(3)); in Nassau, Suffolk and Westchester only after a county law.",
+   "New York City (NYC DOT): 15 mph limit for e-bikes and e-scooters; sale/operation of e-bikes over 750 W or faster than 25 mph is illegal; park drives and greenways open under a NYC Parks pilot.",
+   "No license, registration or insurance requirement found in the e-bike sections of the VTL; the July 2024 package covered batteries and moped registration. No 2025-2026 change to VTL 102-c, 1238 or 1242 (most recent revision 2020-04-17 on nysenate.gov)."
+  ],
+  "sources": [
+   {
+    "label": "NY VTL § 102-c Bicycle with electric assist (nysenate.gov)",
+    "url": "https://www.nysenate.gov/legislation/laws/VAT/102-C",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "watts"
+    ]
+   },
+   {
+    "label": "NY VTL § 1242 Bicycles with electric assist (nysenate.gov)",
+    "url": "https://www.nysenate.gov/legislation/laws/VAT/1242",
+    "readOn": "2026-12-12",
+    "facts": [
+     "age",
+     "local option",
+     "public lands/paths",
+     "sidewalks",
+     "speed",
+     "label"
+    ]
+   },
+   {
+    "label": "NY VTL § 1238 Helmets (nysenate.gov)",
+    "url": "https://www.nysenate.gov/legislation/laws/VAT/1238",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmet under 14",
+     "helmet class 3"
+    ]
+   },
+   {
+    "label": "NYC DOT, Electric Bicycles & More (nyc.gov)",
+    "url": "https://www.nyc.gov/html/dot/html/bicyclists/ebikes.shtml",
+    "readOn": "2026-12-12",
+    "facts": [
+     "NYC speed 15 mph",
+     "NYC helmet",
+     "NYC age"
+    ]
+   }
+  ],
+  "unverified": [],
+  "autreRegime": null
+ },
+ {
+  "code": "NC",
+  "name": "North Carolina",
+  "threeClass": true,
+  "definitionCite": "N.C. Gen. Stat. § 20-4.01(7a), as rewritten by S.L. 2026-46, s. 19(a)",
+  "definitionUrl": "https://www.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2025-2026/SL2026-46.html",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": "Under 16: helmet on any bicycle, e-bikes included (G.S. 20-171.9; NCDOT). Class 3: riders and passengers under 18 (G.S. 20-171.3(b), since 2026-12-01). Cities and counties may require helmets under 18 on class 1-2 (G.S. 160A-300.2(b)).",
+  "helmetUnderAge": 16,
+  "helmetClass3All": false,
+  "bikePaths": "Since 2026-12-01: every e-bike allowed on all roadways, bike lanes and multiuse paths, subject to local regulation and DNCR rules in state parks (G.S. 20-171.3(a)); cities and counties may restrict classes and set speed limits on multiuse paths and sidewalks (G.S. 160A-300.2, 153A-245.1).",
+  "class3OnPaths": "yes",
+  "sidewalks": "Set by local ordinance (cities and counties may regulate e-bikes on sidewalks, G.S. 160A-300.2; NCDOT).",
+  "labelRequired": null,
+  "notes": [
+   "2026 reform: S.L. 2026-46 (HB 1094), s. 19, effective 2026-12-01. Adopts classes 1/2/3 (≤ 750 W). Before that: a single \"electric assisted bicycle\" (≤ 750 W, 20 mph on motor alone), and class 3 equivalents were often mopeds.",
+   "E-bikes are excluded from \"motor vehicle\" (G.S. 20-4.01(23)); NCDOT: no license, registration, title or insurance for classes 1-3.",
+   "No statewide minimum age (NCDOT). Mopeds and motorcycles: 16 and older.",
+   "Devices over 750 W, faster than 28 mph or without operable pedals = mopeds or motorcycles (registration, insurance, helmet).",
+   "ncleg.gov returns 403 to our network: statutes read via the Wayback Machine copy."
+  ],
+  "sources": [
+   {
+    "label": "Session Law 2026-46 (HB 1094), section 19 (ncleg.gov) (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-12-09) (archived copy)",
+    "url": "https://web.archive.org/web/20264601/https://www.ncleg.gov/EnactedLegislation/SessionLaws/HTML/2025-2026/SL2026-46.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "paths",
+     "class 3 helmet",
+     "local regulation",
+     "effective date"
+    ]
+   },
+   {
+    "label": "NCDOT, E-Bikes (ncdot.gov)",
+    "url": "https://www.ncdot.gov/divisions/integrated-mobility/safety/Pages/e-bikes.aspx",
+    "readOn": "2026-12-12",
+    "facts": [
+     "license/registration/insurance",
+     "age",
+     "helmet",
+     "sidewalks",
+     "paths"
+    ]
+   },
+   {
+    "label": "G.S. 20-4.01 definitions (motor vehicle, vehicle) (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-10-24) (archived copy)",
+    "url": "https://web.archive.org/web/20261024/https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-4.01.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "motor vehicle exclusion",
+     "former definition"
+    ]
+   },
+   {
+    "label": "G.S. 20-171.9 helmet (Child Bicycle Safety Act) (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-08-25) (archived copy)",
+    "url": "https://web.archive.org/web/20260825/https://www.ncleg.gov/EnactedLegislation/Statutes/HTML/BySection/Chapter_20/GS_20-171.9.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmet under 16"
+    ]
+   }
+  ],
+  "unverified": [
+   "labelRequired"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "ND",
+  "name": "North Dakota",
+  "threeClass": true,
+  "definitionCite": "N.D. Cent. Code § 39-01-01(19)",
+  "definitionUrl": "https://ndlegis.gov/cencode/t39c01.pdf",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": "Class 3: helmet required for operators under 18 (§ 39-10.1-09(7)). No other e-bike helmet requirement found in chapter 39-10.1.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "Every e-bike may use any bicycle path or multi-use path unless prohibited by the governmental entity with jurisdiction (§ 39-10.1-09(5)).",
+  "class3OnPaths": "yes",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Motor ≤ 750 W (\"seven hundred fifty or fewer watts\"). An e-bike is a \"bicycle\" and is excluded from \"vehicle\", \"motor vehicle\", \"motorcycle\" and \"motorized bicycle\" (§ 39-01-01): no registration or operator's license.",
+   "Label (class, max assisted speed, wattage; Arial 9 pt) since 2022-01-01; class 3 speedometer (§ 39-10.1-09).",
+   "No minimum age found in chapter 39-10.1. No 2025 reform found (the session ended in May 2025; next regular session in 2027)."
+  ],
+  "sources": [
+   {
+    "label": "N.D. Cent. Code ch. 39-01 definitions (ndlegis.gov)",
+    "url": "https://ndlegis.gov/cencode/t39c01.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "watts",
+     "vehicle/motor vehicle exclusion"
+    ]
+   },
+   {
+    "label": "N.D. Cent. Code ch. 39-10.1 Bicycles (ndlegis.gov)",
+    "url": "https://ndlegis.gov/cencode/t39c10-1.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "label",
+     "paths",
+     "class 3 helmet",
+     "speedometer"
+    ]
+   }
+  ],
+  "unverified": [
+   "sidewalks",
+   "minAgeAny",
+   "class3MinAge"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "OH",
+  "name": "Ohio",
+  "threeClass": true,
+  "definitionCite": "Ohio Rev. Code § 4511.01(SSS)-(VVV)",
+  "definitionUrl": "https://codes.ohio.gov/ohio-revised-code/section-4511.01",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "Class 3: every operator and passenger, CPSC or ASTM helmet (ORC 4511.522(D)(2)). No state helmet requirement on class 1-2 found.",
+  "helmetUnderAge": null,
+  "helmetClass3All": true,
+  "bikePaths": "Class 1 and 2 allowed on bicycle-only and shared-use paths unless the managing authority prohibits; class 3 only if the path is within or adjacent to a highway or the authority allows. No e-bike on mountain-bike, hiking or natural-surface trails unless the authority allows (ORC 4511.522(C)).",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": "Allowed only with the motor not engaged (ORC 4511.711(A)); local authorities may regulate.",
+  "labelRequired": true,
+  "notes": [
+   "Motor < 750 W (strictly less than). E-bikes are excluded from \"motor vehicle\" (ORC 4501.01(B) and 4511.01(B)): no registration, license or insurance as a motor vehicle.",
+   "Label (class, top assisted speed, wattage) since 2020-01-01; class 3 speedometer; CPSC compliance (ORC 4511.522).",
+   "Under 16: no class 3 as operator (passenger allowed).",
+   "2026 bills not enacted (status per Ohio House press and media): HB 948 (education, in committee), SB 477 and a House companion (minimum age, helmets).",
+   "codes.ohio.gov times out from our network: texts read via the Wayback Machine copy (snapshot 2026-10-17)."
+  ],
+  "sources": [
+   {
+    "label": "Ohio Rev. Code § 4511.01 definitions (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-10-17) (archived copy)",
+    "url": "https://web.archive.org/web/20261017/https://codes.ohio.gov/ohio-revised-code/section-4511.01",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "watts",
+     "motor vehicle exclusion"
+    ]
+   },
+   {
+    "label": "Ohio Rev. Code § 4511.522 Electric bicycles (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026) (archived copy)",
+    "url": "https://web.archive.org/web/2026/https://codes.ohio.gov/ohio-revised-code/section-4511.522",
+    "readOn": "2026-12-12",
+    "facts": [
+     "label",
+     "paths",
+     "class 3 age",
+     "class 3 helmet"
+    ]
+   },
+   {
+    "label": "Ohio Rev. Code § 4511.711 Sidewalks (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026) (archived copy)",
+    "url": "https://web.archive.org/web/2026/https://codes.ohio.gov/ohio-revised-code/section-4511.711",
+    "readOn": "2026-12-12",
+    "facts": [
+     "sidewalks"
+    ]
+   },
+   {
+    "label": "Ohio Rev. Code § 4501.01 definitions (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026) (archived copy)",
+    "url": "https://web.archive.org/web/2026/https://codes.ohio.gov/ohio-revised-code/section-4501.01",
+    "readOn": "2026-12-12",
+    "facts": [
+     "motor vehicle exclusion"
+    ]
+   }
+  ],
+  "unverified": [
+   "minAgeAny"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "OK",
+  "name": "Oklahoma",
+  "threeClass": true,
+  "definitionCite": "Okla. Stat. tit. 47, § 1-104(B)",
+  "definitionUrl": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os47.rtf",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "No e-bike helmet requirement found in Title 47 (helmet rules there concern ATVs and motorcycles, under 18).",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "Class 1, 2 and 3 allowed on bicycle or multi-use paths where bicycles are allowed, unless the local authority or state agency prohibits; natural-surface non-motorized trails: set by the managing authority (§ 11-1209(E)).",
+  "class3OnPaths": "yes",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "§ 11-1209(B): an e-bike is not subject to financial responsibility, insurance, driver's license, registration or title requirements.",
+   "Label (class, top assisted speed, wattage; Arial 9 pt) since 2020-01-01; class 3 speedometer.",
+   "Under 16: no class 3 as operator (passenger allowed) (§ 11-1209(F)).",
+   "No 2025-2026 change: § 1-104 last amended in 2019, § 11-1209 in 2021 (Title 47 compiled on oklegislature.gov)."
+  ],
+  "sources": [
+   {
+    "label": "Oklahoma Statutes Title 47, complete text (oklegislature.gov), §§ 1-104 and 11-1209",
+    "url": "https://www.oklegislature.gov/OK_Statutes/CompleteTitles/os47.rtf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "watts",
+     "license/registration/insurance",
+     "label",
+     "paths",
+     "class 3 age"
+    ]
+   }
+  ],
+  "unverified": [
+   "sidewalks",
+   "minAgeAny"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "OR",
+  "name": "Oregon",
+  "threeClass": true,
+  "definitionCite": "Or. Rev. Stat. § 801.258",
+  "definitionUrl": "https://www.oregonlegislature.gov/bills_laws/ors/ors801.html",
+  "maxWatts": null,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": 16,
+  "helmet": "Under 16: helmet required on a bicycle, e-bikes included (ORS 814.485; e-bike = bicycle, ORS 814.405). From 2027-01-01, ORS 814.486 as amended applies it to any \"vehicle\" (bikes, e-bikes, e-scooters).",
+  "helmetUnderAge": 16,
+  "helmetClass3All": false,
+  "bikePaths": null,
+  "class3OnPaths": null,
+  "sidewalks": "Prohibited: operating an e-bike on a sidewalk is an offense (ORS 814.410(1)(e)).",
+  "labelRequired": null,
+  "notes": [
+   "Classes created by 2024 Or. Laws c.12 (HB 4103): the current definition (ORS 801.258) has no wattage limit; class 3 must have a speedometer.",
+   "An e-bike is considered a bicycle, not a motor vehicle (ORS 814.405): no license, registration or insurance from age 16 (ORS 807.020(15)).",
+   "2026 reform: Or. Laws 2026 c.101 (HB 4007), approved 2026-04-07, operative 2027-01-01: minimum age 14 for class 1 (16 for class 2 and 3); class 1-2 allowed younger in a bicycle safety program (ORS 802.325); \"impostor e-bike\" sales offense; single helmet rule for under 16 on all micromobility.",
+   "Until 2026-12-31: 16 years minimum for every class (ORS 807.020(15), 2025 edition).",
+   "oregonlegislature.gov times out from our network: texts read via the Wayback Machine copy."
+  ],
+  "sources": [
+   {
+    "label": "ORS chapter 801 (801.258) (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-11-20) (archived copy)",
+    "url": "https://web.archive.org/web/20261120/https://www.oregonlegislature.gov/bills_laws/ors/ors801.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "ORS chapter 814 (814.405, 814.410, 814.485) (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-12-04) (archived copy)",
+    "url": "https://web.archive.org/web/20261204/https://www.oregonlegislature.gov/bills_laws/ors/ors814.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "bicycle status",
+     "sidewalks",
+     "helmet"
+    ]
+   },
+   {
+    "label": "ORS chapter 807 (807.020(15)) (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-11-17) (archived copy)",
+    "url": "https://web.archive.org/web/20261117/https://www.oregonlegislature.gov/bills_laws/ors/ors807.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "license",
+     "age 16"
+    ]
+   },
+   {
+    "label": "Oregon Laws 2026, chapter 101 (HB 4007) (site officiel bloqué depuis notre réseau, texte lu via la copie Wayback Machine du 2026-11-16) (archived copy)",
+    "url": "https://web.archive.org/web/20261116/https://www.oregonlegislature.gov/bills_laws/lawsstatutes/2026orLaw0101.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "2027 age reform",
+     "helmet 2027",
+     "impostor e-bikes",
+     "operative date"
+    ]
+   }
+  ],
+  "unverified": [
+   "bikePaths",
+   "class3OnPaths",
+   "labelRequired"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "PA",
+  "name": "Pennsylvania",
+  "threeClass": false,
+  "definitionCite": "75 Pa.C.S. § 102 (\"pedalcycle with electric assist\")",
+  "definitionUrl": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chapter=1&section=2&subsctn=0",
+  "maxWatts": 750,
+  "class1Mph": null,
+  "class2Mph": null,
+  "class3Mph": null,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": null,
+  "minAgeAny": 16,
+  "helmet": "Under 12: helmet required on any pedalcycle, e-assist pedalcycles included (75 Pa.C.S. § 3510).",
+  "helmetUnderAge": 12,
+  "helmetClass3All": false,
+  "bikePaths": null,
+  "class3OnPaths": null,
+  "sidewalks": "Pedalcycles (e-assist included) may not be ridden on sidewalks in business districts unless allowed by traffic-control devices; must yield to pedestrians elsewhere (75 Pa.C.S. § 3508).",
+  "labelRequired": false,
+  "notes": [
+   "No class 1/2/3 system: a \"pedalcycle with electric assist\" weighs ≤ 100 lb, has 2 or 3 wheels > 11 in, a motor ≤ 750 W, operable pedals, and cannot exceed 20 mph on motor power alone (Act 154 of 2014). It is a \"pedalcycle\" (bicycle).",
+   "Minimum age 16 (75 Pa.C.S. § 3514). PennDOT (bulletin 14-21): no title, registration, insurance or driver's license.",
+   "The definition limits only motor-only speed (20 mph): fit of class 3 pedal-assist (28 mph) is not settled by the text.",
+   "No class 1/2/3 bill enacted as of 2026-12 (Rep. Bullock's bill advanced from committee only; status read in the press).",
+   "Label: no requirement since there are no classes (none found in the sections read)."
+  ],
+  "sources": [
+   {
+    "label": "75 Pa.C.S. § 102 definitions (palegis.us)",
+    "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chapter=1&section=2&subsctn=0",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "watts",
+     "speed"
+    ]
+   },
+   {
+    "label": "75 Pa.C.S. § 3514 Operation of pedalcycles with electric assist (palegis.us)",
+    "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chapter=35&section=14&subsctn=0",
+    "readOn": "2026-12-12",
+    "facts": [
+     "minimum age 16"
+    ]
+   },
+   {
+    "label": "75 Pa.C.S. § 3510 Pedalcycle helmets (palegis.us)",
+    "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chapter=35&section=10&subsctn=0",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmet under 12"
+    ]
+   },
+   {
+    "label": "75 Pa.C.S. § 3508 Pedalcycles on sidewalks (palegis.us)",
+    "url": "https://www.palegis.us/statutes/consolidated/view-statute?txtType=HTM&ttl=75&div=0&chapter=35&section=8&subsctn=0",
+    "readOn": "2026-12-12",
+    "facts": [
+     "sidewalks"
+    ]
+   },
+   {
+    "label": "PennDOT Driver and Vehicle Services Bulletin 14-21, Act 154 (pa.gov)",
+    "url": "https://www.pa.gov/content/dam/copapwp-pagov/en/dmv/documents/business-partners/driver-and-vehicle-services-bulletin/bulletin%2014-21%20special%20edition.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "license/registration/insurance",
+     "age 16"
+    ]
+   }
+  ],
+  "unverified": [
+   "bikePaths",
+   "class3OnPaths"
+  ],
+  "autreRegime": "Pennsylvania has one category, the pedalcycle with electric assist: 750 W or less, 100 lb or less, no faster than 20 mph on the motor, rider 16 or older. Whether a 28 mph pedal-assist bike fits is not settled by the text."
+ },
+ {
+  "code": "RI",
+  "name": "Rhode Island",
+  "threeClass": true,
+  "definitionCite": "R.I. Gen. Laws § 31-19.7-1 (classes) and § 31-1-3(g) (electric motorized bicycle)",
+  "definitionUrl": "https://webserver.rilegislature.gov/Statutes/TITLE31/31-19.7/31-19.7-1.htm",
+  "maxWatts": null,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": null,
+  "registrationRequired": null,
+  "insuranceRequired": null,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": "All classes: operators and passengers under 21 must wear a CPSC-standard helmet on public highways, bike trails/paths, shared use paths, parks, school property and other public rights-of-way (§ 31-19.7-3).",
+  "helmetUnderAge": 21,
+  "helmetClass3All": false,
+  "bikePaths": "Class 1 is allowed on state bicycle trails or paths; the Department of Environmental Management may set by regulation the allowable uses of e-bikes on properties under its jurisdiction (§ 31-19.7-2). No statewide rule found for class 2 and 3 on paths.",
+  "class3OnPaths": "local",
+  "sidewalks": null,
+  "labelRequired": null,
+  "notes": [
+   "Power limit is not in watts: § 31-1-3(g) defines the 'electric motorized bicycle' (also called 'electric bicycle') with a motor rated not more than 2 S.A.E. horsepower and a maximum speed of not more than 28 mph.",
+   "§ 31-1-3 excludes electric motorized bicycles from the definition of 'motor vehicle'; license, registration and insurance consequences were not confirmed in a section read, so left null.",
+   "Chapter 31-19.7 (classes, state property, helmets under 21) created by P.L. 2024, ch. 172 and ch. 173, effective July 1, 2024.",
+   "2026: H 7789 (Substitute A) proposed a new § 31-19.7-5 'Age restriction'; enactment and the age figure were NOT verified (official site unreachable from here).",
+   "Official site webserver.rilegislature.gov timed out from this network; texts were read on Internet Archive captures of the official pages (31-19.7 captured 2025-06-22 and 2026-09-12)."
+  ],
+  "sources": [
+   {
+    "label": "R.I. Gen. Laws § 31-19.7-1 Classes (webserver.rilegislature.gov, Internet Archive capture 2026-09-12)",
+    "url": "https://web.archive.org/web/20260912/https://webserver.rilegislature.gov/Statutes/TITLE31/31-19.7/31-19.7-1.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "classes",
+     "definition"
+    ]
+   },
+   {
+    "label": "R.I. Gen. Laws § 31-19.7-2 Use of electric bicycles at state properties (webserver.rilegislature.gov, archived)",
+    "url": "https://web.archive.org/web/2026/https://webserver.rilegislature.gov/Statutes/TITLE31/31-19.7/31-19.7-2.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "bikePaths"
+    ]
+   },
+   {
+    "label": "R.I. Gen. Laws § 31-19.7-3 Helmets under age 21 (webserver.rilegislature.gov, archived)",
+    "url": "https://web.archive.org/web/2026/https://webserver.rilegislature.gov/Statutes/TITLE31/31-19.7/31-19.7-3.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmet"
+    ]
+   },
+   {
+    "label": "R.I. Gen. Laws § 31-1-3 Definitions, (g) electric motorized bicycle (webserver.rilegislature.gov, archived)",
+    "url": "https://web.archive.org/web/2026/https://webserver.rilegislature.gov/Statutes/TITLE31/31-1/31-1-3.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "maxPower",
+     "motorVehicleExclusion"
+    ]
+   }
+  ],
+  "unverified": [
+   "maxWatts",
+   "licenseRequired",
+   "registrationRequired",
+   "insuranceRequired",
+   "class3MinAge",
+   "sidewalks",
+   "labelRequired"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "SC",
+  "name": "South Carolina",
+  "threeClass": false,
+  "definitionCite": "S.C. Code § 56-1-10(29) (electric-assist bicycles and bicycles with helper motors)",
+  "definitionUrl": "https://www.scstatehouse.gov/code/t56c001.php",
+  "maxWatts": 750,
+  "class1Mph": null,
+  "class2Mph": null,
+  "class3Mph": null,
+  "licenseRequired": null,
+  "registrationRequired": null,
+  "insuranceRequired": null,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": null,
+  "helmetUnderAge": null,
+  "helmetClass3All": null,
+  "bikePaths": null,
+  "class3OnPaths": null,
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "No class 1/2/3 system: a single category of 'electric-assist bicycle' / 'bicycle with helper motor' with 2 or 3 wheels, fully operable pedals, an electric motor of no more than 750 watts (or one horsepower) and a top motor-powered speed of less than 20 mph (170-lb rider, paved level surface).",
+   "Manufacturers and distributors must affix a permanent label with wattage and maximum electrically assisted speed; owner may not remove or tamper with it; a modified bike must get a new label.",
+   "Electric-assist bicycles and bicycles with helper motors are not mopeds (moped = over 750 and up to 1,500 watts, or 50 cc).",
+   "Definition added by 2020 Act No. 114 (H.3174), effective February 3, 2020. 2026 Act No. 164 (S.222) also touches § 56-1-10 but concerns utility terrain vehicles, not e-bikes.",
+   "No 2025-2026 e-bike act found on the official site."
+  ],
+  "sources": [
+   {
+    "label": "S.C. Code Title 56 Chapter 1, § 56-1-10(26) and (29) (scstatehouse.gov)",
+    "url": "https://www.scstatehouse.gov/code/t56c001.php",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "maxWatts",
+     "speed",
+     "label",
+     "mopedExclusion"
+    ]
+   }
+  ],
+  "unverified": [
+   "licenseRequired",
+   "registrationRequired",
+   "insuranceRequired",
+   "helmet",
+   "bikePaths",
+   "sidewalks"
+  ],
+  "autreRegime": "South Carolina has one category, the electric-assist bicycle: 750 W or less and under 20 mph on the motor; there is no class 3."
+ },
+ {
+  "code": "SD",
+  "name": "South Dakota",
+  "threeClass": true,
+  "definitionCite": "SDCL § 32-20B-9",
+  "definitionUrl": "https://sdlegislature.gov/Statutes/32-20B-9",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "Class 3: operators under 18 and all passengers regardless of age (§ 32-20B-14). No state helmet rule found for class 1 and 2.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "Class 1 and 2 may use any bicycle path or multi-use path unless the governmental entity with jurisdiction prohibits it. Class 3 not allowed on bicycle or multi-use paths unless the path is within or adjacent to a highway or roadway, or the entity expressly permits it. Class 3 may use nonmotorized natural-surface trails unless prohibited or restricted (§ 32-20B-12).",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Chapter enacted by SL 2019, ch 135.",
+   "Label (from January 1, 2020): class, maximum assisted speed, motor wattage; must be amended after a modification (§ 32-20B-10).",
+   "License, registration and insurance set to false because e-bikes are excluded from 'motor vehicle' in § 32-14-1(17) and § 32-3-1(17) (title/registration chapters) and from 'motorcycle'/'moped' definitions; no e-bike-specific exemption sentence was found.",
+   "Class 3 passengers under 16 are allowed if the bike is designed for passengers (§ 32-20B-13).",
+   "No 2025-2026 change found in the sections read."
+  ],
+  "sources": [
+   {
+    "label": "SDCL § 32-20B-9 (sdlegislature.gov)",
+    "url": "https://sdlegislature.gov/Statutes/32-20B-9",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "SDCL § 32-20B-10 (sdlegislature.gov)",
+    "url": "https://sdlegislature.gov/Statutes/32-20B-10",
+    "readOn": "2026-12-12",
+    "facts": [
+     "label"
+    ]
+   },
+   {
+    "label": "SDCL § 32-20B-12 (sdlegislature.gov)",
+    "url": "https://sdlegislature.gov/Statutes/32-20B-12",
+    "readOn": "2026-12-12",
+    "facts": [
+     "bikePaths"
+    ]
+   },
+   {
+    "label": "SDCL § 32-20B-13 (sdlegislature.gov)",
+    "url": "https://sdlegislature.gov/Statutes/32-20B-13",
+    "readOn": "2026-12-12",
+    "facts": [
+     "class3MinAge"
+    ]
+   },
+   {
+    "label": "SDCL § 32-20B-14 (sdlegislature.gov)",
+    "url": "https://sdlegislature.gov/Statutes/32-20B-14",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmet"
+    ]
+   },
+   {
+    "label": "SDCL § 32-14-1 and § 32-3-1 definitions (sdlegislature.gov)",
+    "url": "https://sdlegislature.gov/Statutes/32-14-1",
+    "readOn": "2026-12-12",
+    "facts": [
+     "motorVehicleExclusion"
+    ]
+   }
+  ],
+  "unverified": [
+   "sidewalks"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "TN",
+  "name": "Tennessee",
+  "threeClass": true,
+  "definitionCite": "Tenn. Code Ann. § 55-8-301",
+  "definitionUrl": "https://publications.tnsosfiles.com/acts/109/pub/pc0823.pdf",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "Class 3: operator and all passengers regardless of age. Class 1 and 2: no e-bike-specific rule found (general bicycle helmet law not verified).",
+  "helmetUnderAge": null,
+  "helmetClass3All": true,
+  "bikePaths": "Class 1 and 2 may be ridden wherever bicycles may travel, including bike lanes, shoulders and paths or trails intended for bicyclists; a local government (by resolution or ordinance) or a state agency (by rule or policy) may regulate or prohibit them for public safety. Class 3 not allowed on paths or trails unless within or adjacent to the street or highway, or permitted by the local government or state agency.",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": "No e-bike on a sidewalk unless the local government or state agency authorizes bicycles on that sidewalk and the electric motor is disabled (2016 Public Chapter 823, § 7(a)(4)).",
+  "labelRequired": true,
+  "notes": [
+   "2026: Public Chapter 651 (SB 1782), signed April 1, 2026. Section 1 (path and trail access rules, § 55-8-306(a)) took effect on signature; Section 2 raised the class 3 minimum operator age from 14 to 16 effective July 1, 2026 (§ 55-8-307(a)).",
+   "Definition requires 2 or 3 wheels, any of which is 20 inches or more in diameter, and a motor of less than 750 watts.",
+   "Not subject to motor vehicle laws: financial responsibility, driver license, titling and registration (2016 Public Chapter 823, § 3).",
+   "Label from January 1, 2017: class, top assisted speed, motor wattage, Arial 9 pt; no new e-bike sold without it.",
+   "Under-16 riders may still be passengers on a class 3 designed for passengers.",
+   "Sources are the official session laws (Secretary of State); the codified TCA text (Lexis) was not read, and later amendments other than PC 651 (e.g. 2019) were not checked."
+  ],
+  "sources": [
+   {
+    "label": "Tennessee Public Chapter No. 823 (2016), SB 1705 (publications.tnsosfiles.com)",
+    "url": "https://publications.tnsosfiles.com/acts/109/pub/pc0823.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "exemptions",
+     "label",
+     "bikePaths",
+     "sidewalks",
+     "helmet"
+    ]
+   },
+   {
+    "label": "Tennessee Public Chapter No. 651 (2026), SB 1782 (publications.tnsosfiles.com)",
+    "url": "https://publications.tnsosfiles.com/acts/114/pub/pc0651.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "bikePaths",
+     "class3MinAge",
+     "reform2026"
+    ]
+   }
+  ],
+  "unverified": [
+   "helmetUnderAge"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "TX",
+  "name": "Texas",
+  "threeClass": true,
+  "definitionCite": "Tex. Transp. Code § 664.001 (classes) and § 541.201 (electric bicycle)",
+  "definitionUrl": "https://capitol.texas.gov/tlodocs/86R/billtext/html/HB02188F.htm",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 15,
+  "minAgeAny": null,
+  "helmet": "No state helmet requirement for e-bike riders found in HB 2188 (2019).",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "The department or a local authority may not prohibit e-bikes on a highway used primarily by motor vehicles, or in an area where non-electric bicycles are allowed, except on a path closed to motor vehicles with a natural surface tread. Local authorities may set speed limits on bicycle paths.",
+  "class3OnPaths": "yes",
+  "sidewalks": "A local authority may prohibit e-bikes on sidewalks.",
+  "labelRequired": true,
+  "notes": [
+   "HB 2188 (86th Legislature, 2019), effective September 1, 2019; chapter 664 (labels) applies to e-bikes manufactured or sold on or after January 1, 2020.",
+   "Motor fewer than 750 watts; class 3 top assisted speed of 28 mph or less (more than 20 mph).",
+   "Owner may not register an e-bike for operation on a public highway (§ 502.143); § 551.107(a): Subtitles A, B and D and Chapter 663 do not apply to e-bike operation (license, financial responsibility).",
+   "Class 3: rider must be at least 15; younger riders may be passengers (§ 551.107(c)).",
+   "2025 (89th Legislature): e-bike bills SB 1865 and HB 4089 were reported as not enacted; not confirmed on the official site.",
+   "The official statute site statutes.capitol.texas.gov did not render (JavaScript app, even with crawl4ai); the enrolled bill text on capitol.texas.gov was used."
+  ],
+  "sources": [
+   {
+    "label": "Texas HB 2188, 86th Legislature, enrolled text (capitol.texas.gov)",
+    "url": "https://capitol.texas.gov/tlodocs/86R/billtext/html/HB02188F.htm",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "label",
+     "class3MinAge",
+     "bikePaths",
+     "sidewalks",
+     "exemptions"
+    ]
+   }
+  ],
+  "unverified": [],
+  "autreRegime": null
+ },
+ {
+  "code": "UT",
+  "name": "Utah",
+  "threeClass": true,
+  "definitionCite": "Utah Code § 41-6a-102",
+  "definitionUrl": "https://le.utah.gov/xcode/Title41/Chapter6A/41-6a-S102.html",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": 8,
+  "helmet": "Since May 6, 2026: riders under 21 operating or riding an e-bike on a highway must wear a helmet meeting 16 C.F.R. Part 1203; does not apply to a rented class 1 e-bike (§ 41-6a-1505).",
+  "helmetUnderAge": 21,
+  "helmetClass3All": false,
+  "bikePaths": "E-bikes may be operated on a path or trail designated for bicycles; a local authority or state agency may regulate or restrict e-bikes, or a specific class, on sidewalks, paths or trails (§ 41-6a-1115.5(2)-(3)).",
+  "class3OnPaths": "yes",
+  "sidewalks": "Allowed unless a local authority or state agency restricts it (§ 41-6a-1115.5(3)(a)).",
+  "labelRequired": true,
+  "notes": [
+   "2026 General Session H.B. 381 (Chapter 334): helmet for under-21 riders on highways effective May 6, 2026; new version of § 41-6a-1115.5 effective May 5, 2027.",
+   "Until May 4, 2027: under 16 may not operate a class 3; under 14 needs parent or guardian supervision with the motor engaged on public property, highway, path or sidewalk; under 8 may not operate with the motor engaged.",
+   "From May 5, 2027: riders 8 to 15 may use the motor on a highway only under direct supervision of a parent or responsible adult, or with a DPS personal electric vehicle safety certificate (§ 41-6a-1512); 16 and older without supervision; under 8 prohibited on a highway. The class-3-under-16 clause does not appear in the 2027 text of § 41-6a-1115.5 (not checked whether moved elsewhere).",
+   "Definition also requires permanently affixed original cranks and full operation as a bicycle without the motor; excludes vehicles able to reach 20 mph or more on motor power alone, or with continuous rated power over 750 W, or with foot pegs; a 'programmable electric assisted bicycle' is also recognized.",
+   "Label applies to Utah-based manufacturers and distributors in Utah (class, top assisted speed, wattage); sellers of non-e-bike electric vehicles under 4 wheels must disclose that the vehicle is not an e-bike.",
+   "License/registration/insurance set to false because an e-bike is subject to the provisions for a bicycle (§ 41-6a-1115.5(1)) and 'bicycle' includes an e-bike (§ 41-6a-102); no explicit exemption sentence was read.",
+   "A peace officer may hold an e-bike ridden by a minor in violation and release it to a parent (2027 text)."
+  ],
+  "sources": [
+   {
+    "label": "Utah Code § 41-6a-102 Definitions, version effective 2026-10-01 (le.utah.gov)",
+    "url": "https://le.utah.gov/xcode/Title41/Chapter6A/C41-6a-S102_2026050620261001.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "Utah Code § 41-6a-1115.5, version effective 2024-05-01, superseded 2027-05-05 (le.utah.gov)",
+    "url": "https://le.utah.gov/xcode/Title41/Chapter6A/C41-6a-S1115.5_2024050120240501.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "class3MinAge",
+     "minAgeAny",
+     "bikePaths",
+     "sidewalks",
+     "label"
+    ]
+   },
+   {
+    "label": "Utah Code § 41-6a-1115.5, version effective 2027-05-05 (le.utah.gov)",
+    "url": "https://le.utah.gov/xcode/Title41/Chapter6A/C41-6a-S1115.5_2026050620270505.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "reform2027",
+     "minAgeAny"
+    ]
+   },
+   {
+    "label": "Utah Code § 41-6a-1505 Protective headgear, version effective 2026-05-06 (le.utah.gov)",
+    "url": "https://le.utah.gov/xcode/Title41/Chapter6A/C41-6a-S1505_2026050620260506.html",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmet"
+    ]
+   },
+   {
+    "label": "Utah Highway Safety Office, E-Bike Safety (highwaysafety.utah.gov)",
+    "url": "https://highwaysafety.utah.gov/ebikes/",
+    "readOn": "2026-12-12",
+    "facts": [
+     "helmet",
+     "reform2026"
+    ]
+   }
+  ],
+  "unverified": [],
+  "autreRegime": null
+ },
+ {
+  "code": "VT",
+  "name": "Vermont",
+  "threeClass": true,
+  "definitionCite": "23 V.S.A. § 4(46)",
+  "definitionUrl": "https://legislature.vermont.gov/statutes/section/23/001/00004",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "No helmet requirement in the e-bike section (23 V.S.A. § 1136a).",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "E-bikes may be ridden where bicycles are allowed, including highways, bike lanes and bicycle or multiuse paths. After notice and a public hearing, a municipality, local authority or State agency may prohibit class 1 or 2 on a path for safety or legal reasons; it may prohibit class 3 on a path. Natural-surface nonmotorized trails: the jurisdiction may regulate e-bike use.",
+  "class3OnPaths": "local",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Motor of less than 750 watts; an e-bike is not a motor vehicle (§ 4(46)(B)).",
+   "Exempt from registration, inspection, title, operator's license and financial responsibility requirements (§ 1136a(b)).",
+   "Class 3 needs a speedometer; under 16 may ride as passenger on a class 3 designed for passengers.",
+   "Label: class, top assisted speed, motor wattage, Arial 9 pt (§ 1136a(g)).",
+   "Enacted by Act 40 of 2021 (S.66). The House Transportation committee reviewed e-bike law on January 14, 2026; no 2026 amendment to § 1136a found (Act 168 of 2026, the transportation bill, was not checked)."
+  ],
+  "sources": [
+   {
+    "label": "23 V.S.A. § 4(46) Definitions (legislature.vermont.gov)",
+    "url": "https://legislature.vermont.gov/statutes/section/23/001/00004",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "23 V.S.A. § 1136a Electric bicycles (legislature.vermont.gov)",
+    "url": "https://legislature.vermont.gov/statutes/section/23/013/01136a",
+    "readOn": "2026-12-12",
+    "facts": [
+     "exemptions",
+     "bikePaths",
+     "class3MinAge",
+     "label"
+    ]
+   },
+   {
+    "label": "Office of Legislative Counsel, Electric Bicycles in Vermont Law, January 14, 2026 (legislature.vermont.gov)",
+    "url": "https://legislature.vermont.gov/Documents/2026/Workgroups/House%20Transportation/Legislative%20Counsel/W~Damien%20Leonard~Electric%20Bike%20Laws%20in%20Vermont~1-14-2026.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "summary",
+     "insurance"
+    ]
+   }
+  ],
+  "unverified": [
+   "sidewalks"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "VA",
+  "name": "Virginia",
+  "threeClass": true,
+  "definitionCite": "Va. Code § 46.2-100",
+  "definitionUrl": "https://law.lis.virginia.gov/vacode/title46.2/chapter1/section46.2-100/",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": "Class 3: every operator and passenger must wear a helmet meeting CPSC or ASTM standards (§ 46.2-904.1(G)). Class 1 and 2: no state rule in § 46.2-904.1.",
+  "helmetUnderAge": null,
+  "helmetClass3All": true,
+  "bikePaths": "E-bikes may be ridden where bicycles are allowed, including bicycle lanes and bicycle or shared-use paths. A locality or state agency may prohibit class 1 or 2 on a path after notice and public hearing if needed for safety or legal compliance; it may prohibit class 3 on a path. Natural-surface nonmotorized trails may be regulated.",
+  "class3OnPaths": "yes",
+  "sidewalks": "Localities may prohibit riding on designated sidewalks or crosswalks (signs required); riders must yield to pedestrians and give an audible signal (§ 46.2-904).",
+  "labelRequired": true,
+  "notes": [
+   "Electric power-assisted bicycle: no more than 3 wheels, pedals, a seat, and an electric motor with an input of no more than 750 watts; not a motor vehicle.",
+   "Exempt from driver's license, registration, title, financial responsibility and license plate provisions (§ 46.2-904.1(B)).",
+   "Label from January 1, 2021: class, top assisted speed, motor wattage, Arial 9 pt. Class 3 needs a speedometer.",
+   "No minimum age appears in § 46.2-904.1 (history: 2020, cc. 59, 260).",
+   "Helmet laws a locality may adopt for young riders were not checked."
+  ],
+  "sources": [
+   {
+    "label": "Va. Code § 46.2-100 Definitions (law.lis.virginia.gov)",
+    "url": "https://law.lis.virginia.gov/vacode/title46.2/chapter1/section46.2-100/",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "Va. Code § 46.2-904.1 Electric power-assisted bicycles (law.lis.virginia.gov)",
+    "url": "https://law.lis.virginia.gov/vacode/title46.2/chapter9/section46.2-904.1/",
+    "readOn": "2026-12-12",
+    "facts": [
+     "exemptions",
+     "label",
+     "helmet",
+     "bikePaths"
+    ]
+   },
+   {
+    "label": "Va. Code § 46.2-904 Use of sidewalks and shared-use paths (law.lis.virginia.gov)",
+    "url": "https://law.lis.virginia.gov/vacode/title46.2/chapter9/section46.2-904/",
+    "readOn": "2026-12-12",
+    "facts": [
+     "sidewalks"
+    ]
+   }
+  ],
+  "unverified": [
+   "helmetUnderAge"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "WA",
+  "name": "Washington",
+  "threeClass": true,
+  "definitionCite": "RCW 46.04.169",
+  "definitionUrl": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.04.169",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "No statewide e-bike helmet requirement found in RCW 46.04.169, 46.20.500, 46.37.690 or 46.61.710.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "Class 1 and 2 may use shared-use paths and any part of a highway designated for bicycles, subject to restrictions by local jurisdictions or state agencies. Class 3 may use facilities within or adjacent to a highway but not shared-use paths unless a local jurisdiction allows it. Nonmotorized natural-surface trails are closed to e-bikes unless the managing authority allows them (RCW 46.61.710).",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": "Class 3 may not be ridden on a sidewalk unless there is no alternative route on a bicycle or pedestrian path or a local ordinance allows it (RCW 46.61.710). Class 1 and 2 follow bicycle rules.",
+  "labelRequired": true,
+  "notes": [
+   "2026: Chapter 159, Laws of 2026 (ESSB 6110) amended RCW 46.04.169 (history read on the RCW page): excludes any vehicle able to exceed 20 mph on motor power alone and any vehicle designed or sold to be easily reconfigured (switch, software, app) out of e-bike limits; also a legislative note on electric motorcycles. Effective date (reported as June 11, 2026) not read on the session law itself.",
+   "Motor power output of no more than 750 watts; class 3 must have a speedometer.",
+   "No driver's license required; under 16 may not operate a class 3 (RCW 46.20.500(3)).",
+   "Label from July 1, 2018: class, top assisted speed, motor wattage, Arial 9 pt (RCW 46.37.690).",
+   "Registration and insurance set to false because an e-bike is subject to the same provisions of Title 46 as a bicycle (RCW 46.37.690(3)); no explicit exemption sentence was read.",
+   "Local helmet ordinances exist in some cities but were not checked."
+  ],
+  "sources": [
+   {
+    "label": "RCW 46.04.169 Electric-assisted bicycle (app.leg.wa.gov)",
+    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.04.169",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "reform2026"
+    ]
+   },
+   {
+    "label": "RCW 46.20.500 (app.leg.wa.gov)",
+    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.20.500",
+    "readOn": "2026-12-12",
+    "facts": [
+     "license",
+     "class3MinAge"
+    ]
+   },
+   {
+    "label": "RCW 46.37.690 Electric-assisted bicycle label (app.leg.wa.gov)",
+    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.37.690",
+    "readOn": "2026-12-12",
+    "facts": [
+     "label",
+     "bicycleRules"
+    ]
+   },
+   {
+    "label": "RCW 46.61.710 (app.leg.wa.gov)",
+    "url": "https://app.leg.wa.gov/RCW/default.aspx?cite=46.61.710",
+    "readOn": "2026-12-12",
+    "facts": [
+     "bikePaths",
+     "sidewalks"
+    ]
+   }
+  ],
+  "unverified": [],
+  "autreRegime": null
+ },
+ {
+  "code": "WV",
+  "name": "West Virginia",
+  "threeClass": true,
+  "definitionCite": "W. Va. Code § 17C-1-70",
+  "definitionUrl": "https://code.wvlegislature.gov/17C-1-70/",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": "All classes: operators and passengers under 15 must wear a bicycle helmet (Child Bicycle Safety Act) (§ 17C-11-8(i)(2)).",
+  "helmetUnderAge": 15,
+  "helmetClass3All": false,
+  "bikePaths": "Class 1 and 2 have the same rights as non-electric bicycles on roads and trails where bicycles are allowed. Class 3 may not be ridden on a bicycle path, multiuse trail or single-use trail unless within a highway or roadway, or the jurisdiction expressly permits it. No special access beyond regular bicycles.",
+  "class3OnPaths": "no-unless-allowed",
+  "sidewalks": null,
+  "labelRequired": null,
+  "notes": [
+   "Electric bicycle: 2 or 3 wheels, fully operable pedals and a motor of fewer than 750 watts.",
+   "Exempt from Chapters 17A, 17B and 17D (registration, title, driver's license, financial responsibility) (§ 17C-11-8(b)).",
+   "Class 3 needs a speedometer; class 2 may use a throttle; no operation under the influence.",
+   "The official text of § 17C-11-8(i) shows only subdivision (2) (helmet); no subdivision (1) setting a class 3 minimum age appears, so class3MinAge is null.",
+   "No label requirement found in §§ 17C-1-70 or 17C-11-8.",
+   "Last amended by HB 2062 (2023). No 2025-2026 change found in the code history."
+  ],
+  "sources": [
+   {
+    "label": "W. Va. Code § 17C-1-70 Electric bicycles; definitions (code.wvlegislature.gov)",
+    "url": "https://code.wvlegislature.gov/17C-1-70/",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes"
+    ]
+   },
+   {
+    "label": "W. Va. Code § 17C-11-8 Electric bicycles; requirements; exclusions; age restrictions (code.wvlegislature.gov)",
+    "url": "https://code.wvlegislature.gov/17C-11-8/",
+    "readOn": "2026-12-12",
+    "facts": [
+     "exemptions",
+     "bikePaths",
+     "helmet"
+    ]
+   }
+  ],
+  "unverified": [
+   "class3MinAge",
+   "sidewalks",
+   "labelRequired"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "WI",
+  "name": "Wisconsin",
+  "threeClass": true,
+  "definitionCite": "Wis. Stat. § 340.01(15ph)",
+  "definitionUrl": "https://docs.legis.wisconsin.gov/2019/related/acts/34.pdf",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": 16,
+  "minAgeAny": null,
+  "helmet": "No e-bike helmet requirement in 2019 Wisconsin Act 34.",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "E-bikes may be ridden with the motor on bikeways, subject to restrictions by DNR rule, municipal or county ordinance, or DOT rule on bikeways under their jurisdiction (§ 346.806(3), § 349.18(4)).",
+  "class3OnPaths": "local",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "Created by 2019 Wisconsin Act 34 (AB 132), published November 21, 2019.",
+   "Motor of 750 watts or less; an e-bike is not a motor vehicle, moped or motor bicycle.",
+   "Not subject to chs. 341-344: financial responsibility, operator's licenses, registration, certificates of title (§ 346.806(2)).",
+   "Under 16 may be a passenger on a class 3 designed for passengers; class 3 needs a speedometer.",
+   "Label (after January 1, 2018): class, cut-off speed, wattage, Arial 9 pt (§ 347.489(3m)).",
+   "docs.legis.wisconsin.gov timed out from this network; the Act was read on an Internet Archive capture (2026-08-10) of the official PDF. Amendments after 2019 were NOT checked."
+  ],
+  "sources": [
+   {
+    "label": "2019 Wisconsin Act 34 (docs.legis.wisconsin.gov, Internet Archive capture 2026-08-10)",
+    "url": "https://web.archive.org/web/20260810/https://docs.legis.wisconsin.gov/2019/related/acts/34.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "exemptions",
+     "bikePaths",
+     "class3MinAge",
+     "label"
+    ]
+   }
+  ],
+  "unverified": [
+   "sidewalks"
+  ],
+  "autreRegime": null
+ },
+ {
+  "code": "WY",
+  "name": "Wyoming",
+  "threeClass": true,
+  "definitionCite": "Wyo. Stat. § 31-1-101(a)(xxxiv)",
+  "definitionUrl": "https://www.wyoleg.gov/2019/Enroll/SF0081.pdf",
+  "maxWatts": 750,
+  "class1Mph": 20,
+  "class2Mph": 20,
+  "class3Mph": 28,
+  "licenseRequired": false,
+  "registrationRequired": false,
+  "insuranceRequired": false,
+  "class3MinAge": null,
+  "minAgeAny": null,
+  "helmet": "No e-bike helmet requirement in the 2019 act (Enrolled Act 45, SF0081).",
+  "helmetUnderAge": null,
+  "helmetClass3All": false,
+  "bikePaths": "A local authority or state agency may regulate any class of e-bike on trails under its jurisdiction, including nonmotorized natural-surface trails (§ 31-5-707(f)).",
+  "class3OnPaths": "local",
+  "sidewalks": null,
+  "labelRequired": true,
+  "notes": [
+   "SF0081 (2019), effective July 1, 2019: created § 31-5-707 and the definition.",
+   "Motor of less than 750 watts; an e-bike is not a motor vehicle, moped, motorcycle or motor-driven cycle.",
+   "Not subject to state provisions on financial responsibility, driver's licenses, registration, certificates of title (§ 31-5-707(a)). Trap: local authorities may require registration and licensing of e-bikes, with a fee (§ 31-5-109(a)(vii)).",
+   "Label from January 1, 2020: class, top assisted speed, motor wattage, 9 pt.",
+   "No class 3 age limit in the enrolled 2019 act.",
+   "Later amendments (2020-2026) to § 31-5-707 were NOT checked (web search budget used up)."
+  ],
+  "sources": [
+   {
+    "label": "Wyoming Enrolled Act No. 45, SF0081, 2019 General Session (wyoleg.gov)",
+    "url": "https://www.wyoleg.gov/2019/Enroll/SF0081.pdf",
+    "readOn": "2026-12-12",
+    "facts": [
+     "definition",
+     "classes",
+     "exemptions",
+     "label",
+     "bikePaths",
+     "localRegistration"
+    ]
+   }
+  ],
+  "unverified": [
+   "sidewalks"
+  ],
+  "autreRegime": null
+ }
+]

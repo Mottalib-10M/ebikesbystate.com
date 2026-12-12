@@ -1,0 +1,8 @@
+[
+ {"page": "/en/e-bike-rebates/", "chiffre": "Colorado e-bike tax credit: $450 off from January 1, 2027 (now $225)", "source": "Colorado Energy Office, energyoffice.colorado.gov/ebike-tax-credit", "relireLe": "2027-01-02"},
+ {"page": "/en/e-bike-laws-illinois/", "chiffre": "Illinois minimum age 15 for class 1 and 2 (P.A. 104-0854) takes effect January 1, 2027: set minAgeAny in etats.json", "source": "ilga.gov, Public Act 104-0854", "relireLe": "2027-01-02"},
+ {"page": "/en/", "chiffre": "Oregon class 1 allowed from age 14 from January 1, 2027 (2026 c.101, HB 4007)", "source": "oregonlegislature.gov", "relireLe": "2027-01-02"},
+ {"page": "/en/e-bike-vs-car-cost/", "chiffre": "IRS standard mileage rate for 2027 (notice expected late December 2026)", "source": "irs.gov newsroom", "relireLe": "2027-01-05"},
+ {"page": "/en/e-bike-rebates/", "chiffre": "Burlington Electric e-bike rebate offer ends December 31, 2026: renewed or closed", "source": "burlingtonelectric.com/ebike", "relireLe": "2027-01-02"},
+ {"page": "/en/e-bike-rebates/", "chiffre": "Colorado income-qualified rebate window January 11-18, 2027; New Orleans round 2 opens February 15, 2027; Charlottesville January 2027 entries", "source": "energyoffice.colorado.gov, nola.gov, charlottesville.gov", "relireLe": "2027-01-19"}
+]

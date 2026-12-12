@@ -15,7 +15,7 @@ export type Outil =
   | { kind: 'aides'; etat?: string }
   | { kind: 'trajet' }
   | { kind: 'batterie'; modele?: string }
-  | { kind: 'modeles'; categorie?: Categorie };
+  | { kind: 'modeles'; categorie?: Categorie; tri?: 'price' | 'weight' | 'battery' | 'range' };
 export interface FAQ { q: string; a: string }
 
 /** Writing tools passed to every page body: internal links, tables, the engine. */

@@ -7,7 +7,7 @@ import { MODELES, classeModele, nomModele } from '../lib/engine/modeles';
 const n = (f: (e: (typeof ETATS)[number]) => boolean) => ETATS.filter(f).length;
 const liste = (codes: string[]) => codes.map((c) => etat(c)?.name ?? c).join(', ');
 const stats = () => {
-  const trois = n((e) => e.threeClass);
+  const trois = n((e) => e.threeClass === true);
   const c3_16 = n((e) => e.class3MinAge === 16);
   const c3_age = n((e) => e.class3MinAge !== null);
   const casqueC3 = n((e) => !!e.helmetClass3All);
@@ -15,7 +15,7 @@ const stats = () => {
   const permis = ETATS.filter((e) => e.licenseRequired).map((e) => e.code);
   const immat = ETATS.filter((e) => e.registrationRequired).map((e) => e.code);
   const sentiers = n((e) => e.class3OnPaths === 'no-unless-allowed');
-  const sans = ETATS.filter((e) => !e.threeClass).map((e) => e.code);
+  const sans = ETATS.filter((e) => e.threeClass === false).map((e) => e.code);
   const ouverts = AIDES.filter(actif);
   const clos = AIDES.filter((a) => !actif(a));
   const mixtes = MODELES.filter((m) => classeModele(m).mixte);
@@ -24,7 +24,7 @@ const stats = () => {
 
 export const HOME = {
   title: 'E-Bike Laws by State 2026: Classes, Age, Helmet, Rebates',
-  description: 'E-bike laws by state for 2026: class 1, 2 or 3, minimum age, helmet, bike paths, license, and the e-bike rebates open now, each read on the official text and dated.',
+  description: 'E-bike laws by state for 2026: class 1, 2 or 3, minimum age, helmet, bike paths, license, and the e-bike rebates open now, each read on the official text.',
   h1: 'E-bike laws by state in 2026: what you may ride, where, and the rebates',
   intro: (_h: Helpers) => `E-bike laws by state decide who may ride which class, from what age, with or without a helmet and on which paths. Choose your state and your bike’s class: the answer comes from your state’s own statute.`,
   resume: (h: Helpers) => {

@@ -8,7 +8,7 @@ import RAW from '../../data/etats.json';
 
 export interface SourceEtat { label: string; url: string; readOn: string; facts?: string[] }
 export interface Etat {
-  code: string; name: string; threeClass: boolean;
+  code: string; name: string; threeClass: boolean | null;
   definitionCite: string | null; definitionUrl: string | null;
   maxWatts: number | null; class1Mph: number | null; class2Mph: number | null; class3Mph: number | null;
   licenseRequired: boolean | null; registrationRequired: boolean | null; insuranceRequired: boolean | null;
@@ -63,12 +63,14 @@ export interface Verdict {
 
 const oui = (b: boolean | null, si: string, non: string, inconnu = 'not settled by the state text we read') => (b === null ? inconnu : b ? si : non);
 
-/** Helmet rule for one rider on one class in one state. */
+/** Helmet rule for one rider on one class in one state. A helmet age the official text did not settle is never read as « none ». */
 export function casque(e: Etat, classe: Classe, age: number): { requis: boolean | null; texte: string } {
   if (classe === 3 && e.helmetClass3All) return { requis: true, texte: `Required on a class 3 at any age in ${e.name}.` };
   if (e.helmetUnderAge !== null && age < e.helmetUnderAge) return { requis: true, texte: `Required in ${e.name} for riders under ${e.helmetUnderAge}.` };
-  if (e.helmetUnderAge !== null || e.helmetClass3All !== null) return { requis: false, texte: `Not required by ${e.name} law at ${age}${classe === 3 && e.helmetClass3All === false ? ' on a class 3' : ''}; a city can still require one.` };
-  return { requis: null, texte: e.helmet ?? 'No state helmet rule confirmed for e-bikes.' };
+  const ageIncertain = e.helmetUnderAge === null && e.unverified.includes('helmetUnderAge');
+  const c3Incertain = classe === 3 && e.helmetClass3All === null;
+  if (ageIncertain || c3Incertain) return { requis: null, texte: e.helmet ? `As read in ${e.name}’s text: ${e.helmet}` : `${e.name}’s text we read does not settle a helmet rule${ageIncertain ? ' by age' : ''}${c3Incertain ? ' for class 3' : ''}; wear one, and check your city.` };
+  return { requis: false, texte: `Not required by ${e.name} law at ${age}${classe === 3 ? ' on a class 3' : ''}; a city can still require one.` };
 }
 
 /** Where a class may ride: road, bike path, sidewalk. */
@@ -87,9 +89,13 @@ export function verdict(e: Etat, classe: Classe, age: number): Verdict {
   const avertissements: string[] = [];
   let ton: Ton = 'favorable';
   let reponse = `Yes, a class ${classe} is allowed`;
-  if (!e.threeClass) {
+  if (e.threeClass === null) {
     ton = 'attention';
-    reponse = `${e.name} has no class system`;
+    reponse = 'Not confirmed';
+    avertissements.push(`We could not read ${e.name}’s e-bike rules on an official site: the lines below are not settled. Check with the state’s motor vehicle agency.`);
+  } else if (!e.threeClass) {
+    ton = 'attention';
+    reponse = `Other categories in ${e.name}`;
     avertissements.push(e.autreRegime ?? `${e.name} does not use the three e-bike classes; read the state rule below before you ride.`);
   }
   if (e.minAgeAny !== null && age < e.minAgeAny) { ton = 'defavorable'; reponse = `No: ${e.minAgeAny} or older in ${e.name}`; }

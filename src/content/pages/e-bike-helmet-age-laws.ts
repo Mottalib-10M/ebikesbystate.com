@@ -11,7 +11,7 @@ export default defineGuide({
   en: {
     slug: 'e-bike-helmet-age-laws', nav: 'Helmet and age rules', card: 'Helmet ages and minimum ages, state by state',
     title: 'E-Bike Helmet and Age Laws 2026: Every State Compared',
-    description: 'E-bike helmet and age laws for 2026 in every state: who must wear a helmet, the class 3 minimum age, the few states with an age for any e-bike, read on the official texts.',
+    description: 'E-bike helmet and age laws for 2026 in every state: who must wear a helmet, the class 3 minimum age and the states with an age for any e-bike, read on statutes.',
     h1: 'E-bike helmet and age laws: what applies to you or your child',
     intro: () => `E-bike helmet laws follow age in most states and class in ${nb((e) => !!e.helmetClass3All)}, where every class 3 rider needs one. Type the rider’s age and choose the state and class.`,
     resume: () => { const a = parAge(); return `Two rules decide most cases. The first is a helmet age: ${a.length ? a.map(([n, s]) => `under ${n} in ${s.length} ${s.length === 1 ? 'jurisdiction' : 'jurisdictions'}`).join(', ') : 'varies'}, read on the state texts in December 2026. The second is class: ${nb((e) => !!e.helmetClass3All)} jurisdictions require a helmet on a class 3 for every rider, adult or not. Minimum ages are rarer. ${nb((e) => e.class3MinAge !== null)} jurisdictions set one for class 3, most often 16, and ${nb((e) => e.minAgeAny !== null)} set one for any e-bike. Parents should read both lines: a 15-year-old may ride a class 1 legally with a helmet in a state where a class 3 is closed to them. Cities and counties can go further than the state on helmets, and some do; the checker shows the state rule and says so.`; },

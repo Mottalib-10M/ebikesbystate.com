@@ -13,7 +13,7 @@ import { CONTACT_EMAIL } from '../data/site-config';
 interface Props { lang: Locale }
 const { lang } = Astro.props;
 const title = 'E-Bikes By State method: statutes, rebates and bike figures';
-const description = 'How E-Bikes By State reads 51 e-bike statutes on official sites, sorts a bike into class 1, 2 or 3, picks a rebate amount and prices a commute, and what it leaves out.';
+const description = 'How E-Bikes By State reads 51 e-bike statutes on official sites, sorts a bike into class 1, 2 or 3, picks a rebate amount and prices a commute, and its limits.';
 const h1 = 'Method and sources';
 const path = route('method', lang);
 const S = P.sources as Record<string, { url: string; label: { en: string }; published?: string }>;
