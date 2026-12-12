@@ -41,6 +41,7 @@ const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No
     <div class="pt-1">
       <h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
       <p class="mt-2 text-base text-white max-sm:text-[0.95rem] sm:text-lg">{x.intro(H)}</p>
+      <p class="mt-2 text-base text-white"><a href={route('e-bike-rebates', lang)} class="font-semibold text-white underline">Buying a bike? See the rebate where you live</a></p>
       <div data-outil class="mt-4 rounded-xl border-t-[6px] border-[#0A3161] bg-white text-navy-900"><Outil lang={lang} id="accueil" outil={{ kind: 'regles' }} methodHref={route('method', lang)} /></div>
     </div>
   </Fragment>

@@ -97,6 +97,11 @@ export default function RulesTool({ id, classe: classePage, etat: etatPage, mode
         : aides.length ? { texte: `No ${e.name} rebate is confirmed open as of ${new Date(P.retrieved_at + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}: ${aides.map((a) => `${a.name}${a.area ? ` (${a.area})` : ''}, status not confirmed`).join('; ')}.`, lien: ['See the details', aidesHref] as [string, string] }
         : page && !etatPage ? { texte: `${e.name}: the statute, the exceptions and what changed recently.`, lien: [`Open the ${e.name} page`, page] as [string, string] }
           : { texte: aides.length ? `No ${e.name} rebate is confirmed open as of ${new Date(P.retrieved_at + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}${aides.length ? `: ${aides.map((a) => `${a.name} (${a.area ?? e.name}), status not confirmed`).join('; ')}` : ''}.` : 'Before you buy or ride: check that the label on the frame shows the class, the top assisted speed and the motor’s power.' };
+    const locales = ouvertsSurs.filter((a) => a.level !== 'state');
+    const ligneAide = !ouvertsSurs.length ? `No rebate is open in ${e.name} right now${aides.length ? ` (not confirmed: ${aides.map((a) => a.area ?? a.name).join(', ')})` : ''}.`
+      : locales.length === ouvertsSurs.length ? `No statewide rebate is open in ${e.name} right now; local only: ${locales.map((a) => `${a.name} (${a.area})`).join('; ')}.`
+      : `Open in ${e.name}: ${ouvertsSurs.map((a) => a.name).join('; ')}.`;
+    v.lignes = [...v.lignes, ['Rebates', ligneAide]];
     result = (
       <>
         <Head label={`${e.name}, rider aged ${age}`} value={`class ${k}${m ? ` · ${nomModele(m)}` : ''}`} reponse={v.reponse} ton={v0.neutre && !focus ? undefined : v.ton} sub={v0.neutre && !focus ? `At ${age}, nothing in the state text we read stops you riding a class ${k}. Cities and parks can add their own rules.` : undefined} verdict />

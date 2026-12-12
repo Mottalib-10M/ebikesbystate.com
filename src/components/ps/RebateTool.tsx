@@ -21,8 +21,10 @@ const jour = (iso: string) => new Date(iso.length === 7 ? `${iso}-01T12:00:00Z` 
 function etape(a?: import('../../lib/engine/aides').Aide): { texte: string; lien?: [string, string] } {
   if (!a) return { texte: 'No state or city program is open for now; programs reopen with new funding, so check again before a purchase.' };
   const h = a.howItWorks ?? '';
+  // A lottery or sign-up comes first, whatever the shop step says (WSDOT: lottery, then a discount at the shop).
+  if (/lottery|sign-up|selected|entries/i.test(`${h} ${a.statusDetail ?? ''}`)) return { texte: `${a.name}: apply on the ${a.admin} page${a.status === 'upcoming' && a.opens ? ' when it opens' : ''}${/lottery/i.test(`${h} ${a.statusDetail ?? ''}`) ? '; winners are drawn by lottery. Buy only once you are selected' : '. Buy only once you have the voucher'}, at a participating shop.`, lien: ['Open the official page', a.officialUrl] };
   if (/register|off the price/.test(h)) return { texte: `${a.name}: taken off the price at a participating shop, nothing to apply for first.`, lien: ['Participating shops', a.officialUrl] };
-  if (/after purchase|check/.test(h)) return { texte: `${a.name}: buy first, keep the dated receipt, then claim on the ${a.admin} page.`, lien: ['Open the official page', a.officialUrl] };
+  if (/after purchase|check|within \d+ days/.test(h)) return { texte: `${a.name}: buy first, keep the dated receipt, then claim on the ${a.admin} page.`, lien: ['Open the official page', a.officialUrl] };
   return { texte: `${a.name}: apply on the ${a.admin} page${a.status === 'upcoming' && a.opens ? ` when it opens` : ''}, before you buy.`, lien: ['Open the official page', a.officialUrl] };
 }
 
@@ -52,7 +54,7 @@ export default function RebateTool({ id, etat: etatPage }: Props) {
     const ouverts = r.programmes;
     result = (
       <>
-        <Head label={`Your rebate ${lieuAide(r, e.name)} for a ${usd(prix)} bike`} value={r.total > 0 ? usd(r.total) : ouverts.length ? 'Amount not published' : 'No program open'} sub={r.total > 0 ? `Net cost after this rebate: about ${usd(Math.max(0, prix - r.total))} before sales tax.${modeste === 'unsure' ? ' This is the amount anyone eligible gets; with a low enough income you may get more, see each program.' : ''}${(() => { const h = ouverts.find((p) => p.aide.hausse && P.retrieved_at < p.aide.hausse.le && p.montant === r.total)?.aide.hausse; return h ? ` Buying on or after ${jour(h.le)}? This discount rises to ${usd(h.montant)} (net about ${usd(Math.max(0, prix - h.montant))}).` : ''; })()}` : undefined} />
+        <Head label={`Your rebate ${lieuAide(r, e.name)} for a ${usd(prix)} bike`} value={r.total > 0 ? usd(r.total) : ouverts.length ? 'Amount not published' : 'No program open'} sub={r.total > 0 ? `Net cost after this rebate: about ${usd(Math.max(0, prix - r.total))} before sales tax.${modeste === 'unsure' ? ' This is the amount anyone eligible gets; with a low enough income you may get more, see each program.' : ''}${(() => { const h = ouverts.find((p) => p.aide.hausse && P.retrieved_at < p.aide.hausse.le && p.montant === r.total)?.aide.hausse; return h ? ` Buying on or after ${jour(h.le)}? This discount rises to ${usd(h.montant)} (net about ${usd(Math.max(0, prix - h.montant))}).` : ''; })()}` : ouverts.length ? undefined : `No rebate is open in ${e.name} right now; programs reopen with new funding, so check again before you buy.`} />
         {ouverts.length > 0 && <ul className="mt-3 space-y-3 text-sm">
           {ouverts.map(({ aide: a, montant, prixDepasse }) => (
             <li key={a.id} className="rounded-lg border border-navy-200 bg-white p-3">
