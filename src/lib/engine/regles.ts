@@ -63,6 +63,8 @@ export function classer(v: Velo, e?: Etat): Classement {
 export type Ton = 'favorable' | 'attention' | 'defavorable';
 export interface Verdict {
   ton: Ton; reponse: string; lignes: Array<[string, string]>; avertissements: string[];
+  /** No verdict colour: the state text settles nothing that stops this rider, but does not say « yes » either (adult, age rule not found). */
+  neutre?: boolean;
 }
 
 const oui = (b: boolean | null, si: string, non: string, inconnu = 'not settled by the state text we read') => (b === null ? inconnu : b ? si : non);
@@ -73,7 +75,7 @@ export function casque(e: Etat, classe: Classe, age: number): { requis: boolean 
   if (e.helmetUnderAge !== null && age < e.helmetUnderAge) return { requis: true, texte: `Required in ${e.name} for riders under ${e.helmetUnderAge}.` };
   const ageIncertain = e.helmetUnderAge === null && e.unverified.includes('helmetUnderAge');
   const c3Incertain = classe === 3 && e.helmetClass3All === null;
-  if (ageIncertain || c3Incertain) return { requis: null, texte: `No ${e.name} helmet rule${c3Incertain && !ageIncertain ? ' for class 3' : ''} found in the state text we read: check local rules; a city can require one.` };
+  if (ageIncertain || c3Incertain) return { requis: null, texte: `No ${e.name} helmet rule${c3Incertain && !ageIncertain ? ' for class 3' : ''} found in its e-bike law. A city or park can require one, and at e-bike speeds a helmet is wise.` };
   return { requis: false, texte: `Not required by ${e.name} law at ${age}${classe === 3 ? ' on a class 3' : ''}; a city can still require one.` };
 }
 
@@ -98,7 +100,7 @@ export function chemins(e: Etat, classe: Classe): string {
   const c = CLAIR_[e.code];
   const tete = (t: string) => (/^Roads/.test(t) ? t : `Roads and bike lanes: yes. ${t}`);
   if (classe === 3 && c?.c3) return tete(c.c3);
-  if (classe === 3 && e.class3OnPaths === 'no-unless-allowed') return 'Roads and bike lanes: yes. Bike paths and multi-use trails: no, unless the path’s owner allows class 3.';
+  if (classe === 3 && e.class3OnPaths === 'no-unless-allowed') return /adjacent|within (a |the )?(street|highway|roadway)/i.test(e.bikePaths ?? '') ? 'Roads and bike lanes: yes. Bike paths and multi-use trails: only those along a road, or where the path’s manager allows class 3 (look for a sign).' : 'Roads and bike lanes: yes. Bike paths and multi-use trails: no, unless the path’s manager allows class 3 (look for a sign).';
   if (classe === 3 && e.class3OnPaths === 'local') return 'Roads and bike lanes: yes. Trails and paths: the local authority or trail owner decides.';
   if (c) return tete(c.c12);
   return 'Roads and bike lanes: yes. Paths and trails: not settled by the state text we read.';
@@ -125,22 +127,24 @@ export function verdict(e: Etat, classe: Classe, age: number): Verdict {
   if (e.minAgeAny !== null && age < e.minAgeAny) { ton = 'defavorable'; reponse = `No: ${e.minAgeAny} or older in ${e.name}`; }
   else if (classe === 3 && e.class3MinAge !== null && age < e.class3MinAge) { ton = 'defavorable'; reponse = `No: class 3 is ${e.class3MinAge}+ in ${e.name}`; }
   // Never a bare « Yes » on a rule the state text did not settle (coordinator, 2026-12-12): the answer says so.
+  let neutre = false;
   const flou = (champ: 'minAgeAny' | 'class3MinAge') => e[champ] === null && (e.threeClass === null || e.unverified.includes(champ));
   const c = casque(e, classe, age);
   if (ton !== 'defavorable' && e.threeClass !== null && (flou('minAgeAny') || (classe === 3 && flou('class3MinAge')))) {
     ton = 'attention';
-    reponse = classe === 3 && flou('class3MinAge') ? 'No state age rule found for class 3: check local rules' : 'No state age rule found: check local rules';
+    if (age >= 18) { neutre = true; reponse = `No age limit found in ${e.name}’s e-bike law`; }
+    else reponse = classe === 3 && flou('class3MinAge') ? `No ${e.name} age rule found for class 3: check local rules` : `No ${e.name} age rule found: check local rules`;
   } else if (c.requis && ton === 'favorable') { ton = 'attention'; reponse = `Yes, with a helmet`; }
   else if (c.requis === null && ton === 'favorable') { ton = 'attention'; reponse = 'Allowed; no state helmet rule found'; }
   lignes.push(['Helmet', c.texte]);
   lignes.push(['Where you can ride', chemins(e, classe)]);
-  lignes.push(['Sidewalks', e.sidewalks ? enClair(e.sidewalks) : 'Not settled by the state text: check your city’s rule.']);
+  lignes.push(['Sidewalks', e.sidewalks ? enClair(e.sidewalks) : `${e.name}’s e-bike law does not say: many cities set their own sidewalk rule, so check yours.`]);
   lignes.push(['Driver’s license', e.licenseRequired && e.licenseNote ? e.licenseNote : oui(e.licenseRequired, 'Required', 'Not required')]);
   lignes.push(['Registration and plate', oui(e.registrationRequired, 'Required', 'Not required')]);
   lignes.push(['Insurance', oui(e.insuranceRequired, 'Required', 'Not required')]);
-  if (classe === 3) lignes.push(['Minimum age, class 3', e.class3MinAge !== null ? `${e.class3MinAge}` : flou('class3MinAge') ? 'Not settled by the state text we read' : 'No state rule']);
-  lignes.push(['Minimum age, any e-bike', e.minAgeAny !== null ? `${e.minAgeAny}` : flou('minAgeAny') ? 'Not settled by the state text we read' : 'No state rule']);
-  return { ton, reponse, lignes, avertissements };
+  if (classe === 3) lignes.push(['Minimum age, class 3', e.class3MinAge !== null ? `${e.class3MinAge}` : flou('class3MinAge') ? 'None found in the state text' : 'No state rule']);
+  lignes.push(['Minimum age, any e-bike', e.minAgeAny !== null ? `${e.minAgeAny}` : flou('minAgeAny') ? 'None found in the state text' : 'No state rule']);
+  return { ton, reponse, lignes, avertissements, neutre };
 }
 
 /** States ranked by how much of their rule the official text settles (used on the method page). */

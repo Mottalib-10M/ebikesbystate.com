@@ -74,10 +74,15 @@ describe('lieuAide', () => {
   it('Denver when only Denver pays', () => expect(lieuAide(aidesPour('CO', 1800, true), 'Colorado')).toMatch(/Colorado|Denver/));
 });
 
+describe('adulte, règle d’âge introuvable', () => {
+  it('neutral answer, never Yes', () => { const v = verdict({ ...base, minAgeAny: null, unverified: ['minAgeAny'] }, 1, 30); expect(v.neutre).toBe(true); expect(v.reponse).not.toMatch(/^Yes/); });
+  it('minor: caution', () => { const v = verdict({ ...base, minAgeAny: null, unverified: ['minAgeAny'] }, 1, 14); expect(v.neutre).toBe(false); expect(v.ton).toBe('attention'); });
+});
+
 describe('chemins en clair', () => {
   it('a state sentence, roads first', () => expect(chemins({ ...base, code: 'FL' }, 1)).toMatch(/^Roads and bike lanes: yes\. Bike and multi-use paths: yes/));
   it('no double « Roads » (New York)', () => expect(chemins({ ...base, code: 'NY' }, 2)).toMatch(/^Roads posted at 30 mph/));
-  it('class 3 kept off paths where the state says so', () => expect(chemins({ ...base, code: 'AZ' }, 3)).toMatch(/no, unless the path’s owner allows class 3/));
+  it('class 3 kept off paths where the state says so', () => expect(chemins(ETATS.find((x) => x.code === 'AZ')!, 3)).toMatch(/only those along a road, or where the path’s manager allows class 3/));
 });
 
 describe('enClair', () => {

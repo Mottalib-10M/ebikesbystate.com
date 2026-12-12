@@ -94,11 +94,12 @@ export default function RulesTool({ id, classe: classePage, etat: etatPage, mode
       ? { texte: `At ${age} in ${e.name}, a class ${permis.join(' or class ')} e-bike is allowed${casque(e, permis[0], age).requis ? ', with a helmet' : ''}.`, lien: ['What a class 2 may do', classe2Href] as [string, string] }
       : ouvertsSurs.length
         ? { texte: `Rebates in ${e.name}: ${ouvertsSurs.map((a) => `${a.name}${a.area ? ` (${a.area} only)` : ''}`).join('; ')}.`, lien: ['See the amounts', aidesHref] as [string, string] }
+        : aides.length ? { texte: `No ${e.name} rebate is confirmed open as of ${new Date(P.retrieved_at + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}: ${aides.map((a) => `${a.name}${a.area ? ` (${a.area})` : ''}, status not confirmed`).join('; ')}.`, lien: ['See the details', aidesHref] as [string, string] }
         : page && !etatPage ? { texte: `${e.name}: the statute, the exceptions and what changed recently.`, lien: [`Open the ${e.name} page`, page] as [string, string] }
-          : { texte: aides.length ? `No ${e.name} rebate is confirmed open on the reading date; the rebates page lists each program and its status.` : 'Check the label on your bike’s frame: it must show the class, the top assisted speed and the motor’s wattage in most states.' };
+          : { texte: aides.length ? `No ${e.name} rebate is confirmed open as of ${new Date(P.retrieved_at + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}${aides.length ? `: ${aides.map((a) => `${a.name} (${a.area ?? e.name}), status not confirmed`).join('; ')}` : ''}.` : 'Before you buy or ride: check that the label on the frame shows the class, the top assisted speed and the motor’s power.' };
     result = (
       <>
-        <Head label={`${e.name}, rider aged ${age}`} value={`class ${k}${m ? ` · ${nomModele(m)}` : ''}`} reponse={v.reponse} ton={v.ton} verdict />
+        <Head label={`${e.name}, rider aged ${age}`} value={`class ${k}${m ? ` · ${nomModele(m)}` : ''}`} reponse={v.reponse} ton={v0.neutre && !focus ? undefined : v.ton} sub={v0.neutre && !focus ? `At ${age}, nothing in the state text we read stops you riding a class ${k}. Cities and parks can add their own rules.` : undefined} verdict />
         {v.avertissements.map((a) => <p key={a} className="mt-2 text-sm text-navy-900">{a}</p>)}
         <Rows rows={v.lignes} />
         <EtapeSuivante {...ensuite} />
