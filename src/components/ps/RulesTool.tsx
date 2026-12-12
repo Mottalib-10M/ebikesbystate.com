@@ -19,12 +19,12 @@ interface Props { id: string; lang?: 'en'; classe?: Classe; etat?: string; model
   /** The page's own question: the answer in large type is about it (license, helmet or paths), the full rule below. */
   focus?: 'license' | 'helmet' | 'paths';
   /** Pages of the site: state code → path, and the rebates and class-finder pages. */
-  pagesEtats: Record<string, string>; aidesHref: string; classesHref: string }
+  pagesEtats: Record<string, string>; aidesHref: string; classesHref: string; classe2Href?: string }
 const EX = P.exemple.valeurs;
 export const CLE_ETAT = 'ebs-etat';
 const CLASSES = [{ value: '1', label: 'Class 1' }, { value: '2', label: 'Class 2' }, { value: '3', label: 'Class 3' }];
 
-export default function RulesTool({ id, classe: classePage, etat: etatPage, modele: slugModele, methodHref, focus, pagesEtats, aidesHref, classesHref }: Props) {
+export default function RulesTool({ id, classe: classePage, etat: etatPage, modele: slugModele, methodHref, focus, pagesEtats, aidesHref, classesHref, classe2Href = classesHref }: Props) {
   const m = slugModele ? ficheModele(slugModele) : undefined;
   const cm = m ? classeModele(m) : null;
   const [etat, setEtat] = useState<string>(etatPage ?? '');
@@ -54,7 +54,7 @@ export default function RulesTool({ id, classe: classePage, etat: etatPage, mode
   const form = (
     <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
       {montrerSelect
-        ? <SelectField id={`${id}-state`} label="Your state" value={etat} onChange={choisirEtat} options={[{ value: '', label: 'Choose your state' }, ...ETATS.map((s) => ({ value: s.code, label: s.name }))]} help={memo && !etatPage ? `Kept on this device only.` : undefined} />
+        ? <SelectField id={`${id}-state`} label="Your state" value={etat} onChange={choisirEtat} options={[{ value: '', label: 'Choose your state' }, ...ETATS.map((s) => ({ value: s.code, label: s.name }))]} />
         : <div className="sm:col-span-2 text-sm text-navy-800" data-fixe>Showing {nomEtat(etatPage!)} on this page. <button type="button" className="font-medium text-accent-700 underline" onClick={() => setLibre(true)}>Change</button>{memo && memo !== etatPage && <> · <button type="button" className="font-medium text-accent-700 underline" onClick={() => { setLibre(true); setEtat(memo); }}>Show your choice: {nomEtat(memo)}</button></>}</div>}
       <NumberField id={`${id}-age`} label="Rider’s age" value={age} onChange={(x) => { toucher('age'); setAge(x); }} max={110} unit="yrs" help="Age rules differ for class 3 and for helmets." />
       {m && cm?.inconnu && <p className="sm:col-span-2 text-sm text-navy-800" data-fixe>Bike: <strong>{nomModele(m)}</strong>. Its maker’s page does not give the class: choose the one on the frame label.</p>}
@@ -87,18 +87,26 @@ export default function RulesTool({ id, classe: classePage, etat: etatPage, mode
     }
     const aides = aidesEtat(e.code).filter(actif);
     const page = pagesEtats[e.code];
-    const ensuite = aides.length
-      ? { texte: `${aides.length === 1 ? 'One rebate program is' : `${aides.length} rebate programs are`} open or announced in ${e.name}.`, lien: ['See the amounts', aidesHref] as [string, string] }
-      : page && !etatPage ? { texte: `${e.name}: the statute, the exceptions and what changed recently.`, lien: [`Open the ${e.name} page`, page] as [string, string] }
-        : { texte: 'Check the label on your bike’s frame: it must show the class, the top assisted speed and the motor’s wattage in most states.' };
+    const ouvertsSurs = aides.filter((a) => a.status !== 'unclear');
+    // After a « No », the next step is what the rider MAY ride at that age (testers of 2026-12-12), not a rebate.
+    const permis = ([1, 2] as Classe[]).filter((c) => c !== k && verdict(e, c, age).ton !== 'defavorable');
+    const ensuite = v0.ton === 'defavorable' && permis.length
+      ? { texte: `At ${age} in ${e.name}, a class ${permis.join(' or class ')} e-bike is allowed${casque(e, permis[0], age).requis ? ', with a helmet' : ''}.`, lien: ['What a class 2 may do', classe2Href] as [string, string] }
+      : ouvertsSurs.length
+        ? { texte: `Rebates in ${e.name}: ${ouvertsSurs.map((a) => `${a.name}${a.area ? ` (${a.area} only)` : ''}`).join('; ')}.`, lien: ['See the amounts', aidesHref] as [string, string] }
+        : page && !etatPage ? { texte: `${e.name}: the statute, the exceptions and what changed recently.`, lien: [`Open the ${e.name} page`, page] as [string, string] }
+          : { texte: aides.length ? `No ${e.name} rebate is confirmed open on the reading date; the rebates page lists each program and its status.` : 'Check the label on your bike’s frame: it must show the class, the top assisted speed and the motor’s wattage in most states.' };
     result = (
       <>
         <Head label={`${e.name}, rider aged ${age}`} value={`class ${k}${m ? ` · ${nomModele(m)}` : ''}`} reponse={v.reponse} ton={v.ton} verdict />
         {v.avertissements.map((a) => <p key={a} className="mt-2 text-sm text-navy-900">{a}</p>)}
         <Rows rows={v.lignes} />
         <EtapeSuivante {...ensuite} />
+        {page && !etatPage && ensuite.lien?.[1] !== page && <p className="mt-2 text-sm"><a href={page} className="font-medium text-accent-700 underline">All {e.name} e-bike rules on one page</a></p>}
         <details data-details className="group mt-3 border-t border-navy-200 pt-3 text-sm">
-          <summary className={REPLI}>Sources<Chevron /></summary>
+          <summary className={REPLI}>Details and sources<Chevron /></summary>
+          {e.bikePaths && <p className="mt-2 text-navy-800"><span className="font-semibold">Paths, as read: </span>{e.bikePaths}</p>}
+          {e.sidewalks && <p className="mt-2 text-navy-800"><span className="font-semibold">Sidewalks, as read: </span>{e.sidewalks}</p>}
           <ul className="mt-2 list-disc space-y-1 pl-5 text-navy-800">
             {e.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="nofollow noopener noreferrer" className="underline">{s.label}</a>, read on {new Date(s.readOn + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</li>)}
           </ul>
@@ -109,5 +117,6 @@ export default function RulesTool({ id, classe: classePage, etat: etatPage, mode
   }
   const suppose = `Example for a rider aged ${EX.age}${etatPage ? ` in ${nomEtat(etatPage)}` : ''}`;
   const champs = [...(montrerSelect ? [{ options: ETATS, choisir: 'Choose your state' }] : []), {}, ...((!m && !classePage) || cm?.inconnu ? [{ options: CLASSES, choisir: 'class' }] : [])];
-  return <Shell id={id} lang="en" form={form} result={result} exemple={{ touched, suppose, champs }} />;
+  // No example banner while the card only asks for a choice (tester 3, 2026-12-12): the example is shown with a result.
+  return <Shell id={id} lang="en" form={form} result={result} exemple={e && k ? { touched, suppose, champs } : undefined} />;
 }

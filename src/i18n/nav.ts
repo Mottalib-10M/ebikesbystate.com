@@ -14,6 +14,6 @@ const inGroup = (g: Group, lang: Locale) => PAGES.filter((p) => p.group === g).s
 export const navCategories = (lang: Locale, court = true): NavCategory[] => GROUPS.map((g) => ({ label: (court ? GROUP_LABEL : GROUP_LONG)[g], sub: GROUP_SUB[g], links: inGroup(g, lang) })).filter((c) => c.links.length);
 export const navDirect = (lang: Locale): NavLink[] => [link('method', lang), link('about', lang)];
 /** One « State pages » choice instead of a list of states (§17.9). */
-export const navChoix = (lang: Locale) => ({ label: 'State pages', choisir: 'State pages', options: PAGES.filter((p) => p.group === 'etat').map((p) => ({ href: route(p.id, lang), label: nomEtat(p.id.replace('etat-', '').toUpperCase()) })).sort((a, b) => a.label.localeCompare(b.label)) });
+export const navChoix = (lang: Locale) => ({ label: 'State pages', choisir: 'Choose a state', options: PAGES.filter((p) => p.group === 'etat').map((p) => ({ href: route(p.id, lang), label: nomEtat(p.id.replace('etat-', '').toUpperCase()) })).sort((a, b) => a.label.localeCompare(b.label)) });
 export const footerColumns = (lang: Locale): NavCategory[] => [...navCategories(lang, false), { label: 'Models and states', links: [...inGroup('modele', lang), ...inGroup('etat', lang)] }, { label: 'Site', links: ['home', 'method', 'about', 'contact', 'editorial', 'widget', 'photos', 'terms', 'privacy', 'cookies'].map((i) => link(i, lang)) }];
 export const popularLinks = (_lang: Locale): NavLink[] => [];

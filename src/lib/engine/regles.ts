@@ -74,10 +74,13 @@ export function casque(e: Etat, classe: Classe, age: number): { requis: boolean 
 }
 
 /** Where a class may ride: road, bike path, sidewalk. */
+/** First sentence of a rule as read, without statute citations: what fits on one result line. The full text stays in « Details ». */
+export const enClair = (t: string) => t.split(/(?<=\.)\s/)[0].replace(/\s*\([^)]*(§|Code|RCW|ILCS|Stat|C\.R\.S|MCL|N\.J\.S\.A|Pa\.C\.S|AB |SB |HB )[^)]*\)/g, '').trim();
 export function chemins(e: Etat, classe: Classe): string {
-  if (classe === 3 && e.class3OnPaths === 'no-unless-allowed') return 'Roads and bike lanes; not on bike paths or multi-use trails unless the trail owner or local rule allows class 3.';
-  if (classe === 3 && e.class3OnPaths === 'local') return 'Roads and bike lanes; trails and paths: the local authority or trail owner decides.';
-  return e.bikePaths ?? 'Roads and bike lanes; paths and trails not settled by the state text we read.';
+  if (classe === 3 && e.class3OnPaths === 'no-unless-allowed') return 'Roads and bike lanes, yes. Bike paths and multi-use trails: no, unless the path’s owner allows class 3.';
+  if (classe === 3 && e.class3OnPaths === 'local') return 'Roads and bike lanes, yes. Trails and paths: the local authority or trail owner decides.';
+  if (!e.bikePaths) return 'Roads and bike lanes, yes. Paths and trails: not settled by the state text we read.';
+  return `Roads and bike lanes, yes. Paths and trails, as the state text reads: ${enClair(e.bikePaths)}`;
 }
 
 /**
@@ -104,7 +107,7 @@ export function verdict(e: Etat, classe: Classe, age: number): Verdict {
   if (c.requis && ton === 'favorable') { ton = 'attention'; reponse = `Yes, with a helmet`; }
   lignes.push(['Helmet', c.texte]);
   lignes.push(['Where you can ride', chemins(e, classe)]);
-  lignes.push(['Sidewalks', e.sidewalks ?? 'Not settled by the state text: check your city’s rule.']);
+  lignes.push(['Sidewalks', e.sidewalks ? enClair(e.sidewalks) : 'Not settled by the state text: check your city’s rule.']);
   lignes.push(['Driver’s license', oui(e.licenseRequired, 'Required', 'Not required')]);
   lignes.push(['Registration and plate', oui(e.registrationRequired, 'Required', 'Not required')]);
   lignes.push(['Insurance', oui(e.insuranceRequired, 'Required', 'Not required')]);
@@ -117,11 +120,11 @@ export function verdict(e: Etat, classe: Classe, age: number): Verdict {
 export const nbVerifies = (e: Etat) => 14 - e.unverified.length;
 
 /** A number field shown in a table: the value, « none set » when the text was read and sets none, « not settled » otherwise. */
-export const cellule = (e: Etat, champ: 'class3MinAge' | 'minAgeAny' | 'helmetUnderAge') => (e[champ] !== null ? String(e[champ]) : e.unverified.includes(champ) || e.threeClass === null ? 'not settled' : 'none set');
+export const cellule = (e: Etat, champ: 'class3MinAge' | 'minAgeAny' | 'helmetUnderAge') => (e[champ] !== null ? String(e[champ]) : e.unverified.includes(champ) || e.threeClass === null ? 'not settled' : 'no state rule');
 /** The helmet rule in a few words, for tables. */
 export function casqueCourt(e: Etat): string {
   const c3 = e.helmetClass3All ? 'all ages on class 3' : '';
   const age = e.helmetUnderAge !== null ? `under ${e.helmetUnderAge}` : '';
-  if (c3 || age) return [c3, age && (c3 ? `${age} on all` : age)].filter(Boolean).join('; ');
-  return cellule(e, 'helmetUnderAge') === 'not settled' ? 'not settled' : 'none in state law';
+  if (c3 || age) return [c3, age && (c3 ? `${age} on any class` : `${age}, any class`)].filter(Boolean).join('; ');
+  return cellule(e, 'helmetUnderAge') === 'not settled' ? 'not settled' : 'no state rule';
 }

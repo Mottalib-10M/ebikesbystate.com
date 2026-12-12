@@ -31,7 +31,7 @@ export default function RebateTool({ id, etat: etatPage }: Props) {
     <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
       {!etatPage && <SelectField id={`${id}-state`} label="Where you live" value={etat} onChange={choisir} options={[{ value: '', label: 'Choose your state' }, ...ETATS.map((s) => ({ value: s.code, label: s.name }))]} />}
       <NumberField id={`${id}-price`} label="Bike price before tax" value={prix} onChange={(x) => { toucher('price'); setPrix(x); }} max={20000} unit="$" />
-      <Toggle id={`${id}-income`} label="Household income under the program’s limit?" value={modeste} onChange={(x) => { toucher('income'); setModeste(x); }} options={[{ value: 'no', label: 'No' }, { value: 'yes', label: 'Yes' }, { value: 'unsure', label: 'Not sure' }]} />
+      <Toggle id={`${id}-income`} label="Household income under the program’s limit? (Not sure? Each program’s limit is shown with the result)" value={modeste} onChange={(x) => { toucher('income'); setModeste(x); }} options={[{ value: 'no', label: 'No' }, { value: 'yes', label: 'Yes' }, { value: 'unsure', label: 'Not sure' }]} />
       <Toggle id={`${id}-cargo`} label="Cargo e-bike?" value={cargo} onChange={(x) => { toucher('cargo'); setCargo(x); }} options={[{ value: 'no', label: 'No' }, { value: 'yes', label: 'Yes' }]} />
     </div>
   );
@@ -43,21 +43,22 @@ export default function RebateTool({ id, etat: etatPage }: Props) {
     const ouverts = r.programmes;
     result = (
       <>
-        <Head label={`${e.name}: largest single rebate for a ${usd(prix)} bike`} value={r.total > 0 ? usd(r.total) : ouverts.length ? 'Amount not published' : 'No program open'} sub={modeste === 'unsure' ? 'Shown at the standard amount: the income-qualified amount is higher where a program has one.' : undefined} />
+        <Head label={`Your rebate in ${e.name} for a ${usd(prix)} bike`} value={r.total > 0 ? usd(r.total) : ouverts.length ? 'Amount not published' : 'No program open'} sub={r.total > 0 ? `Net cost after this rebate: about ${usd(Math.max(0, prix - r.total))} before sales tax${modeste === 'unsure' ? '; shown at the standard amount, the income-qualified one is higher where a program has one' : ''}.` : undefined} />
         {ouverts.length > 0 && <ul className="mt-3 space-y-3 text-sm">
           {ouverts.map(({ aide: a, montant, prixDepasse }) => (
             <li key={a.id} className="rounded-lg border border-navy-200 bg-white p-3">
               <p className="font-semibold text-navy-900">{a.name}</p>
               <p className="text-navy-800">{STATUT[a.status]}{a.closes ? `, until ${jour(a.closes)}` : ''}{a.area ? ` · ${a.area}` : ''} · {a.admin}</p>
               <p className="mt-1 text-navy-900">{prixDepasse ? `Not for this bike: price cap ${usd(a.priceCap!)}.` : montant !== null ? `${usd(montant)} for this bike${a.howItWorks ? `, ${a.howItWorks}` : ''}.` : 'Amount not published by the program.'}</p>
+              {(a.amountStandard !== null || a.amountIncomeQualified !== null) && <p className="text-navy-800">{a.amountStandard !== null ? `${usd(a.amountStandard)} for any eligible resident` : 'No amount for all residents'}{a.amountIncomeQualified !== null ? `; ${usd(a.amountIncomeQualified)} if the household qualifies` : ''}.</p>}
               {a.incomeRule && <p className="text-navy-700">Income rule: {a.incomeRule}</p>}
               <a href={a.officialUrl} target="_blank" rel="nofollow noopener noreferrer" className="font-medium text-accent-700 underline">Official page</a> <span className="text-navy-700">· read on {jour(a.readOn)}</span>
             </li>
           ))}
         </ul>}
         {r.clos.length > 0 && <p className="mt-3 text-sm text-navy-800"><span className="font-semibold">Closed or paused: </span>{r.clos.map((a) => a.name).join('; ')}.</p>}
-        <EtapeSuivante texte={ouverts.length ? 'Apply before you buy: most vouchers are only valid at a participating shop, and most refunds need the receipt dated after approval.' : 'No state or city program is open for now; programs reopen with new funding, so check again before a purchase.'} />
-        <Note>Programs stack only where both official pages say so: the large figure shows the largest single program. Nothing you type is sent anywhere.</Note>
+        <EtapeSuivante texte={ouverts.length ? `${ouverts[0].aide.howItWorks && /after purchase|check/.test(ouverts[0].aide.howItWorks) ? 'Buy, keep the dated receipt, then claim on' : 'Apply before you buy, on'} the ${ouverts[0].aide.admin} page; then buy at a participating shop if the program asks for one.` : 'No state or city program is open for now; programs reopen with new funding, so check again before a purchase.'} lien={ouverts.length ? ['Open the official page', ouverts[0].aide.officialUrl] : undefined} />
+        <Note>You can usually use one program; two add up only where both official pages say so, so the large figure is the biggest single one. Nothing you type is sent anywhere.</Note>
       </>
     );
   }
