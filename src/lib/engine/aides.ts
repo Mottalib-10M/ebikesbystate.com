@@ -53,3 +53,10 @@ export function aidesPour(etat: string, prix: number, revenuModeste: boolean, ca
   const total = programmes.filter((p) => !p.prixDepasse).reduce((m, p) => Math.max(m, p.montant ?? 0), 0);
   return { programmes, total, clos: toutes.filter((a) => !actif(a)) };
 }
+
+/** Where the largest program applies: the city or area when it is a local program (Ann Arbor, Denver…), else the state. */
+export function lieuAide(r: Resultat, etat: string): string {
+  const top = r.programmes.find((p) => !p.prixDepasse && r.total > 0 && (p.montant ?? 0) === r.total)?.aide;
+  if (!top || top.level === 'state' || !top.area) return `in ${etat}`;
+  return `if you live in ${top.area.replace(/^City (and County )?of /, '').replace(/ \(.*\)$/, '')}, ${etat}`;
+}

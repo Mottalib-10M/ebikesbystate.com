@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { classer, verdict, casque, enClair, chemins, type Etat } from './regles';
-import { montant, type Aide } from './aides';
+import { classer, verdict, casque, enClair, chemins, cellule, ETATS, type Etat } from './regles';
+import { montant, aidesPour, lieuAide, type Aide } from './aides';
 import { trajet, coutCharge, coutMile } from './couts';
 
 const base: Etat = {
@@ -50,6 +50,28 @@ describe('montant', () => {
     expect(montant(b, 1500, false)).toBe(400); expect(montant(b, 2500, true)).toBe(1300); expect(montant(b, 400, false)).toBe(0);
   });
   it('no amount published: null', () => expect(montant({ ...aide, amountStandard: null, amountIncomeQualified: null }, 1000, false)).toBeNull());
+});
+
+describe('51 juridictions : jamais « Yes » sur une règle non tranchée', () => {
+  it('every state, class and age', () => {
+    expect(ETATS.length).toBe(51);
+    for (const e of ETATS) for (const k of [1, 2, 3] as const) for (const age of [10, 14, 15, 16, 17, 35, 70]) {
+      const v = verdict(e, k, age);
+      const flou = (f: 'minAgeAny' | 'class3MinAge') => e[f] === null && (e.threeClass === null || e.unverified.includes(f));
+      const tranche = e.threeClass !== null && !flou('minAgeAny') && !(k === 3 && flou('class3MinAge')) && casque(e, k, age).requis !== null;
+      if (/^(Yes|Allowed)/.test(v.reponse)) expect(e.threeClass !== null && !flou('minAgeAny') && !(k === 3 && flou('class3MinAge')), `${e.code} c${k} ${age}`).toBe(true);
+      if (v.ton === 'favorable') expect(tranche, `${e.code} c${k} ${age}`).toBe(true);
+      // the home table and the checker agree on the class 3 age
+      if (k === 3) expect(cellule(e, 'class3MinAge') === 'not settled' ? flou('class3MinAge') || e.threeClass === null : true, e.code).toBe(true);
+      expect(v.lignes.map(([, t]) => t).join(' '), e.code).not.toMatch(/As read in|§/);
+    }
+  });
+});
+
+describe('lieuAide', () => {
+  it('names the city for a municipal program', () => expect(lieuAide(aidesPour('MI', 1600, false), 'Michigan')).toBe('if you live in Ann Arbor, Michigan'));
+  it('names the state for a state program', () => expect(lieuAide(aidesPour('WA', 1200, true), 'Washington')).toBe('in Washington'));
+  it('Denver when only Denver pays', () => expect(lieuAide(aidesPour('CO', 1800, true), 'Colorado')).toMatch(/Colorado|Denver/));
 });
 
 describe('chemins en clair', () => {

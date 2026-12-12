@@ -8,7 +8,7 @@ import NumberField from '../ui/NumberField';
 import Toggle from '../ui/Toggle';
 import { Shell, Head, Note, EtapeSuivante } from '../calc/kit';
 import { ETATS, etat as fiche } from '../../lib/engine/regles';
-import { aidesPour, STATUT } from '../../lib/engine/aides';
+import { aidesPour, lieuAide, STATUT } from '../../lib/engine/aides';
 import { P } from '../../lib/engine/params';
 import { CLE_ETAT } from './RulesTool';
 
@@ -52,7 +52,7 @@ export default function RebateTool({ id, etat: etatPage }: Props) {
     const ouverts = r.programmes;
     result = (
       <>
-        <Head label={`Your rebate in ${e.name} for a ${usd(prix)} bike`} value={r.total > 0 ? usd(r.total) : ouverts.length ? 'Amount not published' : 'No program open'} sub={r.total > 0 ? `Net cost after this rebate: about ${usd(Math.max(0, prix - r.total))} before sales tax.${modeste === 'unsure' ? ' This is the amount anyone eligible gets; with a low enough income you may get more, see each program.' : ''}` : undefined} />
+        <Head label={`Your rebate ${lieuAide(r, e.name)} for a ${usd(prix)} bike`} value={r.total > 0 ? usd(r.total) : ouverts.length ? 'Amount not published' : 'No program open'} sub={r.total > 0 ? `Net cost after this rebate: about ${usd(Math.max(0, prix - r.total))} before sales tax.${modeste === 'unsure' ? ' This is the amount anyone eligible gets; with a low enough income you may get more, see each program.' : ''}` : undefined} />
         {ouverts.length > 0 && <ul className="mt-3 space-y-3 text-sm">
           {ouverts.map(({ aide: a, montant, prixDepasse }) => (
             <li key={a.id} className="rounded-lg border border-navy-200 bg-white p-3">
