@@ -3,7 +3,7 @@
  * Body of a model sheet: photo and key facts, results already worked out (class, states, rebate, charge), the maker's
  * figures, strengths and weaknesses by rank, versions, duels, close bikes. Everything computed from the data files.
  */
-import { MODELES, classeModele, nomModele, whParMile, type Modele } from '../lib/engine/modeles';
+import { MODELES, classeModele, classeParVitesse, nomModele, whParMile, type Modele } from '../lib/engine/modeles';
 import { ETATS, verdict, type Classe } from '../lib/engine/regles';
 import { AIDES, actif, montant } from '../lib/engine/aides';
 import { coutCharge } from '../lib/engine/couts';
@@ -22,7 +22,7 @@ const cls = (c.mixte ? 2 : c.classe) as Classe | null;
 const non = (k: Classe, age: number) => ETATS.filter((e) => verdict(e, k, age).ton === 'defavorable').length;
 const cargo = m.category.includes('cargo');
 // Programs that pay a standard amount on this price, best first; an income-only program is not promised to everyone.
-const aides = m.priceUsd === null ? [] : AIDES.filter((a) => actif(a) && a.status !== 'unclear' && (a.priceCap === null || m.priceUsd! <= a.priceCap)).map((a) => ({ a, v: montant(a, m.priceUsd!, false, cargo) })).filter((x): x is { a: typeof x.a; v: number } => !!x.v).sort((x, y) => y.v - x.v).slice(0, 3);
+const aides = m.priceUsd === null ? [] : AIDES.filter((a) => actif(a) && a.status !== 'unclear' && !(a.eligibility?.includes('class 1 or 2') && (m.topAssistMph ?? 0) > 20) && (a.priceCap === null || m.priceUsd! <= a.priceCap)).map((a) => ({ a, v: montant(a, m.priceUsd!, false, cargo) })).filter((x): x is { a: typeof x.a; v: number } => !!x.v).sort((x, y) => y.v - x.v).slice(0, 3);
 const ecart = (o: Modele) => Math.abs((o.priceUsd ?? 9e3) - (m.priceUsd ?? 9e3)) / 1000 - 2 * o.category.filter((k) => k !== 'cheap' && m.category.includes(k)).length;
 const proches = MODELES.filter((o) => o.slug !== m.slug).sort((x, y) => ecart(x) - ecart(y)).slice(0, 4);
 const wh = whParMile(m);
@@ -30,13 +30,13 @@ const wh = whParMile(m);
 <div class="not-prose grid gap-6 md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] md:items-start">
   <figure class="m-0">
     <img src={m.photo.file} alt={m.photo.alt} width={m.photo.width ?? 1000} height={m.photo.height ?? 667} class="h-auto w-full rounded-lg bg-navy-50" fetchpriority="high" />
-    <figcaption class="mt-2 text-xs text-navy-700">Photo: <a href={m.photo.sourcePage} rel="nofollow noopener" class="underline">{m.photo.author}</a>{m.photo.year ? `, ${m.photo.year}` : ''}, <a href={m.photo.licenseUrl} rel="nofollow noopener" class="underline">{m.photo.license}</a>, resized.{m.photo.note ? ` ${m.photo.note}` : ''}</figcaption>
+    <figcaption class="mt-2 text-xs text-navy-700">Photo: <a href={m.photo.sourcePage} rel="nofollow noopener" class="underline">{m.photo.author}</a>{m.photo.year ? `, ${m.photo.year}` : ''}, <a href={m.photo.licenseUrl} rel="nofollow noopener" class="underline">{m.photo.license}</a>, cropped and resized.{m.photo.note ? ` ${m.photo.note}` : ''}</figcaption>
   </figure>
   <div>
     <dl class="m-0 grid grid-cols-3 gap-3 border-y-2 border-[#0A3161] py-4">{chiffresCarte(m).map(([v, l]) => <div><dt class="text-xs text-navy-700">{l}</dt><dd class="m-0 text-xl font-bold tabular-nums text-navy-900">{v}</dd></div>)}</dl>
     <h2 class="mb-2 mt-5 text-xl font-bold text-navy-900">Worked out for this bike</h2>
     <ul class="m-0 list-none space-y-2.5 p-0 text-base text-navy-900">
-      <li><strong>Its class:</strong> {c.inconnu ? 'not printed on the maker’s page. Read the label on the frame: it decides the rules.' : c.pourquoi}</li>
+      <li><strong>Its class:</strong> {c.inconnu ? `not printed on the maker’s page${classeParVitesse(m) && `; ${classeParVitesse(m)}`}. The label on the frame decides.` : c.pourquoi}</li>
       {cls && <li><strong>Who may ride it:</strong> {non(cls, 35) ? `an adult may in all but ${non(cls, 35)} of the ${ETATS.length} jurisdictions` : `no state rule we read stops an adult`}; a 14-year-old is barred in {non(cls, 14)}{c.mixte ? `, and in ${non(3, 14)} once it is set to class 3` : ''}.</li>}
       {aides.length > 0 ? <li><strong>Largest open rebates on {usdRond(m.priceUsd)}:</strong> {aides.map(({ a, v }, i) => `${i ? '; ' : ''}${usdRond(v)} in ${a.area ?? ETATS.find((e) => e.code === a.state)!.name}`).join('')}. Each has its own conditions.</li> : m.priceUsd !== null && <li><strong>Rebates:</strong> no open program pays a standard amount on this price; income-based ones may.</li>}
       {m.batteryWh && <li><strong>A full charge:</strong> {(coutCharge(m.batteryWh, P.electricite.centsKwh) * 100).toFixed(1)}¢ at the U.S. average price{wh ? `, and ${wh.toFixed(1)} Wh for each mile of the top range claimed` : ''}.</li>}

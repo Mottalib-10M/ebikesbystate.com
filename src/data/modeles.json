@@ -86,7 +86,8 @@
   "unverified": [
    "Trim level in photo (Verve+ 2 vs 3) not identifiable; EU-market bike"
   ],
-  "rangeMaxMi": null
+  "rangeMaxMi": null,
+  "grossLb": 300
  },
  {
   "slug": "specialized-turbo-levo-4-alloy",
@@ -145,7 +146,7 @@
   "motorPeakW": null,
   "motorType": "mid-drive (Bosch Cargo Line, 85 Nm, 400% assist)",
   "batteryWh": 545,
-  "rangeMi": "28 to 61 (545 Wh battery)",
+  "rangeMi": "28 to 61",
   "weightLb": 82.3,
   "payloadLb": null,
   "topAssistMph": 20,
@@ -172,7 +173,8 @@
   "unverified": [
    "Source photo only 744 px wide"
   ],
-  "rangeMaxMi": 61
+  "rangeMaxMi": 61,
+  "grossLb": 463
  },
  {
   "slug": "tern-quick-haul-d8",
@@ -216,7 +218,8 @@
   "unverified": [
    "Trim (D8 vs P9) not identifiable in photo"
   ],
-  "rangeMaxMi": 65.2
+  "rangeMaxMi": 65.2,
+  "grossLb": 330.7
  },
  {
   "slug": "heybike-helio-f",
@@ -518,7 +521,8 @@
    "note": "The bags are accessories and hide part of the rear frame."
   },
   "unverified": [],
-  "rangeMaxMi": 91
+  "rangeMaxMi": 91,
+  "grossLb": 463
  },
  {
   "slug": "tern-quick-haul-long-d9",
@@ -559,7 +563,8 @@
    "note": null
   },
   "unverified": [],
-  "rangeMaxMi": 53
+  "rangeMaxMi": 53,
+  "grossLb": 419
  },
  {
   "slug": "brompton-electric-g-line",

@@ -7,7 +7,7 @@ export function Photos({ a, b, liens }: { a: Modele; b: Modele; liens: Record<st
     <figure>
       <img src={m.photo.file} width={m.photo.width ?? 1000} height={m.photo.height ?? 667} alt={m.photo.alt} decoding="async" />
       <a href={liens[m.slug]} className="face-name">{nomModele(m)}</a>
-      <p className="m-0 text-sm text-navy-800"><b className="text-base text-navy-900">{usdRond(m.priceUsd)}</b> · {classeCourte(m)}{m.weightLb ? ` · ${Math.round(m.weightLb)} lb` : ''}</p>
+      <p className="m-0 text-sm text-navy-800"><b className="text-base text-navy-900">{usdRond(m.priceUsd)}</b> · {classeCourte(m)}{m.weightLb ? ` · ${Math.round(m.weightLb)}\u00a0lb` : ''}</p>
       <figcaption className="text-xs text-navy-700">Photo: <a href={m.photo.sourcePage} rel="nofollow noopener" className="underline">{m.photo.author}</a>, <a href={m.photo.licenseUrl} rel="nofollow noopener" className="underline">{m.photo.license}</a>{m.photo.note ? `. ${m.photo.note}` : ''}</figcaption>
     </figure>
   );

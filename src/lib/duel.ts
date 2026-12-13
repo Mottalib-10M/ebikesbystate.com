@@ -3,7 +3,7 @@
  * Used by the written duels (build) and by « Make your own duel » (browser), so both always say the same thing.
  * A figure a maker does not publish reads « not published », and a criterion missing on either side is never decided.
  */
-import { classeModele, nomModele, type Modele } from './engine/modeles';
+import { classeModele, classeParVitesse, nomModele, type Modele } from './engine/modeles';
 import { ETATS } from './engine/regles';
 import { coutCharge } from './engine/couts';
 import { P } from './engine/params';
@@ -22,7 +22,7 @@ export function classeCourte(m: Modele): string {
 }
 /** The three figures of a card (never more): price, class, then weight, else claimed range, else battery. */
 export function chiffresCarte(m: Modele): Array<[string, string]> {
-  const tiers: [string, string] = m.weightLb ? [`${n0(m.weightLb)} lb`, 'weight'] : m.rangeMaxMi ? [`${n0(m.rangeMaxMi)} mi`, 'top claimed range'] : m.batteryWh ? [`${n0(m.batteryWh)} Wh`, 'battery'] : ['–', 'weight not published'];
+  const tiers: [string, string] = m.weightLb ? [`${n0(m.weightLb)} lb`, 'weight'] : m.rangeMaxMi ? [`${n0(m.rangeMaxMi)} mi`, 'claimed range'] : m.batteryWh ? [`${n0(m.batteryWh)} Wh`, 'battery'] : ['–', 'weight not published'];
   return [[usdRond(m.priceUsd), 'maker’s price'], [classeCourte(m), 'class'], tiers];
 }
 
@@ -40,6 +40,7 @@ export function lignes(a: Modele, b: Modele): Array<[string, string, string]> {
     r('One full charge', (m) => (m.batteryWh ? `${n0(coutCharge(m.batteryWh, P.electricite.centsKwh) * 100, 1)}¢ at the U.S. average price` : null)),
     r('Weight', (m) => (m.weightLb ? `${n0(m.weightLb, 1)} lb` : null)),
     r('Maximum load', (m) => (m.payloadLb ? `${n0(m.payloadLb)} lb` : null)),
+    ...(a.grossLb || b.grossLb ? [r('Total limit, bike included', (m) => (m.grossLb ? `${n0(m.grossLb)} lb` : null))] : []),
     r('Wheels and tires', (m) => m.wheel),
     r('Frame', (m) => (m.frame ? `${m.frame}${m.folding ? ', folds' : ''}` : null)),
   ];
@@ -71,7 +72,11 @@ export const manquants = (a: Modele, b: Modele): string[] => CRITERES.filter((c)
 export function regleDuel(a: Modele, b: Modele): string {
   const ca = classeModele(a), cb = classeModele(b);
   const inconnus = [ca.inconnu ? a : null, cb.inconnu ? b : null].filter((m): m is Modele => !!m);
-  if (inconnus.length) return `The maker’s page does not print the class of the ${inconnus.map(nomModele).join(' or the ')}: read the label on the frame before you rely on a state rule.`;
+  if (inconnus.length) {
+    const dit = inconnus.filter((m) => m.topAssistMph !== null);
+    if (inconnus.length === 2 && inconnus.every((m) => m.topAssistMph !== null && m.topAssistMph <= 20)) return 'Neither maker prints a class. Help stops at 20 mph on both, so each is class 1 without a throttle or class 2 with one, and no class 3 age or path rule applies. The label on the frame settles it.';
+    return `The maker’s page does not print the class of the ${inconnus.map(nomModele).join(' or the ')}.${dit.map((m) => ` ${nomModele(m)}: ${classeParVitesse(m)}.`).join('')} Read the label on the frame before you rely on a state rule.`;
+  }
   const age = ETATS.filter((e) => e.class3MinAge !== null).length, voies = ETATS.filter((e) => e.class3OnPaths === 'no-unless-allowed').length;
   const trois = [a, b].filter((m) => classeModele(m).classe === 3);
   if (trois.length === 1) return `Only the ${nomModele(trois[0])} can be ridden as a class 3: that brings a minimum age in ${age} states and keeps it off bike paths, unless they are opened to it, in ${voies}.${classeModele(trois[0]).mixte ? ' Set to class 2, it follows the same rules as the other bike.' : ''}`;

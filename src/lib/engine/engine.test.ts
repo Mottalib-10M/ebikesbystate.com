@@ -2,6 +2,8 @@ import { describe, it, expect } from 'vitest';
 import { classer, verdict, casque, enClair, chemins, cellule, ETATS, type Etat } from './regles';
 import { montant, aidesPour, lieuAide, type Aide } from './aides';
 import { trajet, coutCharge, coutMile } from './couts';
+import { classeModele, modele } from './modeles';
+import { manquants, points, regleDuel } from '../duel';
 
 const base: Etat = {
   code: 'ZZ', name: 'Testland', threeClass: true, definitionCite: null, definitionUrl: null, maxWatts: 750, class1Mph: 20, class2Mph: 20, class3Mph: 28,
@@ -103,4 +105,19 @@ describe('couts', () => {
     expect(r.ecartAn).toBeCloseTo(1459.2 - 6.912 - 300, 6);
   });
   it('zero miles: no payback', () => expect(trajet({ milesAller: 0, jours: 4, semaines: 48, whMile: 20, centsKwh: 18, prixVelo: 1500, ans: 5, centsMileVoiture: 76 }).amortiMois).toBeNull());
+});
+
+describe('duel and class of a bike whose maker prints none', () => {
+  it('never guesses a class when the page is silent on the throttle', () => {
+    const t = modele('tenways-cgo600-pro')!;
+    expect(classeModele(t).inconnu).toBe(true);
+    expect(classeModele({ ...t, throttle: false }).classe).toBe(1);
+  });
+  it('gives a point only when both makers publish the figure', () => {
+    const a = modele('stromer-st7')!, b = modele('trek-verve-plus-2-lowstep')!;
+    expect(points(a, b).some((p) => p.titre === 'Weight')).toBe(false);
+    expect(manquants(a, b)).toContain('weight');
+    expect(points(a, b).find((p) => p.titre === 'Price')!.gagnant).toBe(b);
+  });
+  it('says a 20 mph pair is never class 3', () => expect(regleDuel(modele('tern-gsd-s10')!, modele('tern-orox-s12')!)).toMatch(/no class 3/));
 });

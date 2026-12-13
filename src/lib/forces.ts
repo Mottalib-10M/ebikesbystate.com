@@ -7,7 +7,7 @@ const K: Array<{ l: string; v: (m: Modele) => number | null; petit: boolean; f: 
   { l: 'Weight', v: (m) => m.weightLb, petit: true, f: (m) => `${n(m.weightLb!, 1)} lb` },
   { l: 'Battery', v: (m) => m.batteryWh, petit: false, f: (m) => `${n(m.batteryWh!)} Wh` },
   { l: 'Maximum load', v: (m) => m.payloadLb, petit: false, f: (m) => `${n(m.payloadLb!)} lb` },
-  { l: 'Battery per claimed mile', v: whParMile, petit: false, f: (m) => `${n(whParMile(m)!, 1)} Wh behind each claimed mile: ${whParMile(m)! >= 15 ? 'a cautious claim' : 'an optimistic claim'}` },
+  { l: 'Battery per claimed mile', v: whParMile, petit: false, f: (m) => `${n(whParMile(m)!, 1)} Wh behind each claimed mile` },
 ];
 export function forces(m: Modele): { plus: string[]; moins: string[]; absents: string[] } {
   const plus: string[] = [], moins: string[] = [], absents: string[] = [];

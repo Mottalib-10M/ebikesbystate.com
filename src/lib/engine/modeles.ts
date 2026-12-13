@@ -12,6 +12,8 @@ export interface Modele {
   priceUsd: number | null; listPriceUsd: number | null; classes: string | null;
   motorW: number | null; motorPeakW: number | null; motorType: string | null; batteryWh: number | null;
   rangeMi: string | null; rangeMaxMi: number | null; weightLb: number | null; payloadLb: number | null;
+  /** Limit that counts the bike itself, when the maker gives that one instead of a payload. */
+  grossLb?: number;
   topAssistMph: number | null; throttle: boolean | null; wheel: string | null; frame: string | null; folding: boolean | null;
   specUrl: string; readOn: string; specNotes: string | null; photo: Photo; unverified: string[];
 }
@@ -47,6 +49,8 @@ export function classeModele(m: Modele, e?: Etat): Classement & { inconnu: boole
   return { ...classer(commeVelo(m), e), inconnu: false };
 }
 /** Class the bike can be ridden as when a state bars its top setting: a class 3 with a throttle can be set to class 2. */
+/** What the top assisted speed already settles when the class is not printed: at 20 mph a bike is class 1 or 2, never class 3. */
+export const classeParVitesse = (m: Modele) => (m.topAssistMph === null ? '' : m.topAssistMph <= PLAFONDS.mph12 ? `help stops at ${m.topAssistMph} mph, so it is class 1 without a throttle, class 2 with one, never class 3` : `help runs to ${m.topAssistMph} mph, the class 3 speed`);
 export const classeRepli = (m: Modele): Classe | null => (classeModele(m).mixte ? 2 : null);
 /** Watt-hours per mile at the maker's top claimed range (the most favorable figure the maker gives). */
 export const whParMile = (m: Modele) => (m.batteryWh && m.rangeMaxMi ? m.batteryWh / m.rangeMaxMi : null);

@@ -20,7 +20,7 @@ const PORTEES = [30, 50, 70].filter((r) => modeles.some((m) => (m.rangeMaxMi ?? 
       <label class="block text-sm font-medium text-navy-900">Budget<select name="budget" class="pick mt-1 block"><option value="">Any price</option>{BUDGETS.map((b) => <option value={b}>Up to ${b.toLocaleString('en-US')}</option>)}</select></label>
       {types && <label class="block text-sm font-medium text-navy-900">Type<select name="type" class="pick mt-1 block"><option value="">All types</option>{CATS.map(([v, l]) => <option value={v}>{l}</option>)}</select></label>}
       <label class="block text-sm font-medium text-navy-900">Claimed range<select name="range" class="pick mt-1 block"><option value="">Any range</option>{PORTEES.map((r) => <option value={r}>{r} miles or more</option>)}</select></label>
-      <label class="block text-sm font-medium text-navy-900">Order<select name="sort" class="pick mt-1 block"><option value="">Most searched first</option><option value="price">Lowest price first</option><option value="-price">Highest price first</option><option value="weight">Lightest first</option><option value="-battery">Biggest battery first</option><option value="-range">Longest claimed range first</option></select></label>
+      <label class="block text-sm font-medium text-navy-900">Order<select name="sort" class="pick mt-1 block">{types ? <><option value="">Most searched brands first</option><option value="price">Lowest price first</option></> : <option value="">Lowest price first</option>}<option value="-price">Highest price first</option><option value="weight">Lightest first</option><option value="-battery">Biggest battery first</option><option value="-range">Longest claimed range first</option></select></label>
       </div>
     </form>
   )}

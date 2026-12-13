@@ -10,7 +10,7 @@ const { id, classe, titre, texte, bouton = 'See the rule', vers = 'e-bike-law-ch
   <p class="mb-3 mt-1 text-sm text-navy-800">{texte}</p>
   {classe && <input type="hidden" name="class" value={classe} />}
   <div class="mt-auto grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
-    <label class="block text-sm font-medium" for={id}>Your state<select id={id} name="state" class="pick mt-1 block" required><option value="">Choose your state</option>{ETATS.map((e) => <option value={e.code} selected={e.code === etat}>{e.name}</option>)}</select></label>
+    <label class="block text-sm font-medium" for={id}>Your state<select id={id} name="state" class="pick mt-1 block" required><option value="">Choose</option>{ETATS.map((e) => <option value={e.code} selected={e.code === etat}>{e.name}</option>)}</select></label>
     <button type="submit" class="bouton-marine min-h-12 whitespace-nowrap rounded-lg px-4 text-base font-semibold">{bouton}</button>
   </div>
 </form>

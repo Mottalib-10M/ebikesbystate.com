@@ -38,8 +38,8 @@ const pageEtat = (code: string) => { const p = PAGES.find((q) => q.id === `etat-
 const usd = (n: number | null) => (n === null ? '–' : n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 }));
 const ouverts = AIDES.filter(actif);
 const tous = route('e-bike-models-compared', lang);
-const cherches = PAR_RECHERCHE.filter((m) => aFiche(m.slug)).slice(0, 8);
-const moinsChers = MODELES.filter((m) => m.priceUsd !== null && !cherches.includes(m)).slice(0, 4);
+const cherches = PAR_RECHERCHE.filter((m) => aFiche(m.slug)).slice(0, 4);
+const moinsChers = MODELES.filter((m) => m.priceUsd !== null).slice(0, 4);
 const BESOINS: Array<[string, string, Categorie | null]> = [['cheap-electric-bike', 'Spend less', 'cheap'], ['electric-cargo-bike', 'Carry kids and cargo', 'cargo'], ['electric-bike-for-adults', 'Ride to work', 'commuter'], ['folding-electric-bike', 'Fold and store', 'folding'], ['fat-tire-electric-bike', 'Sand, snow, gravel', 'fat-tire'], ['electric-mountain-bike', 'Ride trails', 'mountain']];
 const vues = new Set<string>();
 const besoins = BESOINS.map(([id, titre, c]) => { const l = parCategorie(c ?? undefined); const m = l.find((x) => !vues.has(x.slug)) ?? l[0]; if (m) vues.add(m.slug); return { id, titre, n: l.length, m }; }).filter((b) => b.m);
@@ -64,11 +64,11 @@ const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No
 
   <section aria-labelledby="recherche">
     <h2 id="recherche" class="mb-3 text-2xl font-bold text-navy-900">Find a bike among {MODELES.length}</h2>
-    <form action={tous} method="get" class="flex max-w-2xl gap-2" role="search"><label class="sr-only" for="home-q">Brand or model</label><input id="home-q" name="q" type="search" list="home-bikes" autocomplete="off" placeholder="Brand or model, for example Tern" class="min-w-0 flex-1 rounded-lg border border-navy-400 bg-white px-4 py-3 text-base text-navy-900" /><datalist id="home-bikes">{MODELES.map((m) => <option value={nomModele(m)} />)}</datalist><button type="submit" class="bouton-marine min-h-12 rounded-lg px-5 text-base font-semibold">Search</button></form>
+    <form action={tous} method="get" class="flex max-w-2xl gap-2" role="search"><label class="sr-only" for="home-q">Brand or model</label><input id="home-q" name="q" type="search" list="home-bikes" autocomplete="off" placeholder="Brand or model" class="min-w-0 flex-1 rounded-lg border border-navy-400 bg-white px-4 py-3 text-base text-navy-900" /><datalist id="home-bikes">{MODELES.map((m) => <option value={nomModele(m)} />)}</datalist><button type="submit" class="bouton-marine min-h-12 rounded-lg px-5 text-base font-semibold">Search</button></form>
     <p class="pills mt-4">{[1500, 2000, 3000, 5000].map((b) => <a href={`${tous}?budget=${b}`}>Under ${b.toLocaleString('en-US')}</a>)}<a href={`${tous}?sort=weight`}>Lightest</a><a href={`${tous}?sort=-range`}>Longest range</a></p>
   </section>
 
-  <section class="mt-10" aria-labelledby="cherches"><div class="row-head"><h2 id="cherches" class="text-2xl font-bold text-navy-900">Most searched first</h2><a href={tous}>All {MODELES.length} bikes</a></div><BikeGrid modeles={cherches} id="cherches" court /></section>
+  <section class="mt-10" aria-labelledby="cherches"><div class="row-head"><h2 id="cherches" class="text-2xl font-bold text-navy-900">From the most searched brands</h2><a href={tous}>All {MODELES.length} bikes</a></div><BikeGrid modeles={cherches} id="cherches" /></section>
   <section class="mt-10" aria-labelledby="moins-chers"><div class="row-head"><h2 id="moins-chers" class="text-2xl font-bold text-navy-900">Lowest prices</h2><a href={route('cheap-electric-bike', lang)}>Cheap electric bikes</a></div><BikeGrid modeles={moinsChers} id="moins-chers" /></section>
 
   <section class="mt-10" aria-labelledby="besoins"><h2 id="besoins" class="mb-4 text-2xl font-bold text-navy-900">By need</h2>
@@ -80,7 +80,7 @@ const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No
   <section class="section-teinte -mx-4 mt-10 px-4 py-8" aria-labelledby="table-etats">
     <h2 id="table-etats" class="text-2xl font-bold text-navy-900">Your state’s e-bike law</h2>
     <p class="mt-1 text-sm text-navy-700">A page for each of these states; every other one is in the table and in the checker.</p>
-    <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{etatsPages.map((e) => <a href={e.href} class="block rounded-lg border border-navy-300 bg-white px-4 py-3 text-navy-900 hover:border-accent-500"><strong class="block text-accent-700 underline">{e.nom}</strong><span class="block text-sm text-navy-700">{e.carte}</span></a>)}</div>
+    <div class="mt-4 grid grid-cols-2 gap-2 sm:gap-3 lg:grid-cols-4">{etatsPages.map((e) => <a href={e.href} class="block rounded-lg border border-navy-300 bg-white px-4 py-3 text-navy-900 hover:border-accent-500"><strong class="block text-accent-700 underline">{e.nom}</strong><span class="text-sm text-navy-700 max-sm:hidden">{e.carte}</span></a>)}</div>
     <p class="mt-5 text-sm text-navy-700">From each state’s own statute. “No state rule”: the text sets none. “Not settled”: the official text we read does not decide the point.</p>
     <details class="group mt-4 rounded-lg border border-navy-200 bg-white"><summary class="flex cursor-pointer list-none items-center justify-between gap-3 px-4 py-3 font-semibold text-navy-900 [&::-webkit-details-marker]:hidden"><h3 class="m-0 text-base">See all {ETATS.length} states: class 3 age, helmet, paths, license</h3><svg class="h-5 w-5 shrink-0 text-navy-700 transition-transform group-open:rotate-180" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5" stroke-linecap="round" stroke-linejoin="round" /></svg></summary><div class="overflow-x-auto px-2 pb-3"><table class="w-full bg-white text-sm">
       <thead><tr><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">State</th><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">Three classes</th><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">Class 3 minimum age</th><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">Helmet</th><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">Class 3 on bike paths</th><th scope="col" class="border-b-2 border-[#0A3161] px-3 py-2 text-left">License</th></tr></thead>
