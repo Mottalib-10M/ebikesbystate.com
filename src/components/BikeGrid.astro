@@ -26,6 +26,7 @@ const PORTEES = [30, 50, 70].filter((r) => modeles.some((m) => (m.rangeMaxMi ?? 
   )}
   {filtres && <p data-count class="mb-3 text-sm font-medium text-navy-900" aria-live="polite">{modeles.length} bikes</p>}
   <div class={`bike-grid${court ? ' short' : ''}`} data-grid>{modeles.map((m, i) => <BikeCard m={m} panneau={panneau} eager={filtres && i < 4} />)}</div>
+  {panneau && <dialog data-window class="bike-window" aria-labelledby="bike-window-name"><button type="button" class="bike-window-close" data-close aria-label="Close">×</button><div data-content></div></dialog>}
   {court && modeles.length > 4 && <button type="button" class="more-cards" data-more>Show all {modeles.length}</button>}
 </div>
 <script>
@@ -56,7 +57,23 @@ const PORTEES = [30, 50, 70].filter((r) => modeles.some((m) => (m.rangeMaxMi ?? 
     ['q', 'brand', 'budget', 'type', 'range', 'sort'].forEach((k) => { const el = form.elements.namedItem(k) as HTMLInputElement | null; if (el && p.get(k)) el.value = p.get(k)!; });
     if ([...p.keys()].length) run();
     form.addEventListener('input', run); form.addEventListener('submit', (e) => { e.preventDefault(); run(); });
-    const cible = location.hash && document.getElementById(location.hash.slice(1));
-    if (cible) { const dt = cible.querySelector('details'); if (dt) dt.open = true; cible.scrollIntoView({ block: 'center' }); }
+    // A bike without its own sheet: a click anywhere on its card shows the large photo and every figure in a window.
+    const fenetre = bloc.querySelector<HTMLDialogElement>('[data-window]');
+    const montrer = (c: HTMLElement) => {
+      const photo = c.querySelector('img')!.cloneNode() as HTMLImageElement; photo.sizes = '(max-width: 760px) 100vw, 720px'; photo.loading = 'eager';
+      const nom = document.createElement('h2'); nom.id = 'bike-window-name'; nom.textContent = `${c.dataset.brand} ${c.querySelector('.bike-name')!.textContent}`;
+      fenetre!.querySelector('[data-content]')!.replaceChildren(photo, nom, ...['.bike-facts', 'dl', '.bike-compare'].map((q) => c.querySelector(q)!.cloneNode(true)));
+      fenetre!.showModal(); fenetre!.scrollTop = 0;
+    };
+    grid.addEventListener('click', (e) => { const r = (e.target as HTMLElement).closest('summary'); if (r && fenetre) { e.preventDefault(); montrer(r.closest<HTMLElement>('.bike-card')!); } });
+    fenetre?.addEventListener('click', (e) => { if (e.target === fenetre || (e.target as HTMLElement).closest('[data-close]')) fenetre.close(); });
+    // A link to a bike without its own sheet (#slug) opens its window at once.
+    const ouvrirCible = () => {
+      const c = location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null;
+      if (c?.parentElement !== grid) return;
+      c.scrollIntoView({ block: 'center', behavior: 'instant' });
+      if (fenetre && c.querySelector('details')) montrer(c);
+    };
+    ouvrirCible(); addEventListener('hashchange', ouvrirCible);
   });
 </script>

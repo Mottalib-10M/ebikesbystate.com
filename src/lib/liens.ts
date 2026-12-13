@@ -1,4 +1,4 @@
-/** Where each bike and each duel lives: its own sheet, else its card on « All bikes » (where its full figures unfold). */
+/** Where each bike and each duel lives: its own sheet, else its card on « All bikes » (where a window shows its full figures). */
 import { PAGES } from './guides';
 import { route } from '../i18n/routes';
 import { modele, nomModele, type Modele } from './engine/modeles';
