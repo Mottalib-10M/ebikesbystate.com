@@ -1,0 +1,53 @@
+
+> ebikesbystate.com@0.1.0 check:navigateur
+> $HOME/Documents/GitHub/_trame/avec-verrou-playwright.sh sh -c 'node scripts/check-layout.mjs . && node scripts/check-url-propre.mjs . && node scripts/check-premier-ecran.mjs . && node scripts/check-nombres.mjs . && node scripts/check-contraste.mjs . && node scripts/check-saisie.mjs . && node scripts/check-rendu.mjs .'
+
+check-layout: 54 pages × 4 largeurs, 48 défaut(s)
+  [desktop] /en/addmotor-greattan/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [desktop] /en/brompton-electric-g-line/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [desktop] /en/heybike-helio-f/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [desktop] /en/jansno-x70/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [desktop] /en/rad-radrunner-plus/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [desktop] /en/specialized-globe-haul-st/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [desktop] /en/specialized-turbo-levo-4/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [desktop] /en/specialized-turbo-vado-2/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [desktop] /en/tenways-cgo600-pro/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [desktop] /en/tern-gsd-s10/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [desktop] /en/tern-quick-haul-d8/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [desktop] /en/trek-verve-plus-2/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile] /en/addmotor-greattan/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile] /en/brompton-electric-g-line/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile] /en/heybike-helio-f/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile] /en/jansno-x70/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile] /en/rad-radrunner-plus/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile] /en/specialized-globe-haul-st/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile] /en/specialized-turbo-levo-4/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile] /en/specialized-turbo-vado-2/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile] /en/tenways-cgo600-pro/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile] /en/tern-gsd-s10/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile] /en/tern-quick-haul-d8/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile] /en/trek-verve-plus-2/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 360] /en/addmotor-greattan/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 360] /en/brompton-electric-g-line/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 360] /en/heybike-helio-f/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 360] /en/jansno-x70/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 360] /en/rad-radrunner-plus/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 360] /en/specialized-globe-haul-st/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 360] /en/specialized-turbo-levo-4/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 360] /en/specialized-turbo-vado-2/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 360] /en/tenways-cgo600-pro/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 360] /en/tern-gsd-s10/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 360] /en/tern-quick-haul-d8/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 360] /en/trek-verve-plus-2/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 320] /en/addmotor-greattan/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 320] /en/brompton-electric-g-line/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 320] /en/heybike-helio-f/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 320] /en/jansno-x70/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 320] /en/rad-radrunner-plus/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 320] /en/specialized-globe-haul-st/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 320] /en/specialized-turbo-levo-4/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 320] /en/specialized-turbo-vado-2/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 320] /en/tenways-cgo600-pro/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 320] /en/tern-gsd-s10/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 320] /en/tern-quick-haul-d8/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »
+  [mobile 320] /en/trek-verve-plus-2/ — espacement irrégulier : 21 px de blanc au-dessus de « Worked out for this bike »

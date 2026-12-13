@@ -34,7 +34,7 @@ const wh = whParMile(m);
   </figure>
   <div>
     <dl class="m-0 grid grid-cols-3 gap-3 border-y-2 border-[#0A3161] py-4">{chiffresCarte(m).map(([v, l]) => <div><dt class="text-xs text-navy-700">{l}</dt><dd class="m-0 text-xl font-bold tabular-nums text-navy-900">{v}</dd></div>)}</dl>
-    <h2 class="mb-2 mt-5 text-xl font-bold text-navy-900">Worked out for this bike</h2>
+    <h2 class="mb-2 mt-7 text-xl font-bold text-navy-900">Worked out for this bike</h2>
     <ul class="m-0 list-none space-y-2.5 p-0 text-base text-navy-900">
       <li><strong>Its class:</strong> {c.inconnu ? `not printed on the maker’s page${classeParVitesse(m) && `; ${classeParVitesse(m)}`}. The label on the frame decides.` : c.pourquoi}</li>
       {cls && <li><strong>Who may ride it:</strong> {non(cls, 35) ? `an adult may in all but ${non(cls, 35)} of the ${ETATS.length} jurisdictions` : `no state rule we read stops an adult`}; a 14-year-old is barred in {non(cls, 14)}{c.mixte ? `, and in ${non(3, 14)} once it is set to class 3` : ''}.</li>}
