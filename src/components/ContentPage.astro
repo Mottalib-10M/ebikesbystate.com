@@ -52,9 +52,11 @@ const grille = o?.kind === 'grille' ? (o.marque ? MODELES.filter((b) => b.brand 
 const tout = page.id === 'e-bike-models-compared';
 const enGrille = new Set((grille ?? []).map((b) => b.slug));
 const duels = duel ? DUELS.filter((d) => d.id !== page.id).sort((a, b) => Number([b.a, b.b].some((z) => duel.includes(z))) - Number([a.a, a.b].some((z) => duel.includes(z)))).slice(0, 3) : grille ? DUELS.filter((d) => enGrille.has(d.a.slug) && enGrille.has(d.b.slug)).slice(0, 6) : [];
+// The duel's name as the title writes it, for the first heading.
+const nomDuel = x.title.split(':')[0];
 const liens = Object.fromEntries((duel ?? []).map((b) => [b.slug, hrefModele(b.slug)]));
 ---
-<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} breadcrumbs={[{ label: x.nav }]}>
+<PageLayout title={x.title} description={x.description} lang={lang} jsonLd={jsonLd} faqs={faqs} related={related} sources={sources} dateEnHaut={!!duel} breadcrumbs={[{ label: x.nav }]}>
   <Fragment slot="bandeau">
     <div class="pt-1">
       <h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
@@ -69,13 +71,13 @@ const liens = Object.fromEntries((duel ?? []).map((b) => [b.slug, hrefModele(b.s
     {duel && (
       <div class="not-prose">
         <Photos a={duel[0]} b={duel[1]} liens={liens} />
-        <h2 class="mb-3 mt-8 text-2xl font-bold text-navy-900">Verdict, from the figures</h2>
+        <h2 class="mb-3 mt-8 text-2xl font-bold text-navy-900">{nomDuel}: the verdict</h2>
         <Verdict a={duel[0]} b={duel[1]} />
         <h2 class="mb-3 mt-8 text-2xl font-bold text-navy-900">For whom</h2>
         <PourQui a={duel[0]} b={duel[1]} />
         <h2 class="mb-3 mt-8 text-2xl font-bold text-navy-900">Every published figure, side by side</h2>
         <Tableau a={duel[0]} b={duel[1]} />
-        <p class="mt-3 text-base"><a href={hrefOutilDuel(duel[0].slug, duel[1].slug)} class="font-semibold text-accent-700 underline">Change one of the two bikes</a></p>
+        <p class="mt-3 text-base"><a data-lien-outil href={hrefOutilDuel(duel[0].slug, duel[1].slug)} class="font-semibold text-accent-700 underline">Change one of the two bikes</a></p>
       </div>
     )}
     {duels.length > 0 && <section class="mt-10"><div class="row-head"><h2 class="text-2xl font-bold text-navy-900">{duel ? 'Other duels' : 'Duels between these bikes'}</h2><a href={route('make-your-own-duel', lang)}>Make your own duel</a></div><div class="duel-grid">{duels.map((d) => <DuelCard d={d} />)}</div></section>}

@@ -34,6 +34,9 @@ ${tableModeles(h, 'cheap', 'Maker figures and list prices, read on each product 
 <h2>The rebate route</h2>
 <p>Where a program is open, a rebate changes the math more than any discount: ${h.a('e-bike-rebates', 'the rebates page')} gives the amount for a given price. Income-qualified amounts reach four figures in several programs, enough to buy a mid-range bike for the price of a cheap one.</p>
 <h2>Class and age for budget bikes</h2>
-<p>${lot().filter((m) => classeModele(m).mixte).length} of the low-priced bikes here combine a throttle with a 28 mph pedal mode. For a teenage rider in a state with a class 3 age, keep the bike in its class 2 setting; the ${h.a('class-2-e-bike', 'class 2 page')} explains why.</p>`,
+<p>${lot().filter((m) => classeModele(m).mixte).length} of the low-priced bikes here combine a throttle with a 28 mph pedal mode. For a teenage rider in a state with a class 3 age, keep the bike in its class 2 setting; the ${h.a('class-2-e-bike', 'class 2 page')} explains why.</p>
+<h2>What a low price can cost later</h2>
+<p>A battery is the part that ages, and a new one is not cheap: Addmotor lists its 48 V packs at $650 and $699, more than half the price of its M-81 bike. Before buying, look up the price of the spare pack on the maker’s site and check that it is in stock. A model without a spare battery listed is a bike with an end date. Do the same for the charger, the display and the tires: 20-inch fat tires are common, odd sizes are not. Keep the invoice and the serial number, since theft reports, rebates and warranty claims all ask for them. And set aside money for a good lock and a first tune-up, which shops often charge in full for bikes bought online.</p>
+<p>One more check takes a minute: search the maker’s name with the word “recall” on the Consumer Product Safety Commission’s site.</p>`,
   },
 });

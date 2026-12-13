@@ -25,6 +25,8 @@ export default defineGuide({
 <h2>The rule that separates them</h2>
 <p>On a shared path, the Tern is welcome wherever class 1 or class 2 is. A class 3 is kept off such paths, unless the owner opens them, in ${nb((e) => e.class3OnPaths === 'no-unless-allowed')} jurisdictions. If your route to school is a greenway, check the label on the Haul ST and your state in the ${h.a('e-bike-law-checker', 'law checker')} before you choose it.</p>
 <h2>Rebates on these two prices</h2>
-<p>Both prices sit under the ${usd0(aide('co-ceo-rebate').priceCap)} cap of Colorado’s income-qualified program. New Orleans accepts class 1 and class 2 only, which favors the Tern. The ${h.a('e-bike-rebates', 'rebate checker')} gives the amount for each price where you live.</p>`,
+<p>Both prices sit under the ${usd0(aide('co-ceo-rebate').priceCap)} cap of Colorado’s income-qualified program. New Orleans accepts class 1 and class 2 only, which favors the Tern. The ${h.a('e-bike-rebates', 'rebate checker')} gives the amount for each price where you live.</p>
+<h2>Service and spare parts</h2>
+<p>Both brands sell through dealers, which matters more on a cargo bike than on any other: brakes wear fast under load and a wheel out of true is a safety matter. The Tern uses a Bosch system that many independent shops can read. The Haul ST uses Specialized’s own Globe battery and display, so plan on a Specialized dealer for anything electrical. Ask each shop how long a replacement battery takes to arrive.</p>`,
   },
 });

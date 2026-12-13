@@ -23,5 +23,5 @@ const court = (c: Classe, age: number) => {
     <thead><tr><th scope="col" class="border-b-2 border-[#0A3161] px-2 py-2 text-left">Bike</th>{AGES.map((a) => <th scope="col" class="border-b-2 border-[#0A3161] px-2 py-2 text-left">Rider aged {a}</th>)}</tr></thead>
     <tbody>{([1, 2, 3] as Classe[]).map((c) => <tr class="border-b border-navy-200"><th scope="row" class="px-2 py-2 text-left align-top font-semibold">Class {c}</th>{AGES.map((a) => { const r = court(c, a); return <td data-long class="px-2 py-2 align-top"><strong class={r.non ? 'text-accent-700' : ''}>{r.t}</strong><br />{r.d}</td>; })}</tr>)}</tbody>
   </table>
-  <p class="mt-3 text-sm">Another age, or the rules for paths, sidewalks and papers: <a href={`${route('e-bike-law-checker', 'en')}?state=${e.code}`} class="font-semibold text-accent-700 underline">open the law checker for {e.name}</a>.</p>
+  <p class="mt-3 text-sm">Another age, or the rules for paths, sidewalks and papers: <a data-lien-outil href={`${route('e-bike-law-checker', 'en')}?state=${e.code}`} class="font-semibold text-accent-700 underline">open the law checker for {e.name}</a>.</p>
 </div>

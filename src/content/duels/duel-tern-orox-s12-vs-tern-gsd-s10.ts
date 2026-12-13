@@ -25,6 +25,8 @@ export default defineGuide({
 <h2>Loads off pavement</h2>
 <p>Tern lowers the Orox’s gross limit from 463 to 397 lb on rough ground. Take off its ${A().weightLb} lb and about ${(397 - A().weightLb!).toFixed(0)} lb remain for the rider and the gear. With a 200 lb rider, ${(397 - A().weightLb! - 200).toFixed(0)} lb are left for bags, water and a second battery.</p>
 <h2>Same speed, same rules</h2>
-<p>Neither bike is a class 3, so age limits for that class do not reach them. Path access follows the class on the label, and public land follows its manager: the ${h.a('electric-mountain-bike', 'page on mountain trails')} explains who decides. For winter and sand, the ${h.a('fat-tire-electric-bike', 'fat tire page')} adds what beach towns and parks restrict.</p>`,
+<p>Neither bike is a class 3, so age limits for that class do not reach them. Path access follows the class on the label, and public land follows its manager: the ${h.a('electric-mountain-bike', 'page on mountain trails')} explains who decides. For winter and sand, the ${h.a('fat-tire-electric-bike', 'fat tire page')} adds what beach towns and parks restrict.</p>
+<h2>Storage</h2>
+<p>Measure your space first. The Orox has a wheelbase of about 53 inches in size M and full-size fat wheels; the GSD keeps the footprint of an ordinary bike and its stem folds down for parking.</p>`,
   },
 });

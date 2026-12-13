@@ -22,7 +22,7 @@ export default defineGuide({
       { q: 'Why is the Orox cheaper than the GSD?', a: 'At the time of reading, Tern’s US page showed the Orox S12 at a sale price. Both are premium models and prices change during the year. Compare the two at a dealer on the same day, with the same battery size, before deciding on price.' },
     ],
     body: (h) => `
-<h2>Payload, worked out the same way for all four</h2>
+<h2>Tern electric bikes: payload worked out the same way for all four</h2>
 <p>Gross limit minus the weight of the bike gives what is left for you, your passengers and the bags.</p>
 ${h.table(['Bike', 'Gross limit', 'Bike weight', 'Left for rider and load'], [['Quick Haul D8', '330.7 lb', '50.3 lb', '280 lb'], ['Quick Haul Long D9', '419 lb', '64.6 lb', '354 lb'], ['GSD S10', '463 lb', '82.3 lb', '381 lb'], ['Orox S12, pavement', '463 lb', '81.8 lb', '381 lb'], ['Orox S12, off pavement', '397 lb', '81.8 lb', '315 lb']], 'Tern’s figures from its US pages; last column is our subtraction.', ['l', 'r', 'r', 'r'])}
 <h2>How to choose among them</h2>
@@ -30,6 +30,11 @@ ${h.table(['Bike', 'Gross limit', 'Bike weight', 'Left for rider and load'], [['
 <h2>Other Terns sold in the US</h2>
 <p>Tern also lists the HSD, the NBD, the Vektron and several trim levels of the GSD and the Quick Haul. They are not here because we found no free-license photo that shows the right model clearly. Their frames follow the same logic: the trim letter tells you the gears and the number of speeds, and the motor changes with it.</p>
 <h2>Rebates and cargo bonuses</h2>
-<p>Some programs pay more for a cargo bike, and some cap the price. The GSD goes over several caps that the Quick Haul models respect. The ${h.a('e-bike-rebates', 'rebate checker')} applies both rules to the price you enter.</p>`,
+<p>Some programs pay more for a cargo bike, and some cap the price. The GSD goes over several caps that the Quick Haul models respect. The ${h.a('e-bike-rebates', 'rebate checker')} applies both rules to the price you enter.</p>
+<h2>Motors and batteries</h2>
+<p>The Quick Haul D8 uses Bosch’s Active Line Plus, 50 Nm, the quiet motor for moderate loads. The Quick Haul Long D9 and the GSD S10 use the Cargo Line, 85 Nm, made to start a loaded bike on a hill. The Orox uses the Performance Line CX with the same 85 Nm. Batteries go from 400 Wh on the D8 to 725 Wh on the Orox, and the GSD and the Orox can carry a second one. A full charge costs cents in every case; what a second battery buys is range with a load, when the claimed miles melt fastest.</p>
+<h2>Seats, rails and other extras</h2>
+<p>A cargo bike’s price is rarely the final one. Child seats or a padded bench, side rails, foot rests, panniers and a rain cover are sold separately and can add several hundred dollars. Ask the dealer for a quote with the exact kit for your family, and have it fitted before the first ride: Tern rates each rack and each accessory for a given load, and the lowest figure in the chain is the one that applies.</p>
+<p>Two habits help in the shop. Load the bike with sandbags or a willing child, then use the center stand: that is the movement you will repeat every day. And ask for a ride in the lowest assist mode, which is what the top of Tern’s range figures assumes.</p>`,
   },
 });

@@ -17,11 +17,11 @@ export default defineGuide({
     faqs: () => [
       { q: 'Why is there no overall winner?', a: 'Because the winner depends on what you need. A lighter bike wins for a third-floor apartment and loses to a heavier one that carries two children. The tool says who leads on each count and by how much, and leaves the weighting to you.' },
       { q: 'Why does range not decide a point?', a: 'Makers set their own test: rider weight, speed, assist level and terrain differ from one page to the next. Watt-hours are a physical quantity, so they compare fairly. Divide them by the claimed miles to see how generous a range claim is.' },
-      { q: 'Can I share a duel?', a: 'Yes. The two bikes are written in the address of the page. Copy the address and the person who opens it sees the same pair. Nothing is stored and nothing is sent.' },
+      { q: 'Can I share a duel?', a: 'Yes. The two bikes are written in the address of the page. Copy the address and the person who opens it sees the same pair. Nothing is stored on our side and nothing is sent to us: the choice lives in the link alone.' },
       { q: 'What does “Class 2/3” mean?', a: 'A bike with a throttle that can also help you pedal up to 28 mph. Ridden with help limited to 20 mph it follows class 2 rules; with the faster mode on, class 3 rules apply, including the minimum age and path limits many states set.' },
     ],
     body: (h) => `
-<h2>How to read a duel</h2>
+<h2>Compare e-bikes in the right order</h2>
 <p>Start with the class, because it can rule a bike out before price matters: a teenager may be barred from a class 3, and some trails accept class 1 only. The ${h.a('e-bike-law-checker', 'law checker')} settles that for your state. Then look at weight if the bike has to be lifted, at load if it has to carry, and at watt-hours if you ride far.</p>
 <h2>What the price line does not include</h2>
 <p>The price is the one on the maker’s US page on the reading date, before tax, shipping, assembly and accessories. Racks, child seats and second batteries can add a lot to a cargo bike. A ${h.a('e-bike-rebates', 'rebate')} can also reverse the order of two prices, since some programs pay more for cargo bikes or set a price cap.</p>

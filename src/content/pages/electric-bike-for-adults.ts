@@ -35,6 +35,7 @@ ${h.table(['If you mainly…', 'Look at', 'Bikes on this site'], [
 <h2>The rules adults forget</h2>
 <p>Adults often assume e-bike rules are about teenagers. Three still apply to grown riders: the class 3 helmet rule where it exists, the path rule for class 3, and the line between an e-bike and a moped. That last one matters with powerful bikes bought online: above ${h.P.federal.watts} W of continuous power or with help beyond 28 mph, the bike leaves the e-bike classes and needs what a moped or motorcycle needs. The ${h.a('home', 'state checker')} applies your state’s rule to your age and class.</p>
 <h2>Price against use</h2>
-<p>Among the bikes here, prices run from ${usd0(premier(undefined, (m) => m.priceUsd)!.priceUsd)} to ${usd0(premier(undefined, (m) => m.priceUsd, false)!.priceUsd)}. A daily commute repays a bike faster than leisure riding: the ${h.a('e-bike-vs-car-cost', 'commute calculator')} prices the miles you would otherwise drive, and the ${h.a('e-bike-rebates', 'rebates page')} shows where a state or city pays part of the price.</p>`,
+<p>Among the bikes here, prices run from ${usd0(premier(undefined, (m) => m.priceUsd)!.priceUsd)} to ${usd0(premier(undefined, (m) => m.priceUsd, false)!.priceUsd)}. A daily commute repays a bike faster than leisure riding: the ${h.a('e-bike-vs-car-cost', 'commute calculator')} prices the miles you would otherwise drive, and the ${h.a('e-bike-rebates', 'rebates page')} shows where a state or city pays part of the price.</p>
+<p>A short test ride settles most doubts about fit, more than any size chart.</p>`,
   },
 });

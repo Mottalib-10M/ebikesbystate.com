@@ -29,6 +29,8 @@ ${tableModeles(h, 'cargo', 'Maker figures and prices, read on each US product pa
 <h2>Passengers, helmets and age</h2>
 <p>State e-bike laws rarely mention cargo bikes by name, but their helmet and passenger rules apply. California’s class 3 helmet rule covers passengers; Florida’s under-16 helmet rule covers riders and passengers; Colorado and Texas let younger riders on a class 3 only as passengers. Illinois’s new law, in force January 1, 2027, will stop riders under 18 from carrying passengers other than close family. The ${h.a('e-bike-helmet-age-laws', 'helmet and age page')} compares the states.</p>
 <h2>Rebates that favor cargo bikes</h2>
-<p>Cargo bikes are the most expensive e-bikes and the ones most likely to replace car trips, which is why some programs pay a cargo supplement. The ${h.a('e-bike-rebates', 'rebate checker')} has a cargo switch that applies each program’s supplement to your price.</p>`,
+<p>Cargo bikes are the most expensive e-bikes and the ones most likely to replace car trips, which is why some programs pay a cargo supplement. The ${h.a('e-bike-rebates', 'rebate checker')} has a cargo switch that applies each program’s supplement to your price.</p>
+<p>Write the total down before you shop: rider, children, seats and bags. That single number rules out half of the models.</p>
+<p>Then take the bike’s own weight off any gross limit you read.</p>`,
   },
 });

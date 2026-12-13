@@ -29,6 +29,12 @@ ${tableModeles(h, 'fat-tire', 'Maker figures and prices, read on each US product
 <h2>Trails, beaches and snow</h2>
 <p>Fat tires invite riding off pavement, and that is where the rules are local. Some trail systems limit natural-surface trails to class 1, which excludes throttle bikes. Beach access is set by cities, counties and park agencies. Snow riding on groomed trails follows the trail manager’s winter rules. The state checker gives the state’s path rule; the sign at the trailhead gives the rest.</p>
 <h2>Weight, range and the battery</h2>
-<p>Wide tires take more energy to roll, so the range claim matters less than the battery in watt-hours. The ${h.a('e-bike-battery', 'battery page')} turns each claim into watt-hours per mile, which shows how much each maker assumes.</p>`,
+<p>Wide tires take more energy to roll, so the range claim matters less than the battery in watt-hours. The ${h.a('e-bike-battery', 'battery page')} turns each claim into watt-hours per mile, which shows how much each maker assumes.</p>
+<h2>Tire width, pressure and what they do to a ride</h2>
+<p>A fat tire is usually four inches wide, sometimes a little under. Its strength is low pressure: at 8 to 15 psi it spreads over sand or snow instead of cutting in, and it hides potholes on a bike without a rear suspension. On pavement the same tire wants more air, near the top of the range printed on its side, or the bike feels slow and the battery drains. Buy a small gauge and a pump that reads low pressures; a car gauge starts too high to be useful.</p>
+<p>Three-inch tires, common on utility bikes, are a compromise: easier to push on the road, less able on loose sand. If you never leave pavement, you pay for the wide tire in weight, noise and price of replacement without using it.</p>
+<h2>Getting it home, and up the stairs</h2>
+<p>Check the weight line before the motor line. Fat-tire bikes often pass 70 lb, above the limit of many hitch racks per bike, and the wheels may not fit the trays, which are made for tires up to three inches. Ask the rack maker for both figures. In an apartment, a ramp, a ground-floor room or a garage is close to a requirement. Taking the battery off saves ten pounds or so, and it lets you charge indoors while the bike stays below.</p>
+<p>Tubes deserve a thought too. A puncture in a wide rear tire with a hub motor means unplugging a cable and loosening large axle nuts, a job for a stand and two wrenches. Sealant in the tubes and a liner under the tire cost little and spare you most of it.</p>`,
   },
 });

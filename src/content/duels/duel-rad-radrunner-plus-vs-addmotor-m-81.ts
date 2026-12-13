@@ -26,6 +26,8 @@ export default defineGuide({
 <h2>A rebate can close the gap</h2>
 <p>In Rhode Island the standard rebate is capped at ${aide('ri-oer').pctCap}% of the price: ${usd0(montant(aide('ri-oer'), A().priceUsd!, false))} on the RadRunner Plus, ${usd0(montant(aide('ri-oer'), B().priceUsd!, false))} on the M-81. In Austin the amount rises by price band, so the two bikes fall in the same one. The ${h.a('e-bike-rebates', 'rebate checker')} works it out for your state.</p>
 <h2>Rules they share</h2>
-<p>Neither bike helps past ${A().topAssistMph} mph, so no class 3 rule applies. New Jersey is the state to watch: it treats a throttle bike as a motorized bicycle, with registration. The ${h.a('class-2-e-bike', 'class 2 page')} lists the states that treat a throttle differently from pedal help.</p>`,
+<p>Neither bike helps past ${A().topAssistMph} mph, so no class 3 rule applies. New Jersey is the state to watch: it treats a throttle bike as a motorized bicycle, with registration. The ${h.a('class-2-e-bike', 'class 2 page')} lists the states that treat a throttle differently from pedal help.</p>
+<h2>Before you order the cheaper one</h2>
+<p>Send Addmotor three questions: how much does the bike weigh with its battery, which class is printed on the frame label, and does it ship with a throttle? Keep the answer with the invoice. If a rebate program, a landlord or an officer asks later, that message is the only document that fills the gaps of the product page. Also ask who assembles and services the bike near you, for either brand: a local mechanic who accepts hub-motor bikes bought online is worth finding first.</p>`,
   },
 });
