@@ -202,6 +202,13 @@ summary::-webkit-details-marker { display: none; }
   .face-vs { align-self: center; display: grid; place-items: center; width: 48px; height: 48px; margin-top: -70px; border-radius: 50%; background: var(--color-accent-500); color: #fff; font-weight: 700; }
   .face-name { display: block; margin-top: 10px; font-family: var(--font-serif); font-weight: 700; font-size: 1.25rem; color: var(--color-navy-900); }
   a.face-name { color: var(--color-accent-700); text-decoration: underline; }
+  .versus { border: 1px solid var(--color-navy-300); border-radius: 8px; overflow: hidden; color: var(--color-navy-900); }
+  .versus-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'l l' 'a b'; gap: 2px 16px; padding: 9px 12px; border-top: 1px solid var(--color-navy-200); text-align: center; font-size: .95rem; font-variant-numeric: tabular-nums; }
+  .versus-row > p { grid-area: l; margin: 0; font-size: .82rem; font-weight: 500; color: var(--color-navy-700); }
+  .versus-row > span:nth-last-of-type(2) { grid-area: a; } .versus-row > span:last-of-type { grid-area: b; }
+  .versus-head { border-top: 0; border-bottom: 1px solid #0A3161; background: var(--color-navy-50); font-weight: 700; }
+  .versus-np { font-style: italic; color: var(--color-navy-700); }
+  @media (min-width: 768px) { .versus-row { grid-template-columns: minmax(0, 1fr) 12rem minmax(0, 1fr); grid-template-areas: 'a l b'; align-items: center; } }
   .more-cards { display: none; }
   .filter-open { display: none; } .filter-more { display: contents; }
   .bike-card[hidden] { display: none; }

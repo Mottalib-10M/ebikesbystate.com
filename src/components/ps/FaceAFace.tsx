@@ -13,14 +13,15 @@ export function Photos({ a, b, liens }: { a: Modele; b: Modele; liens: Record<st
   );
   return <div className="face">{fig(a)}<span className="face-vs" aria-hidden="true">vs</span>{fig(b)}</div>;
 }
+/** Symmetrical: one bike on each side, the label in the middle (above the two values on a phone, .versus in global.css). */
 export function Tableau({ a, b }: { a: Modele; b: Modele }) {
   return (
-    <div className="rounded-lg border border-navy-300">
-      <div className="grid grid-cols-2 gap-3 border-b-2 border-[#0A3161] bg-navy-50 px-3 py-2 text-sm font-bold text-navy-900"><span>{nomModele(a)}</span><span>{nomModele(b)}</span></div>
+    <div className="versus">
+      <div className="versus-row versus-head"><span>{nomModele(a)}</span><span>{nomModele(b)}</span></div>
       {lignes(a, b).map(([l, x, y]) => (
-        <div key={l} className="border-b border-navy-200 px-3 py-2 last:border-b-0">
-          <p className="m-0 text-xs font-medium text-navy-700">{l}</p>
-          <div className="grid grid-cols-2 gap-3 text-sm tabular-nums text-navy-900">{[x, y].map((v, i) => <span key={i} className={v.startsWith(NP) ? 'italic text-navy-700' : ''}>{v}</span>)}</div>
+        <div key={l} className="versus-row">
+          <p>{l}</p>
+          {[x, y].map((v, i) => <span key={i} className={v.startsWith(NP) ? 'versus-np' : ''}>{v}</span>)}
         </div>
       ))}
     </div>
@@ -46,5 +47,5 @@ export function Suites({ a, b, aides, loi }: { a: Modele; b: Modele; aides: stri
   return <p className="mt-4 rounded-lg bg-[#EEF2F8] p-4 text-base text-navy-900"><strong>Does your state or city pay part of it?</strong> See the rebate on {[a, b].filter((m) => m.priceUsd).map((m, i) => <span key={m.slug}>{i > 0 && ' or '}<a className={cls} href={`${aides}?price=${Math.round(m.priceUsd!)}`}>the {nomModele(m)}, {usdRond(m.priceUsd)}</a></span>)}. Riding it: <a className={cls} href={loi}>the rule in your state</a>.</p>;
 }
 export function PourQui({ a, b }: { a: Modele; b: Modele }) {
-  return <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">{pourQui(a, b).map(([m, t]) => <li key={m.slug} className="rounded-lg bg-[#EEF2F8] p-4 text-base text-navy-900"><strong className="block font-serif text-lg">{nomModele(m)}</strong>{t[0].toUpperCase() + t.slice(1)}</li>)}</ul>;
+  return <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">{pourQui(a, b).map(([m, t]) => <li key={m.slug} className="rounded-lg bg-[#EEF2F8] p-4 text-center text-base text-navy-900"><strong className="block font-serif text-lg">{nomModele(m)}</strong>{t[0].toUpperCase() + t.slice(1)}</li>)}</ul>;
 }
