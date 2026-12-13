@@ -1,6 +1,6 @@
 /** A duel's shared blocks (photos, table, verdict, for whom): drawn at build time in the written duels, in the browser in « Make your own duel ». */
 import { nomModele, type Modele } from '../../lib/engine/modeles';
-import { chiffresCarte, lignes, manquants, NP, points, pourQui, prixSansEcart, regleDuel, usdRond, vitesseEtGaz } from '../../lib/duel';
+import { chiffresCarte, lignes, manquants, NP, points, pourQui, a750, NOTE_750, prixSansEcart, regleDuel, usdRond, vitesseEtGaz } from '../../lib/duel';
 
 export function Photos({ a, b, liens }: { a: Modele; b: Modele; liens: Record<string, string> }) {
   const fig = (m: Modele) => (
@@ -35,6 +35,7 @@ export function Verdict({ a, b }: { a: Modele; b: Modele }) {
       <ul className="m-0 list-none space-y-2 p-0 text-base text-navy-900">
         {offre && <li className="border-l-4 border-[#0A3161] pl-3"><strong>Price:</strong> {offre}.</li>}
         {allure && <li className="border-l-4 border-[#0A3161] pl-3"><strong>Speed and throttle:</strong> {allure}.</li>}
+        {[a, b].some(a750) && <li className="border-l-4 border-[#0A3161] pl-3"><strong>750 W motor ({[a, b].filter(a750).map(nomModele).join(' and ')}):</strong> {NOTE_750.avant}<a href={NOTE_750.url} target="_blank" rel="nofollow noopener noreferrer" className="text-accent-700 underline">{NOTE_750.source}</a>{NOTE_750.apres}</li>}
         <li className="border-l-4 border-[#0A3161] pl-3"><strong>Rules:</strong> {regleDuel(a, b)}</li>
       </ul>
       {abs.length > 0 && <p className="mt-2 text-sm text-navy-700">Not decided, because at least one maker publishes no figure: {abs.join(', ')}.</p>}

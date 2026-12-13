@@ -2,7 +2,7 @@
 /** One bike as a photo card: photo, brand, name, three figures at most. The whole card is the link: to the bike's
  * sheet, or, for a bike without one, to its figures in a large window on « All bikes » (`panneau`, BikeGrid; without JavaScript the <details> opens). */
 import { nomModele, classeModele, type Modele } from '../lib/engine/modeles';
-import { chiffresCarte, lignes } from '../lib/duel';
+import { NOTE_750, a750, chiffresCarte, lignes } from '../lib/duel';
 import { dateLongue } from '../lib/helpers';
 import { aFiche, hrefModele, hrefOutilDuel } from '../lib/liens';
 interface Props { m: Modele; panneau?: boolean; eager?: boolean }
@@ -27,6 +27,7 @@ const data = { 'data-id': m.slug, 'data-name': nomModele(m).toLowerCase(), 'data
     <details class="bike-data">
       <summary class="bike-more">See all figures<span class="sr-only"> of the {nomModele(m)}</span></summary>
       <dl>{lignes(m, m).map(([l, v]) => <div><dt>{l}</dt><dd>{v}</dd></div>)}
+        {a750(m) && <div><dt>750 W motor</dt><dd>{NOTE_750.avant[0].toUpperCase() + NOTE_750.avant.slice(1)}<a href={NOTE_750.url} target="_blank" rel="nofollow noopener noreferrer" class="underline">{NOTE_750.source}</a>{NOTE_750.apres}</dd></div>}
         <div><dt>Source</dt><dd><a href={m.specUrl} rel="nofollow noopener" target="_blank">maker’s US page</a>, read on {dateLongue(m.readOn)}</dd></div>
         <div><dt>Photo</dt><dd><a href={m.photo.sourcePage} rel="nofollow noopener">{m.photo.author}</a>, <a href={m.photo.licenseUrl} rel="nofollow noopener">{m.photo.license}</a>, cropped and resized{m.photo.note ? `. ${m.photo.note}` : ''}</dd></div>
       </dl>

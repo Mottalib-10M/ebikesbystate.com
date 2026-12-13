@@ -21,7 +21,7 @@ import { pageById } from '../lib/guides';
 import { helpers } from '../lib/helpers';
 import { P } from '../lib/engine/params';
 import { etat } from '../lib/engine/regles';
-import { modele, nomCourt, nomModele, MODELES, PAR_RECHERCHE, parCategorie } from '../lib/engine/modeles';
+import { HORS_LISTE, modele, nomCourt, nomModele, MODELES, PAR_RECHERCHE, parCategorie } from '../lib/engine/modeles';
 import { articleSchema, faqSchema, breadcrumbSchema, webPageSchema, webApplicationSchema } from '../lib/seo';
 import { AUTHOR_NAME } from '../data/site-config';
 import type { PageDef } from '../lib/guide-types';
@@ -67,6 +67,7 @@ const liens = Object.fromEntries((duel ?? []).map((b) => [b.slug, hrefModele(b.s
   </Fragment>
   <article>
     {m && <BikeSheet m={m} versions={x.versions?.()} />}
+    {tout && <p class="mb-4 max-w-3xl text-base text-navy-900">{HORS_LISTE}</p>}
     {grille && <BikeGrid modeles={tout ? PAR_RECHERCHE : grille} id={page.id} filtres types={tout} panneau={tout} />}
     {duel && (
       <div class="not-prose">

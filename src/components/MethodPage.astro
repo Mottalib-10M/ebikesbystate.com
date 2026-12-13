@@ -5,7 +5,7 @@ import { route, type Locale } from '../i18n/routes';
 import { P } from '../lib/engine/params';
 import { ETATS, classer } from '../lib/engine/regles';
 import { AIDES, actif } from '../lib/engine/aides';
-import { MODELES, whMileMedian } from '../lib/engine/modeles';
+import { HORS_LISTE, MODELES, whMileMedian } from '../lib/engine/modeles';
 import { trajet } from '../lib/engine/couts';
 import { dateLongue } from '../lib/helpers';
 import { breadcrumbSchema, webPageSchema } from '../lib/seo';
@@ -40,7 +40,7 @@ const c3 = classer({ assistMph: 28, throttle: true, throttleMph: 20, watts: 500 
     <h2>4. Rebates</h2>
     <p>{AIDES.length} programs read on the page of the agency, city or utility that runs them; {AIDES.filter(actif).length} are open, on a waitlist or announced on the reading date. The amount shown is the income-qualified one only when you say your household qualifies; it never exceeds the bike’s price or a share-of-price cap set by the program. A program with a price cap below your bike is shown as not applicable. When several programs exist in one state, the large figure is the largest single program, because stacking is only allowed where both official pages say so.</p>
     <h2>5. Bike figures</h2>
-    <p>{MODELES.length} bikes, each read on its maker’s US product page: price, class, motor, battery, claimed range, weight, load, top assisted speed, throttle, wheels. A figure the maker does not print is left out. Prices change often and are shown with their reading date. Each photo is a free-license file, credited under it and on the <a href={route('photos', lang)}>photo credits</a> page.</p>
+    <p>{HORS_LISTE} We list {MODELES.length} bikes, each read on its maker’s US product page: price, class, motor, battery, claimed range, weight, load, top assisted speed, throttle, wheels. A figure the maker does not print is left out. Prices change often and are shown with their reading date. Each photo is a free-license file, credited under it and on the <a href={route('photos', lang)}>photo credits</a> page.</p>
     <h2>6. Costs</h2>
     <p>One charge = battery watt-hours × the electricity price; the default price is the U.S. home average of {P.electricite.centsKwh} cents per kWh for {P.electricite.periode} (EIA, Electric Power Monthly, table 5.6.A). Energy per mile is the battery divided by the maker’s top claimed range; the default, {med ? med.toFixed(1) : EX.whMile} Wh per mile, is the median of the bikes on this site. A car mile is priced at the IRS business standard mileage rate, {P.irs.centsMile} cents since {dateLongue(P.irs.depuis)} ({P.irs.avant} cents before), which covers fuel, wear, insurance and depreciation. Example: {EX.milesAller} miles each way, {EX.jours} days a week over {EX.semaines} weeks is {ex.milesAn.toLocaleString('en-US')} miles a year; by e-bike, {usd(ex.electriciteAn)} of electricity plus a {usd(EX.prixVelo)} bike spread over {EX.ans} years; by car at the IRS rate, {usd(ex.voitureAn)}.</p>
     <h2>7. Tests</h2>

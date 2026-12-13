@@ -84,6 +84,9 @@ export const prixSansEcart = (a: Modele, b: Modele): string | null => {
   return o.length ? `${o.map((m) => `the ${nomModele(m)} is shown at a sale price (${usdExact(m.priceUsd)}) with no regular price beside it`).join(', and ')}, so we give no price gap` : null;
 };
 
+/** A motor printed at exactly 750 W: the federal definition and the states do not draw the line the same way. No verdict. */
+export const NOTE_750 = { avant: 'federal law defines the consumer e-bike with a motor of “less than 750 watts” (', source: '15 U.S.C. § 2085', url: (P.sources as Record<string, { url: string }>).usc_2085.url, apres: '). Some states, such as Colorado and Maryland, write 750 watts or less; others, such as Florida and Texas, write less than 750. Read the frame label and your state’s rule.' };
+export const a750 = (m: Modele) => m.motorW === 750;
 /** Throttle and top assisted speed, when both makers give both: what decides a ride in town. */
 export function vitesseEtGaz(a: Modele, b: Modele): string | null {
   if ([a, b].some((m) => m.throttle === null || m.topAssistMph === null) || (a.throttle === b.throttle && a.topAssistMph === b.topAssistMph)) return null;

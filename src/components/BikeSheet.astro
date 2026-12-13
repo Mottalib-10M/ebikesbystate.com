@@ -8,7 +8,7 @@ import { ETATS, verdict, type Classe } from '../lib/engine/regles';
 import { AIDES, actif, montant } from '../lib/engine/aides';
 import { coutCharge } from '../lib/engine/couts';
 import { P } from '../lib/engine/params';
-import { enBref, lignes, usdExact, usdRond, NP } from '../lib/duel';
+import { NOTE_750, a750, enBref, lignes, usdExact, usdRond, NP } from '../lib/duel';
 import { forces } from '../lib/forces';
 import { duelsAvec, hrefModele, hrefOutilDuel } from '../lib/liens';
 import { dateLongue } from '../lib/helpers';
@@ -52,6 +52,7 @@ const wh = whParMile(m);
       <li><strong>Its class:</strong> {c.inconnu ? `not printed on the maker’s page${classeParVitesse(m) && `; ${classeParVitesse(m)}`}. The label on the frame decides.` : c.pourquoi}</li>
       {cls && <li><strong>Who may drive it:</strong> {non(cls, 35) ? `an adult may in all but ${non(cls, 35)} states` : `no state law we read stops an adult`}; a 14-year-old may not in {non(cls, 14)} states (this is the driver’s age, not a passenger’s){c.mixte ? `, and in ${non(3, 14)} once it is set to class 3` : ''}.</li>}
       <li><strong>License and plate:</strong> {papiers.length ? `${papiers.join('; ')}. For any other state, use the law checker` : 'none required by the laws we read'}.</li>
+      {a750(m) && <li><strong>Its 750 W motor:</strong> {NOTE_750.avant}<a href={NOTE_750.url} target="_blank" rel="nofollow noopener noreferrer" class="underline">{NOTE_750.source}</a>{NOTE_750.apres}</li>}
       {m.passager && <li><strong>Carrying a child:</strong> {m.passager}</li>}
       {aides.length > 0 ? <li><strong>Largest open rebates on {usdRond(m.priceUsd)}:</strong> {aides.map(({ a, v }, i) => `${i ? '; ' : ''}${usdRond(v)} in ${a.area ? `${a.area}, ` : ''}${ETATS.find((e) => e.code === a.state)!.name}`).join('')}. Each has its own conditions.</li> : m.priceUsd !== null && <li><strong>Rebates:</strong> no open program pays a standard amount on this price; income-based ones may.</li>}
       {m.batteryWh && <li><strong>A full charge:</strong> {(coutCharge(m.batteryWh, P.electricite.centsKwh) * 100).toFixed(1)}¢ at the U.S. average price{wh ? `, and ${wh.toFixed(1)} Wh for each mile of the top range claimed` : ''}.</li>}

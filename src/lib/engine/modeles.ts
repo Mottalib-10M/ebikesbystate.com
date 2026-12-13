@@ -38,6 +38,8 @@ export const parCategorie = (c?: Categorie) => (c ? MODELES.filter((m) => m.cate
  * searches a month each). No volume per model is published in that reading: the order is by brand, then by price.
  */
 export const MARQUES_CHERCHEES = ['Trek', 'Specialized', 'Rad Power Bikes', 'Aventon', 'Lectric', 'Super73'];
+/** Said on the home page, the list and the method page: the list is not the market. */
+export const HORS_LISTE = 'Not the whole market: big names such as Aventon, Lectric, Velotric, Ride1Up and Super73 are missing, because we had no free-license photo of the bike now on sale, or could not read the maker’s page.';
 const rangMarque = (m: Modele) => (MARQUES_CHERCHEES.includes(m.brand) ? 0 : 1);
 export const PAR_RECHERCHE: Modele[] = MODELES.slice().sort((a, b) => rangMarque(a) - rangMarque(b));
 
