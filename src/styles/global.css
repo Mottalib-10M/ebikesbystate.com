@@ -154,7 +154,7 @@ summary::-webkit-details-marker { display: none; }
 
 /* Catalogue (redesign of 2026-12-13): photo cards, tiles, duels, tools. Same organization as the publisher's car guide,
    this site's own navy and red. Every bike photo is a 3:2 file framed on the whole bike (scripts/data/photos.mjs), and every card shows 3:2: no wheel is ever cut. */
-.pick { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23334155' stroke-width='1.8'%3E%3Cpath d='M5 7.5l5 5 5-5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .75rem center / 1.1rem; padding: .7rem 2.5rem .7rem .85rem; border: 1px solid var(--color-navy-400); border-radius: .5rem; color: var(--color-navy-900); font-size: 1rem; width: 100%; }
+.pick { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23334155' stroke-width='1.8'%3E%3Cpath d='M5 7.5l5 5 5-5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .6rem center / 1.1rem; padding: .7rem 2rem .7rem .75rem; border: 1px solid var(--color-navy-400); border-radius: .5rem; color: var(--color-navy-900); font-size: 1rem; width: 100%; }
 @layer components {
   .bike-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: start; }
   .duel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }

@@ -1,6 +1,6 @@
 /** « Make your own duel »: pick two bikes, same table and verdict as the written duels. The pair is kept in the address (?a=…&b=…), the canonical has no parameter; a written duel on the same pair is linked. */
 import { useEffect, useState } from 'react';
-import { MODELES, modele, nomModele } from '../../lib/engine/modeles';
+import { MODELES, modele, nomCourt, nomModele } from '../../lib/engine/modeles';
 import { cleDuel } from '../../lib/duel';
 import { readParams } from '../../lib/url-state';
 import { Photos, PourQui, Tableau, Verdict } from './FaceAFace';
@@ -23,7 +23,7 @@ export default function DuelTool({ id, liens, ecrits }: { id: string; liens: Rec
   const a = modele(pair[0])!, b = modele(pair[1])!, ecrit = ecrits[cleDuel(pair[0], pair[1])];
   const champ = (i: 0 | 1) => (
     <label className="block text-sm font-medium text-navy-900" htmlFor={`${id}-${i}`}>{i === 0 ? 'First bike' : 'Second bike'}
-      <select id={`${id}-${i}`} className="pick mt-1 block" value={pair[i]} onChange={(e) => choisir(i, e.currentTarget.value)}>{LISTE.map((m) => <option key={m.slug} value={m.slug}>{nomModele(m)}</option>)}</select>
+      <select id={`${id}-${i}`} className="pick mt-1 block" value={pair[i]} onChange={(e) => choisir(i, e.currentTarget.value)}>{LISTE.map((m) => <option key={m.slug} value={m.slug}>{nomCourt(m)}</option>)}</select>
     </label>
   );
   return (

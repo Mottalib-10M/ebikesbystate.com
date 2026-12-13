@@ -27,6 +27,8 @@ export const enOffre = (m: Modele) => !!m.offre || (m.listPriceUsd !== null && m
 export const tarif = (m: Modele) => (m.offre ? null : m.listPriceUsd ?? m.priceUsd);
 export const modele = (slug: string) => MODELES.find((m) => m.slug === slug);
 export const nomModele = (m: Modele) => `${m.brand} ${m.model}`;
+/** Name in a drop-down list, where the long brand name is cut on a phone. */
+export const nomCourt = (m: Modele) => nomModele(m).replace('Rad Power Bikes', 'Rad');
 export const parCategorie = (c?: Categorie) => (c ? MODELES.filter((m) => m.category.includes(c)) : MODELES);
 
 /**

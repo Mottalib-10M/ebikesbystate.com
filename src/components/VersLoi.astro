@@ -1,16 +1,30 @@
 ---
-/** State picker that opens the law checker (one checker on the site). Works without JavaScript: a plain GET form. */
-import { ETATS, type Classe } from '../lib/engine/regles';
+/** State picker: shows the state's rule in one line as soon as it is chosen, then opens the full tool (one checker on the site). Works without JavaScript: a plain GET form. */
+import { ETATS, casqueCourt, cellule, type Classe, type Etat } from '../lib/engine/regles';
+import { AIDES, actif } from '../lib/engine/aides';
 import { route } from '../i18n/routes';
 interface Props { id: string; classe?: Classe; titre: string; texte: string; bouton?: string; vers?: 'e-bike-law-checker' | 'e-bike-rebates'; etat?: string }
 const { id, classe, titre, texte, bouton = 'See the rule', vers = 'e-bike-law-checker', etat } = Astro.props;
+// Same words as the state table: « not settled » and « no state rule » are never turned into a yes.
+const ligne = (e: Etat) => {
+  if (vers === 'e-bike-rebates') { const n = AIDES.filter((a) => actif(a) && a.state === e.code).length; return n ? `${n} program${n > 1 ? 's' : ''} open, announced or unconfirmed in ${e.name}.` : `No program open or announced in ${e.name}.`; }
+  return `${e.name}: ${classe === 2 ? `minimum age ${cellule(e, 'minAgeAny')}` : `class 3 minimum age ${cellule(e, 'class3MinAge')}`}; helmet ${casqueCourt(e)}.`;
+};
 ---
-<form action={route(vers, 'en')} method="get" class="flex h-full flex-col rounded-lg border-t-[6px] border-[#0A3161] bg-white p-4 text-navy-900 sm:p-5" aria-label={titre}>
+<form data-vers action={route(vers, 'en')} method="get" class="flex h-full flex-col rounded-lg border-t-[6px] border-[#0A3161] bg-white p-4 text-navy-900 sm:p-5" aria-label={titre}>
   <p class="font-serif text-xl font-bold">{titre}</p>
   <p class="mb-3 mt-1 text-sm text-navy-800">{texte}</p>
   {classe && <input type="hidden" name="class" value={classe} />}
-  <div class="mt-auto grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
-    <label class="block text-sm font-medium" for={id}>Your state<select id={id} name="state" class="pick mt-1 block" required><option value="">Choose</option>{ETATS.map((e) => <option value={e.code} selected={e.code === etat}>{e.name}</option>)}</select></label>
+  <div class="mt-auto grid items-end gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+    <label class="block text-sm font-medium" for={id}>Your state<select id={id} name="state" class="pick mt-1 block" required><option value="">Choose</option>{ETATS.map((e) => <option value={e.code} data-line={ligne(e)} selected={e.code === etat}>{e.name}</option>)}</select></label>
     <button type="submit" class="bouton-marine min-h-12 whitespace-nowrap rounded-lg px-4 text-base font-semibold">{bouton}</button>
   </div>
+  <p data-resultat aria-live="polite" class="mb-0 mt-3 text-sm font-medium">{vers === 'e-bike-rebates' ? 'Choose a state to see how many programs it has.' : 'Choose a state to see its age and helmet rule here.'}</p>
 </form>
+<script>
+  document.querySelectorAll<HTMLFormElement>('form[data-vers]').forEach((f) => {
+    const s = f.querySelector('select')!, p = f.querySelector<HTMLElement>('[data-resultat]')!, vide = p.textContent!;
+    const dire = () => { p.textContent = s.selectedOptions[0]?.dataset.line ?? vide; };
+    s.addEventListener('change', dire); if (s.value) dire();
+  });
+</script>

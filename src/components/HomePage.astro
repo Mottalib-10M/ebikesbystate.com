@@ -64,7 +64,7 @@ const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No
 
   <section aria-labelledby="recherche">
     <h2 id="recherche" class="mb-3 text-2xl font-bold text-navy-900">Find a bike among {MODELES.length}</h2>
-    <form action={tous} method="get" class="flex max-w-2xl gap-2" role="search"><label class="sr-only" for="home-q">Brand or model</label><input id="home-q" name="q" type="search" list="home-bikes" autocomplete="off" placeholder="Brand or model" class="min-w-0 flex-1 rounded-lg border border-navy-400 bg-white px-4 py-3 text-base text-navy-900" /><datalist id="home-bikes">{MODELES.map((m) => <option value={nomModele(m)} />)}</datalist><button type="submit" class="bouton-marine min-h-12 rounded-lg px-5 text-base font-semibold">Search</button></form>
+    <form action={tous} method="get" class="flex max-w-2xl gap-2" role="search"><label class="sr-only" for="home-q">Brand or model</label><input id="home-q" name="q" type="search" autocomplete="off" placeholder="Brand or model" class="min-w-0 flex-1 rounded-lg border border-navy-400 bg-white px-4 py-3 text-base text-navy-900" /><button type="submit" class="bouton-marine min-h-12 rounded-lg px-5 text-base font-semibold">Search</button></form>
     <p class="pills mt-4">{[1500, 2000, 3000, 5000].map((b) => <a href={`${tous}?budget=${b}`}>Under ${b.toLocaleString('en-US')}</a>)}<a href={`${tous}?sort=weight`}>Lightest</a><a href={`${tous}?sort=-range`}>Longest range</a></p>
   </section>
 

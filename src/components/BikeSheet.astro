@@ -3,7 +3,7 @@
  * Body of a model sheet: photo and key facts, results already worked out (class, states, rebate, charge), the maker's
  * figures, strengths and weaknesses by rank, versions, duels, close bikes. Everything computed from the data files.
  */
-import { MODELES, classeModele, classeParVitesse, nomModele, whParMile, type Modele } from '../lib/engine/modeles';
+import { MODELES, nomCourt, classeModele, classeParVitesse, nomModele, whParMile, type Modele } from '../lib/engine/modeles';
 import { ETATS, verdict, type Classe } from '../lib/engine/regles';
 import { AIDES, actif, montant } from '../lib/engine/aides';
 import { coutCharge } from '../lib/engine/couts';
@@ -45,9 +45,9 @@ const wh = whParMile(m);
   </div>
 </div>
 
-<form action={route('make-your-own-duel', 'en')} method="get" class="my-8 grid gap-3 rounded-lg bg-[#EEF2F8] p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+<form data-simulateur-secondaire action={route('make-your-own-duel', 'en')} method="get" class="my-8 grid gap-3 rounded-lg bg-[#EEF2F8] p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
   <input type="hidden" name="a" value={m.slug} />
-  <label class="block text-sm font-medium text-navy-900">Compare the {n} with<select name="b" class="pick mt-1 block">{[...MODELES].filter((o) => o.slug !== m.slug).sort((x, y) => nomModele(x).localeCompare(nomModele(y))).map((o) => <option value={o.slug} selected={o.slug === proches[0].slug}>{nomModele(o)}</option>)}</select></label>
+  <label class="block text-sm font-medium text-navy-900">Compare the {n} with<select name="b" class="pick mt-1 block">{[...MODELES].filter((o) => o.slug !== m.slug).sort((x, y) => nomModele(x).localeCompare(nomModele(y))).map((o) => <option value={o.slug} selected={o.slug === proches[0].slug}>{nomCourt(o)}</option>)}</select></label>
   <button type="submit" class="bouton-marine min-h-12 rounded-lg px-5 text-base font-semibold">Compare</button>
 </form>
 
