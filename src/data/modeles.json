@@ -281,7 +281,7 @@
   "motorPeakW": null,
   "motorType": "rear hub, brushless (60 Nm)",
   "batteryWh": null,
-  "rangeMi": "45 on throttle, 80 with pedal assist",
+  "rangeMi": "45 to 80",
   "weightLb": 88.1,
   "payloadLb": 330,
   "topAssistMph": null,
