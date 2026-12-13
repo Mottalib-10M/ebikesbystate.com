@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { classer, verdict, casque, enClair, chemins, cellule, ETATS, type Etat } from './regles';
-import { AIDES, montant, aidesPour, aidesEtat, cumulDenver, lieuAide, surSelection, tropCher, type Aide } from './aides';
+import { AIDES, montant, aidesPour, aidesEtat, cumulDenver, ensemble, lieuAide, surSelection, tropCher, type Aide } from './aides';
 import { mensualite, trajet, coutCharge, coutMile } from './couts';
 import { classeModele, modele } from './modeles';
 import { charge, manquants, points, pourQui, prixSansEcart, regleDuel } from '../duel';
@@ -171,3 +171,5 @@ describe('load left for the rider', () => {
   it('total limit minus the bike, or the maker’s payload', () => { expect(charge(modele('tern-quick-haul-d8')!)).toBe(280); expect(charge(modele('tern-quick-haul-long-d9')!)).toBe(354); expect(charge(modele('specialized-haul-st')!)).toBe(419); });
   it('two children: the Long', () => expect(pourQui(modele('tern-quick-haul-d8')!, modele('tern-quick-haul-long-d9')!)[1][1]).toMatch(/two children/));
 });
+
+it('Colorado voucher and credit on one bike in 2027: 1,000 + 450, never above the price', () => { const v = AIDES.find((x) => x.id === 'co-ceo-rebate')!; expect(ensemble(v, 1000, 1600)?.total).toBe(1450); expect(ensemble(v, 1000, 1400)?.total).toBe(1400); expect(ensemble(AIDES.find((x) => x.id === 'ca-ava')!, 400, 1500)).toBeNull(); });

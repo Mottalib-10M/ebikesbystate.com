@@ -98,7 +98,7 @@
   "status": "upcoming",
   "area": null,
   "statusDetail": "Sign up January 11–18 or March 15–22, 2027; a lottery follows each window. Buy only after you are selected. It adds to the state discount at a shop that takes both, not to Denver’s voucher on the same bike.",
-  "incomeRule": "Household income under 80% of the county median (the state page has a lookup by county), or enrolled in a program such as SNAP, Medicaid or LEAP",
+  "incomeRule": "Household income under 80% of the county median (look up your county on the Colorado Energy Office site), or enrolled in a program such as SNAP, Medicaid or LEAP",
   "eligibility": [
    "Colorado resident",
    "18 or older",
@@ -110,7 +110,8 @@
   "pctCapIQ": null,
   "paliers": null,
   "combineCap": null,
-  "priceCapSaufCargo": true
+  "priceCapSaufCargo": true,
+  "cumulAvec": "co-tax-credit"
  },
  {
   "id": "co-denver",
@@ -604,7 +605,7 @@
    "new bike from a participating Austin dealer",
    "three rebates per fiscal year at most"
   ],
-  "howItWorks": "check after purchase, apply within 60 days",
+  "howItWorks": "paid by check after purchase, apply within 60 days",
   "paliers": [
    {
     "min": 500,
@@ -655,7 +656,7 @@
    "18 or older",
    "UL 2849 certified, motor 750 W or less"
   ],
-  "howItWorks": "check 6 to 8 weeks after purchase",
+  "howItWorks": "paid by check 6 to 8 weeks after purchase",
   "pctCapIQ": 50,
   "paliers": null,
   "combineCap": null
@@ -928,7 +929,7 @@
    "motor 750 W or less, help to 28 mph at most",
    "California sales tax on the receipt"
   ],
-  "howItWorks": "check after purchase, apply within 6 months",
+  "howItWorks": "paid by check after purchase, apply within 6 months",
   "pctCapIQ": null,
   "paliers": null,
   "combineCap": null
@@ -959,7 +960,7 @@
    "motor under 750 W",
    "two rebates per account"
   ],
-  "howItWorks": "check after purchase, six to eight weeks",
+  "howItWorks": "paid by check after purchase, six to eight weeks",
   "pctCapIQ": null,
   "paliers": null,
   "combineCap": null
@@ -990,7 +991,7 @@
    "Minnesota Power customer",
    "new bike"
   ],
-  "howItWorks": "check after purchase, in 8 to 10 weeks",
+  "howItWorks": "paid by check after purchase, in 8 to 10 weeks",
   "pctCapIQ": null,
   "paliers": null,
   "combineCap": null,

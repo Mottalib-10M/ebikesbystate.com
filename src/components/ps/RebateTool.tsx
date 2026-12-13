@@ -8,7 +8,7 @@ import NumberField from '../ui/NumberField';
 import Toggle from '../ui/Toggle';
 import { Shell, Head, Note, EtapeSuivante } from '../calc/kit';
 import { ETATS, etat as fiche } from '../../lib/engine/regles';
-import { actif, aidesEtat, aidesPour, AILLEURS, lieuAide, STATUT, surSelection, type Aide } from '../../lib/engine/aides';
+import { actif, aidesEtat, aidesPour, AILLEURS, ensemble, lieuAide, STATUT, surSelection, type Aide } from '../../lib/engine/aides';
 import { P } from '../../lib/engine/params';
 import { CLE_ETAT } from './RulesTool';
 import { readParams } from '../../lib/url-state';
@@ -46,13 +46,14 @@ export default function RebateTool({ id, etat: etatPage, financementHref }: Prop
   // State and price carried by a link from the home page or a bike sheet (?state=CO&price=1699).
   useEffect(() => {
     try {
-      const v = JSON.parse(sessionStorage.getItem(CLE_REPONSES) ?? 'null') as { prix?: number; modeste?: string; cargo?: string } | null;
+      const v = JSON.parse(sessionStorage.getItem(CLE_REPONSES) ?? 'null') as { prix?: number; modeste?: string; cargo?: string; lieu?: string } | null;
       if (v?.prix && v.prix > 0 && v.prix <= 20000) { setPrix(v.prix); toucher('price'); }
       if (v?.modeste) { setModeste(v.modeste); toucher('income'); }
+      if (v?.lieu) setLieu(v.lieu);
       if (v?.cargo === 'yes') { setCargo('yes'); toucher('cargo'); }
     } catch { /* storage blocked or unreadable */ }
   }, []);
-  useEffect(() => { if (Object.keys(touched).some((k) => k !== 'state')) try { sessionStorage.setItem(CLE_REPONSES, JSON.stringify({ prix, modeste, cargo })); } catch { /* storage blocked */ } }, [touched, prix, modeste, cargo]);
+  useEffect(() => { if (Object.keys(touched).some((k) => k !== 'state')) try { sessionStorage.setItem(CLE_REPONSES, JSON.stringify({ prix, modeste, cargo, lieu })); } catch { /* storage blocked */ } }, [touched, prix, modeste, cargo, lieu]);
   useEffect(() => { if (etatPage) return; const u = readParams(window.location.search); const px = Number(u.get('price')); if (px > 0 && px <= 20000) { setPrix(px); toucher('price'); } const st = u.get('state'); if (st && fiche(st)) { setEtat(st); toucher('state'); return; } let mem: string | null = null; try { mem = localStorage.getItem(CLE_ETAT); } catch { /* storage blocked */ } if (mem && fiche(mem)) setEtat(mem); }, []);
   const choisir = (x: string) => { toucher('state'); setEtat(x); setLieu(''); try { if (x) localStorage.setItem(CLE_ETAT, x); } catch { /* storage blocked */ } };
   const e = etat ? fiche(etat) : undefined;
@@ -63,23 +64,26 @@ export default function RebateTool({ id, etat: etatPage, financementHref }: Prop
       <NumberField id={`${id}-price`} label="Bike price before tax" value={prix} onChange={(x) => { toucher('price'); setPrix(x); }} max={20000} unit="$" />
       <Toggle id={`${id}-income`} label="Household income under the program’s limit? (Not sure? Each program’s limit is shown with the result)" value={modeste} onChange={(x) => { toucher('income'); setModeste(x); }} options={[{ value: 'no', label: 'No' }, { value: 'yes', label: 'Yes' }, { value: 'unsure', label: 'Not sure' }]} />
       <Toggle id={`${id}-cargo`} label="Cargo e-bike? (built to carry loads or a passenger)" value={cargo} onChange={(x) => { toucher('cargo'); setCargo(x); }} options={[{ value: 'no', label: 'No' }, { value: 'yes', label: 'Yes' }]} />
-      {e && locaux.length > 0 && <SelectField id={`${id}-place`} label={`Where in ${e.name}? Some programs are local`} value={lieu} onChange={setLieu} options={[{ value: '', label: 'Show every area' }, ...locaux.map((a) => ({ value: a.id, label: a.area ?? a.admin })), { value: AILLEURS, label: `Elsewhere in ${e.name}` }]} />}
+      {e && locaux.length > 0 && <SelectField id={`${id}-place`} label={`Where in ${e.name}? Some programs are local`} value={locaux.some((a) => a.id === lieu) || lieu === AILLEURS ? lieu : ''} onChange={setLieu} options={[{ value: '', label: 'Show every area' }, ...locaux.map((a) => ({ value: a.id, label: a.area ?? a.admin })), { value: AILLEURS, label: `Elsewhere in ${e.name}` }]} />}
     </div>
   );
   let result;
   if (!e) {
     result = <><p className="text-sm font-medium text-navy-700">Rebates where you live</p><p data-attente className="mt-1 text-lg font-semibold text-navy-900">Choose your state to see the programs.</p></>;
   } else {
-    const r = aidesPour(e.code, prix, modeste === 'yes', cargo === 'yes', lieu);
+    const r = aidesPour(e.code, prix, modeste === 'yes', cargo === 'yes', locaux.some((a) => a.id === lieu) || lieu === AILLEURS ? lieu : '');
     const ouverts = r.programmes;
     const tete = ouverts.find((p) => p.montant && !p.prixDepasse), choix = !!tete && surSelection(tete.aide);
     const sur = choix ? ouverts.find((p) => p.montant && !p.prixDepasse && p.aide.status === 'open' && !surSelection(p.aide) && (p.aide.level === 'state' || p.aide.id === lieu)) : undefined;
+    const deux = tete?.montant ? ensemble(tete.aide, tete.montant, prix) : null;
+    const apres = /after purchase/.test(tete?.aide.howItWorks ?? '');
     const suite = etape(tete?.aide ?? ouverts[0]?.aide);
     result = (
       <>
-        <Head label={choix ? `If you are selected ${lieuAide(r, e.name)}, for a ${usd(prix)} bike` : `Your rebate ${lieuAide(r, e.name)} for a ${usd(prix)} bike`} value={r.total > 0 ? usd(r.total) : ouverts.length ? 'Amount not published' : 'No program open'} sub={r.total > 0 ? `${choix ? `${quand(tete!.aide)} ` : ''}Net cost after this rebate: about ${usd(Math.max(0, prix - r.total))} before sales tax.${cargo === 'yes' && tete?.aide.amountCargoExtra ? ` The amount includes ${usd(tete.aide.amountCargoExtra)} because it is a cargo bike.` : ''}${modeste === '' && tete?.aide.amountIncomeQualified ? ' No answer on income: this is the amount with no income test.' : ''}${modeste === 'unsure' ? ' This is the amount anyone eligible gets; with a low enough income you may get more, see each program.' : ''}${(() => { const h = ouverts.find((p) => p.aide.hausse && P.retrieved_at < p.aide.hausse.le && p.montant === r.total)?.aide.hausse; return h ? ` Buying on or after ${jour(h.le)}? This discount rises to ${usd(h.montant)} (net about ${usd(Math.max(0, prix - h.montant))}).` : ''; })()}` : ouverts.length ? undefined : `No rebate is open in ${e.name} right now; programs reopen with new funding, so check again before you buy.`} />
+        <Head label={choix ? `${tete!.aide.name}, if you are selected, for a ${usd(prix)} bike` : `Your rebate ${lieuAide(r, e.name)} for a ${usd(prix)} bike`} value={r.total > 0 ? usd(r.total) : ouverts.length ? 'Amount not published' : 'No program open'} sub={r.total > 0 ? `${choix ? `${quand(tete!.aide)} ` : ''}Net cost after this rebate: about ${usd(Math.max(0, prix - r.total))} before sales tax.${cargo === 'yes' && tete?.aide.amountCargoExtra ? ` The amount includes ${usd(tete.aide.amountCargoExtra)} because it is a cargo bike.` : ''}${modeste === '' && tete?.aide.amountIncomeQualified ? ' No answer on income: this is the amount with no income test.' : ''}${modeste === 'unsure' ? ' This is the amount anyone eligible gets; with a low enough income you may get more, see each program.' : ''}${(() => { const h = ouverts.find((p) => p.aide.hausse && P.retrieved_at < p.aide.hausse.le && p.montant === r.total)?.aide.hausse; return h ? ` Buying on or after ${jour(h.le)}? This discount rises to ${usd(h.montant)} (net about ${usd(Math.max(0, prix - h.montant))}).` : ''; })()}` : ouverts.length ? undefined : `No rebate is open in ${e.name} right now; programs reopen with new funding, so check again before you buy.`} />
         <EtapeSuivante texte={`${suite.texte}${sur?.montant ? secours(sur.aide, sur.montant) : ''}`} lien={suite.lien} />
-        {r.total > 0 && <p className="mt-2 text-sm text-navy-900">Need to spread the rest? <a data-lien-outil href={`${financementHref}?price=${prix}&down=${r.total}`} className="font-medium text-accent-700 underline">See the monthly payment</a></p>}
+        {deux && <p className="mt-2 text-sm text-navy-900">{`Can be added to the ${deux.autre.name.replace(/ \(.*/, '')}, at a shop that takes part in both: ${usd(deux.total)} off in all, about ${usd(prix - deux.total)} left before sales tax.`}</p>}
+        {r.total > 0 && <p className="mt-2 text-sm text-navy-900">{apres ? 'Paid after you buy: you need the full price first. ' : 'Need to spread the rest? '}<a data-lien-outil href={`${financementHref}?price=${prix}${apres ? '' : `&down=${r.total}`}`} className="font-medium text-accent-700 underline">See the monthly payment</a></p>}
         {ouverts.length > 0 && <ul data-programmes className="mt-3 space-y-3 text-sm">
           {ouverts.map(({ aide: a, montant, prixDepasse }) => (
             <li key={a.id} className="rounded-lg border border-navy-200 bg-white p-3">

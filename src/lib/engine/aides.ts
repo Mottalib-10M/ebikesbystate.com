@@ -32,6 +32,8 @@ export interface Aide {
   couvre?: string[];
   /** Bike brands of our catalog found on the program’s own list. */
   marques?: string[];
+  /** Program the official page says can be added on the same bike. */
+  cumulAvec?: string;
   /** Who the amount is for, when the area does not fit in a sentence. */
   lieu?: string;
 }
@@ -62,6 +64,14 @@ export function montant(a: Aide, prix: number, revenuModeste: boolean, cargo = f
 export const tropCher = (a: Aide, prix: number, cargo = false) => a.priceCap !== null && prix > a.priceCap && !(cargo && a.priceCapSaufCargo);
 /** Denver’s voucher and Colorado’s tax credit on the same bike: the shop adds them, up to a share of the price. */
 export const cumulDenver = (prix: number, voucher: number, credit: number, plafond: number) => Math.round(Math.min(voucher + credit, (plafond / 100) * prix));
+
+/** Two programs its official page allows together, at the date the first one opens, never above the price. */
+export function ensemble(a: Aide, m: number, prix: number): { autre: Aide; total: number } | null {
+  const autre = a.cumulAvec ? AIDES.find((x) => x.id === a.cumulAvec) : undefined;
+  if (!autre) return null;
+  const plus = autre.hausse && a.opens && a.opens >= autre.hausse.le ? autre.hausse.montant : autre.amountStandard ?? 0;
+  return { autre, total: Math.min(prix, m + plus) };
+}
 
 export interface Resultat { programmes: Array<{ aide: Aide; montant: number | null; prixDepasse: boolean }>; total: number; clos: Aide[] }
 /** « Elsewhere in the state »: no local program applies. */

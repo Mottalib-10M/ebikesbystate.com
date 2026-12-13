@@ -105,7 +105,7 @@ export function regleDuel(a: Modele, b: Modele): string {
   const inconnus = [ca.inconnu ? a : null, cb.inconnu ? b : null].filter((m): m is Modele => !!m);
   if (inconnus.length) {
     const dit = inconnus.filter((m) => m.topAssistMph !== null);
-    if (inconnus.length === 2 && inconnus.every((m) => m.topAssistMph !== null && m.topAssistMph <= 20)) return 'Neither maker prints a class. Help stops at 20 mph on both, so each is class 1 without a throttle or class 2 with one, and no class 3 age or path rule applies. The label on the frame settles it.';
+    if (inconnus.length === 2 && inconnus.every((m) => m.topAssistMph !== null && m.topAssistMph <= 20)) return `${a.brand === b.brand ? `${a.brand} prints no class for either bike` : 'Neither maker prints a class'}. Help stops at 20 mph on both, so each is class 1 without a throttle or class 2 with one, and no class 3 age or path rule applies. The label on the frame settles it.`;
     return `The maker’s page does not print the class of the ${inconnus.map(nomModele).join(' or the ')}.${dit.map((m) => ` ${nomModele(m)}: ${classeParVitesse(m)}.`).join('')} Read the label on the frame before you rely on a state rule.`;
   }
   const age = ETATS.filter((e) => e.class3MinAge !== null).length, voies = ETATS.filter((e) => e.class3OnPaths === 'no-unless-allowed').length;
@@ -118,7 +118,7 @@ export function regleDuel(a: Modele, b: Modele): string {
 /** « For whom »: one sentence per bike, built only from the points it wins. */
 export function pourQui(a: Modele, b: Modele): Array<[Modele, string]> {
   const pts = points(a, b);
-  const phrase = (m: Modele) => { const g = pts.filter((p) => p.gagnant === m && p.pour).map((p) => p.pour); return g.length ? `if ${g.length > 1 ? `${g.slice(0, -1).join(', ')} or ${g[g.length - 1]}` : g[0]}.` : 'no published figure puts it clearly ahead here: choose it for its type of frame, or after a test ride.'; };
+  const phrase = (m: Modele) => { const deux = pts.some((p) => p.titre === 'Passengers' && p.gagnant === m); const g = pts.filter((p) => p.gagnant === m && p.pour && !(deux && p.titre === 'Maximum load')).map((p) => p.pour); return g.length ? `if ${g.length > 1 ? `${g.slice(0, -1).join(', ')} or ${g[g.length - 1]}` : g[0]}.` : 'no published figure puts it clearly ahead here: choose it for its type of frame, or after a test ride.'; };
   return [[a, phrase(a)], [b, phrase(b)]];
 }
 export const cleDuel = (x: string, y: string) => [x, y].sort().join('|');

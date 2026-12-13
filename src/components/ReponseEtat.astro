@@ -9,6 +9,7 @@ const court = (c: Classe, age: number) => {
   const v = verdict(e, c, age), k = casque(e, c, age);
   if (v.ton === 'defavorable') return { t: 'No', d: v.reponse.replace(/^No: /, ''), non: true };
   const h = k.requis === true ? 'helmet required' : k.requis === false ? 'no state helmet rule at this age' : 'helmet: no state rule found';
+  if (c === 3 && e.class3MinAge !== null && !e.unverified.includes('class3MinAge') && age >= e.class3MinAge) return { t: 'Old enough', d: `the minimum age is ${e.class3MinAge}; ${h}` };
   if (e.threeClass === false) return { t: 'See the state rule', d: `own categories; ${h}` };
   if (e.threeClass === null) return { t: 'Not confirmed', d: h };
   if (v.neutre) return { t: 'Nothing against it', d: `no age rule found; ${h}` };
