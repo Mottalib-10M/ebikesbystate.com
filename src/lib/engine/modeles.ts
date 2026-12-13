@@ -24,7 +24,7 @@ export const parCategorie = (c?: Categorie) => (c ? MODELES.filter((m) => m.cate
  * Brands with the largest US search volume (Google Keyword Planner, United States, read 2026-12-12: 10,000 to 100,000
  * searches a month each). No volume per model is published in that reading: the order is by brand, then by price.
  */
-export const MARQUES_CHERCHEES = ['Trek', 'Specialized', 'Rad', 'Aventon', 'Lectric', 'Super73'];
+export const MARQUES_CHERCHEES = ['Trek', 'Specialized', 'Rad Power Bikes', 'Aventon', 'Lectric', 'Super73'];
 const rangMarque = (m: Modele) => (MARQUES_CHERCHEES.includes(m.brand) ? 0 : 1);
 export const PAR_RECHERCHE: Modele[] = MODELES.slice().sort((a, b) => rangMarque(a) - rangMarque(b));
 
@@ -42,7 +42,8 @@ export function classeModele(m: Modele, e?: Etat): Classement & { inconnu: boole
     const mixte = max === 3 && (!!m.throttle || ks.includes(2));
     return { classe: max, mixte, inconnu: false, pourquoi: `The maker labels it ${t}.` };
   }
-  if (m.topAssistMph === null || m.motorW === null) return { classe: null, mixte: false, inconnu: true, pourquoi: 'The maker’s page does not give the class, or the speed and motor figures that decide it.' };
+  // Without a word on the throttle, class 1 and class 2 cannot be told apart.
+  if (m.topAssistMph === null || m.motorW === null || m.throttle === null) return { classe: null, mixte: false, inconnu: true, pourquoi: 'The maker’s page does not give the class, or the speed, motor and throttle figures that decide it.' };
   return { ...classer(commeVelo(m), e), inconnu: false };
 }
 /** Class the bike can be ridden as when a state bars its top setting: a class 3 with a throttle can be set to class 2. */

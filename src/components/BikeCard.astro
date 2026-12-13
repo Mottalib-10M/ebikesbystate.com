@@ -12,7 +12,7 @@ const data = { 'data-id': m.slug, 'data-name': nomModele(m).toLowerCase(), 'data
 ---
 <div class="bike-card" id={panneau ? m.slug : undefined} {...data}>
   <a class="bike-lien" href={detail ? hrefOutilDuel(m.slug) : hrefModele(m.slug)}>
-    <img class="bike-photo" src={petit} srcset={`${petit} 480w, ${m.photo.file} ${m.photo.width ?? 1000}w`} sizes="(max-width: 560px) 34vw, (max-width: 900px) 50vw, 270px" width={m.photo.width ?? 1000} height={m.photo.height ?? 667} alt={m.photo.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <img class="bike-photo" src={petit} srcset={`${petit} 480w, ${m.photo.file} ${m.photo.width ?? 1000}w`} sizes="(max-width: 900px) 50vw, 270px" width={m.photo.width ?? 1000} height={m.photo.height ?? 667} alt={m.photo.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
     <span class="bike-body">
       <span class="bike-brand">{m.brand}</span>
       <span class="bike-name">{m.model}</span>

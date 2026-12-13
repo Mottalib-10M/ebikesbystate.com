@@ -19,7 +19,7 @@ import type { Categorie, Helpers } from './guide-types';
 export const tableModeles = (h: Helpers, c: Categorie | undefined, legende: string) => {
   const l = parCategorie(c);
   if (!l.length) return '';
-  return h.table(['Bike', 'Price', 'Class', 'Battery', 'Claimed range', 'Weight'], l.map((m: Modele) => { const k = classeModele(m); return [h.a(`modele-${m.slug}`, nomModele(m)), m.priceUsd ? h.usd(m.priceUsd) : '–', k.classe ? `${k.classe}${k.mixte ? ' (throttle)' : ''}` : 'none', m.batteryWh ? `${m.batteryWh} Wh` : '–', m.rangeMi ? `${m.rangeMi} mi` : '–', m.weightLb ? `${m.weightLb} lb` : '–']; }), legende, ['l', 'r', 'l', 'r', 'r', 'r']);
+  return h.table(['Bike', 'Price', 'Class', 'Battery', 'Claimed range', 'Weight'], l.map((m: Modele) => { const k = classeModele(m); return [h.a(`modele-${m.slug}`, nomModele(m)), m.priceUsd ? h.usd(m.priceUsd) : '–', k.classe ? `${k.classe}${k.mixte ? ' (throttle)' : ''}` : k.inconnu ? 'on label' : 'none', m.batteryWh ? `${m.batteryWh} Wh` : '–', m.rangeMi ? `${m.rangeMi} mi` : '–', m.weightLb ? `${m.weightLb} lb` : '–']; }), legende, ['l', 'r', 'l', 'r', 'r', 'r']);
 };
 export const premier = (c: Categorie | undefined, f: (m: Modele) => number | null, plusPetit = true) => {
   const l = parCategorie(c).filter((m) => f(m) !== null).sort((a, b) => (plusPetit ? f(a)! - f(b)! : f(b)! - f(a)!));
