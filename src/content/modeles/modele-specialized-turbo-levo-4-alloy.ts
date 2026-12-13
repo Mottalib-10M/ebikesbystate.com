@@ -31,6 +31,6 @@ ${h.table(['State', 'E-bikes on natural-surface or mountain-bike trails'], [['Oh
 <h2>What the figures say about a ride</h2>
 <p>At ${M().weightLb} lb the Levo 4 Alloy carries ${M().batteryWh} Wh of battery, the largest of any bike on this site whose maker prints a watt-hour figure. Specialized quotes riding time rather than distance, so the page gives no miles-per-charge figure to compare. The range extender adds 280 Wh for longer days. One full charge costs about ${charge(h)} at average U.S. rates, as the ${h.a('e-bike-battery', 'battery guide')} explains.</p>
 <h2>Price and rebates</h2>
-<p>At ${usd2(M().priceUsd!)}, the bike sits one cent under the ${usd0(aide('co-ceo-rebate').priceCap)} price cap of Colorado’s income-qualified rebate, which opens for sign-up in January 2027. Programs that cap the motor at 750 W, like Colorado’s point-of-sale credit, need the rated wattage, so ask the shop for the label before you count on them. The ${h.a('e-bike-rebates', 'rebate list')} shows every program and its status.</p>`,
+<p>At ${usd2(M().priceUsd!)}, the bike sits one cent under the ${usd0(aide('co-ceo-rebate').priceCap)} price cap of Colorado’s income-qualified rebate, but that program turns down full-suspension mountain bikes, as Denver’s does, and Washington’s excludes electric mountain bikes altogether. Programs that cap the motor at 750 W, like Colorado’s point-of-sale credit, need the rated wattage, so ask the shop for the label before you count on them. The ${h.a('e-bike-rebates', 'rebate list')} shows every program and its status.</p>`,
   },
 });

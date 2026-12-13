@@ -25,7 +25,7 @@ const pagesClasses = { c3: route('class-3-e-bike', lang), c2: route('class-2-e-b
 {o.kind === 'reponse-etat' && <ReponseEtat code={o.etat} />}
 {o.kind === 'vers-loi' && <VersLoi id={id} classe={o.classe} titre={o.classe ? `Class ${o.classe} in your state` : 'Your state’s rule'} texte={o.classe ? `Age, helmet, paths and license for a class ${o.classe}, from the state’s own statute.` : 'Age, helmet, paths, license and registration, from the state’s own statute.'} />}
 {o.kind === 'classe' && <ClassTool client:load lang={lang} id={id} pages={pagesClasses} />}
-{o.kind === 'aides' && <RebateTool client:load lang={lang} id={id} />}
+{o.kind === 'aides' && <RebateTool client:load lang={lang} id={id} etat={o.etat} />}
 {o.kind === 'trajet' && <CommuteTool client:load lang={lang} id={id} aidesHref={aidesHref} methodHref={methodHref} />}
 {o.kind === 'financement' && <FinanceTool client:load id={id} aidesHref={aidesHref} />}
 {o.kind === 'batterie' && <BatteryTool client:load lang={lang} id={id} commuteHref={route('e-bike-vs-car-cost', lang)} />}

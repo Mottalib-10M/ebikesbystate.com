@@ -6,7 +6,7 @@ const E = () => etat('CA')!;
 
 export default defineGuide({
   id: 'etat-ca', group: 'etat', order: 10,
-  related: ['class-3-e-bike', 'e-bike-rebates', 'e-bike-helmet-age-laws', 'home'],
+  related: ['california-e-bike-incentive', 'class-3-e-bike', 'e-bike-helmet-age-laws', 'home'],
   outil: { kind: 'reponse-etat', etat: 'CA' },
   en: {
     slug: 'e-bike-laws-california', nav: 'California', card: 'Class 3 at 16, helmets, trails, and the 2026 laws',

@@ -9,7 +9,7 @@ const denver = () => aide('co-denver');
 
 export default defineGuide({
   id: 'etat-co', group: 'etat', order: 11,
-  related: ['e-bike-rebates', 'class-3-e-bike', 'e-bike-helmet-age-laws', 'home'],
+  related: ['colorado-e-bike-rebate', 'class-3-e-bike', 'e-bike-helmet-age-laws', 'home'],
   outil: { kind: 'reponse-etat', etat: 'CO' },
   en: {
     slug: 'e-bike-laws-colorado', nav: 'Colorado', card: 'Class 3 at 16, the 2025 label reform and the tax credit',

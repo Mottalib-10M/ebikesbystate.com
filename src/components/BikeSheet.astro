@@ -5,7 +5,7 @@
  */
 import { MODELES, nomCourt, classeModele, classeParVitesse, nomModele, whParMile, type Modele } from '../lib/engine/modeles';
 import { ETATS, verdict, type Classe } from '../lib/engine/regles';
-import { AIDES, actif, montant } from '../lib/engine/aides';
+import { AIDES, actif, montant, tropCher } from '../lib/engine/aides';
 import { coutCharge } from '../lib/engine/couts';
 import { P } from '../lib/engine/params';
 import { NOTE_750, a750, enBref, lignes, usdExact, usdRond, NP } from '../lib/duel';
@@ -23,7 +23,7 @@ const non = (k: Classe, age: number) => ETATS.filter((e) => verdict(e, k, age).t
 const papiers = ETATS.filter((e) => e.licenseRequired || e.registrationRequired).map((e) => `${e.name} asks for ${[e.licenseRequired && 'a license', e.registrationRequired && 'a registration'].filter(Boolean).join(' and ')}`);
 const cargo = m.category.includes('cargo');
 // Programs that pay a standard amount on this price, best first; an income-only program is not promised to everyone.
-const aides = m.priceUsd === null ? [] : AIDES.filter((a) => actif(a) && a.status !== 'unclear' && !(a.eligibility?.includes('class 1 or 2') && (m.topAssistMph ?? 0) > 20) && (a.priceCap === null || m.priceUsd! <= a.priceCap)).map((a) => ({ a, v: montant(a, m.priceUsd!, false, cargo) })).filter((x): x is { a: typeof x.a; v: number } => !!x.v).sort((x, y) => y.v - x.v).slice(0, 3);
+const aides = m.priceUsd === null ? [] : AIDES.filter((a) => actif(a) && a.status !== 'unclear' && !(a.eligibility?.includes('class 1 or 2') && (m.topAssistMph ?? 0) > 20) && !a.exclut?.some((c) => (m.category as string[]).includes(c)) && !tropCher(a, m.priceUsd!, cargo)).map((a) => ({ a, v: montant(a, m.priceUsd!, false, cargo) })).filter((x): x is { a: typeof x.a; v: number } => !!x.v).sort((x, y) => y.v - x.v).slice(0, 3);
 const ecart = (o: Modele) => Math.abs((o.priceUsd ?? 9e3) - (m.priceUsd ?? 9e3)) / 1000 - 5 * o.category.filter((k) => k !== 'cheap' && m.category.includes(k)).length;
 const proches = MODELES.filter((o) => o.slug !== m.slug).sort((x, y) => ecart(x) - ecart(y)).slice(0, 4);
 const wh = whParMile(m);

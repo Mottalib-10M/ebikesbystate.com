@@ -7,7 +7,7 @@ const austin = () => aide('tx-austin-energy');
 
 export default defineGuide({
   id: 'etat-tx', group: 'etat', order: 13,
-  related: ['class-3-e-bike', 'do-you-need-a-license-for-an-e-bike', 'e-bike-classes', 'home'],
+  related: ['austin-energy-e-bike-rebate', 'class-3-e-bike', 'do-you-need-a-license-for-an-e-bike', 'e-bike-classes', 'home'],
   outil: { kind: 'reponse-etat', etat: 'TX' },
   en: {
     slug: 'e-bike-laws-texas', nav: 'Texas', card: 'Class 3 at 15, no license or plate, local sidewalk rules',

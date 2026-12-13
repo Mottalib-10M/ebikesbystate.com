@@ -1,13 +1,13 @@
 ---
 /** State picker: shows the state's rule in one line as soon as it is chosen, then opens the full tool (one checker on the site). Works without JavaScript: a plain GET form. */
 import { ETATS, casqueCourt, cellule, type Classe, type Etat } from '../lib/engine/regles';
-import { AIDES, actif } from '../lib/engine/aides';
+import { aidesEtat, actif } from '../lib/engine/aides';
 import { route } from '../i18n/routes';
 interface Props { id: string; classe?: Classe; titre: string; texte: string; bouton?: string; vers?: 'e-bike-law-checker' | 'e-bike-rebates'; etat?: string }
 const { id, classe, titre, texte, bouton = 'See the rule', vers = 'e-bike-law-checker', etat } = Astro.props;
 // Same words as the state table: « not settled » and « no state rule » are never turned into a yes.
 const ligne = (e: Etat) => {
-  if (vers === 'e-bike-rebates') { const n = AIDES.filter((a) => actif(a) && a.state === e.code).length; return n ? `${n} program${n > 1 ? 's' : ''} open, announced or unconfirmed in ${e.name}.` : `No program open or announced in ${e.name}.`; }
+  if (vers === 'e-bike-rebates') { const n = aidesEtat(e.code).filter(actif).length; return n ? `${n} program${n > 1 ? 's' : ''} open, announced or unconfirmed in ${e.name}.` : `No program open or announced in ${e.name}.`; }
   return `${e.name}: ${classe === 2 ? `minimum age ${cellule(e, 'minAgeAny')}` : `class 3 minimum age ${cellule(e, 'class3MinAge')}`}; helmet ${casqueCourt(e)}.`;
 };
 ---

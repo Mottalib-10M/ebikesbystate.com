@@ -31,7 +31,7 @@ export function Verdict({ a, b }: { a: Modele; b: Modele }) {
   const pts = points(a, b), abs = manquants(a, b), offre = prixSansEcart(a, b), allure = vitesseEtGaz(a, b);
   return (
     <>
-      <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{pts.map((p) => <div key={p.titre} className="rounded-lg bg-[#EEF2F8] p-4 text-center text-sm text-navy-900"><p className="m-0 font-medium text-navy-700">{p.titre}</p><p className="m-0 mt-1 font-serif text-lg font-bold leading-tight">{p.gagnant ? nomModele(p.gagnant) : 'Close'}</p>{p.gagnant && <p className="m-0 mt-1 font-semibold">{p.court}</p>}<p className="m-0 mt-1">{p.phrase[0].toUpperCase() + p.phrase.slice(1)}.</p></div>)}</div>
+      <div className="verdict-tiles mb-4">{pts.map((p) => <div key={p.titre} className="rounded-lg bg-[#EEF2F8] p-4 text-center text-sm text-navy-900"><p className="m-0 font-medium text-navy-700">{p.titre}</p><p className="m-0 mt-1 font-serif text-lg font-bold leading-tight">{p.gagnant ? nomModele(p.gagnant) : 'Close'}</p>{p.gagnant && <p className="m-0 mt-1 font-semibold">{p.court}</p>}<p className="m-0 mt-1">{p.phrase[0].toUpperCase() + p.phrase.slice(1)}.</p></div>)}</div>
       <ul className="m-0 list-none space-y-2 p-0 text-base text-navy-900">
         {offre && <li className="border-l-4 border-[#0A3161] pl-3"><strong>Price:</strong> {offre}.</li>}
         {allure && <li className="border-l-4 border-[#0A3161] pl-3"><strong>Speed and throttle:</strong> {allure}.</li>}

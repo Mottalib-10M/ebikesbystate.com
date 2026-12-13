@@ -30,7 +30,7 @@ ${h.table(['Bike', 'Gross limit', 'Bike weight', 'Left for rider and load'], [['
 <h2>Other Terns sold in the US</h2>
 <p>Tern also lists the HSD, the NBD, the Vektron and several trim levels of the GSD and the Quick Haul. They are not here because we found no free-license photo that shows the right model clearly. Their frames follow the same logic: the trim letter tells you the gears and the number of speeds, and the motor changes with it.</p>
 <h2>Rebates and cargo bonuses</h2>
-<p>Some programs pay more for a cargo bike, and some cap the price. The GSD goes over several caps that the Quick Haul models respect. The ${h.a('e-bike-rebates', 'rebate checker')} applies both rules to the price you enter.</p>
+<p>Some programs pay more for a cargo bike, and some cap the price, sometimes for standard bikes only, as in Colorado. The ${h.a('e-bike-rebates', 'rebate checker')} applies both rules to the price you enter.</p>
 <h2>Motors and batteries</h2>
 <p>The Quick Haul D8 uses Bosch’s Active Line Plus, 50 Nm, the quiet motor for moderate loads. The Quick Haul Long D9 and the GSD S10 use the Cargo Line, 85 Nm, made to start a loaded bike on a hill. The Orox uses the Performance Line CX with the same 85 Nm. Batteries go from 400 Wh on the D8 to 725 Wh on the Orox, and the GSD and the Orox can carry a second one. A full charge costs cents in every case; what a second battery buys is range with a load, when the claimed miles melt fastest.</p>
 <h2>Seats, rails and other extras</h2>

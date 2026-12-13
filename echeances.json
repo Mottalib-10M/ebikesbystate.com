@@ -40,5 +40,59 @@
   "chiffre": "Rad RadRunner Plus price $1,699 is a holiday offer valid until December 13, 2026: reread the list price",
   "source": "radpowerbikes.com product page",
   "relireLe": "2026-12-14"
+ },
+ {
+  "page": "/en/california-e-bike-incentive/",
+  "chiffre": "Ava Bike Electric: next lottery December 22, 2026, then fourth Tuesday; date written in the page and rebates.json",
+  "source": "avaenergy.org/bike-electric",
+  "relireLe": "2026-12-23"
+ },
+ {
+  "page": "/en/washington-e-bike-rebate/",
+  "chiffre": "WE-Bike: next draw December 14, 2026 (second Monday); number of $1,200 rebates left",
+  "source": "ebikerebate.wsdot-sites.com",
+  "relireLe": "2026-12-15"
+ },
+ {
+  "page": "/en/e-bike-rebates/",
+  "chiffre": "Minnesota Power and Rochester Public Utilities: 2026 offers end December 31, 2026; 2027 offers to read",
+  "source": "mnpower.com, rpu.org",
+  "relireLe": "2027-01-04"
+ },
+ {
+  "page": "/en/e-bike-rebates/",
+  "chiffre": "Bentonville rebate: 2026 sign-up ends with the year; Arkansas Tri-Region next draw date",
+  "source": "bentonvilleebikes.aptim.com, metroplan.org",
+  "relireLe": "2027-01-04"
+ },
+ {
+  "page": "/en/colorado-e-bike-rebate/",
+  "chiffre": "Colorado discount goes to $450: move the 2026 amount to the past, net price table included",
+  "source": "energyoffice.colorado.gov/ebike-tax-credit",
+  "relireLe": "2027-01-02"
+ },
+ {
+  "page": "/en/denver-e-bike-rebate/",
+  "chiffre": "Denver 2027 round: amount, income cap, release date",
+  "source": "denvergov.org e-bike rebates",
+  "relireLe": "2027-01-15"
+ },
+ {
+  "page": "/en/washington-e-bike-rebate/",
+  "chiffre": "WE-Bike applications close March 29, 2027",
+  "source": "wsdot.wa.gov",
+  "relireLe": "2027-03-30"
+ },
+ {
+  "page": "/en/electric-bike-financing/",
+  "chiffre": "Federal Reserve G.19 rates (24-month personal loan, card accounts assessed interest), quarterly figures",
+  "source": "federalreserve.gov/releases/g19",
+  "relireLe": "2027-01-08"
+ },
+ {
+  "page": "/en/california-e-bike-incentive/",
+  "chiffre": "SFPUC Electrify My Ride: confirm the lottery opening of December 15",
+  "source": "sfpuc.gov/electrify-my-ride",
+  "relireLe": "2026-12-16"
  }
 ]

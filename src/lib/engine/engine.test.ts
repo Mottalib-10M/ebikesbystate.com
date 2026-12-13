@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { classer, verdict, casque, enClair, chemins, cellule, ETATS, type Etat } from './regles';
-import { montant, aidesPour, lieuAide, type Aide } from './aides';
+import { AIDES, montant, aidesPour, aidesEtat, cumulDenver, lieuAide, tropCher, type Aide } from './aides';
 import { mensualite, trajet, coutCharge, coutMile } from './couts';
 import { classeModele, modele } from './modeles';
 import { manquants, points, pourQui, prixSansEcart, regleDuel } from '../duel';
@@ -145,4 +145,17 @@ describe('duel advice and prices (editor, 2026-12-13)', () => {
     expect(points(modele('tern-orox-s12')!, modele('tern-gsd-s10')!).some((p) => p.titre === 'Price')).toBe(false);
     expect(prixSansEcart(modele('tern-orox-s12')!, modele('tern-gsd-s10')!)).toMatch(/no price gap/);
   });
+});
+
+// Worked out by hand from the official pages read on 2026-12-13.
+describe('programs read on 2026-12-13', () => {
+  const a = (id: string) => AIDES.find((x) => x.id === id)!;
+  it('Ava: 400 / 900 cargo, 1,000 / 1,500 income-qualified', () => expect([montant(a('ca-ava'), 3000, false), montant(a('ca-ava'), 3000, false, true), montant(a('ca-ava'), 3000, true), montant(a('ca-ava'), 3000, true, true)]).toEqual([400, 900, 1000, 1500]));
+  it('Bentonville: 800 / 1,200 cargo, 1,200 / 1,600 income-qualified', () => expect([montant(a('ar-bentonville'), 3000, false), montant(a('ar-bentonville'), 3000, false, true), montant(a('ar-bentonville'), 3000, true), montant(a('ar-bentonville'), 3000, true, true)]).toEqual([800, 1200, 1200, 1600]));
+  it('Rochester: half the price under $300', () => { expect(montant(a('mn-rochester'), 250, false)).toBe(125); expect(montant(a('mn-rochester'), 1500, false)).toBe(150); });
+  it('Pasadena: nothing at the standard income, never more than the price', () => { expect(montant(a('ca-pasadena'), 1500, false)).toBeNull(); expect(montant(a('ca-pasadena'), 800, true)).toBe(800); });
+  it('Austin: the step at $2,000', () => expect([499, 500, 1999, 2000].map((p) => montant(a('tx-austin-energy'), p, false))).toEqual([0, 200, 400, 600]));
+  it('Colorado voucher: price cap for a standard bike, none for a cargo bike', () => { const v = a('co-ceo-rebate'); expect(tropCher(v, 7999)).toBe(true); expect(tropCher(v, 7999, true)).toBe(false); expect(tropCher(v, 5000)).toBe(false); });
+  it('Denver with the state credit: 80% of $1,000, then $900', () => { expect(cumulDenver(1000, 675, 225, 80)).toBe(800); expect(cumulDenver(1125, 675, 225, 80)).toBe(900); expect(cumulDenver(2000, 675, 225, 80)).toBe(900); });
+  it('the Fort Smith area program reaches Oklahoma', () => expect(aidesEtat('OK').map((x) => x.id)).toContain('ar-tri-region'));
 });

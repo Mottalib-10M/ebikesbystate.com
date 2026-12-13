@@ -65,6 +65,12 @@
    "label": {
     "en": "IRS Publication 15-B, qualified bicycle commuting reimbursement eliminated (P.L. 119-21)"
    }
+  },
+  "irs_30d": {
+   "url": "https://www.irs.gov/credits-deductions/credits-for-new-clean-vehicles-purchased-in-2023-or-after",
+   "label": {
+    "en": "IRS, Credits for new clean vehicles (Section 30D; vehicles acquired on or before September 30, 2025)"
+   }
   }
  },
  "exemple": {

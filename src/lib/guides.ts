@@ -7,5 +7,5 @@ export const PAGES: PageDef[] = Object.entries(mods).map(([file, m]) => {
   if (g.id !== base) throw new Error(`${file}: id « ${g.id} » ≠ file name`);
   return g;
 }).sort((a, b) => a.order - b.order || a.id.localeCompare(b.id));
-export const GROUPS: Group[] = ['outils', 'velos', 'lois'];
+export const GROUPS: Group[] = ['outils', 'argent', 'velos', 'lois'];
 export const pageById = (id: string) => PAGES.find((p) => p.id === id);

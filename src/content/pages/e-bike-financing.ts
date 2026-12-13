@@ -8,7 +8,7 @@ const cout = (p: number, apr: number, n: number) => mensualite(p, apr, n) * n - 
 const exemples = () => ['rad-radrunner-plus', 'trek-verve-plus-2-lowstep', 'specialized-haul-st', 'tern-gsd-s10'].map((s) => MODELES.find((m) => m.slug === s)!);
 
 export default defineGuide({
-  id: 'e-bike-financing', group: 'outils', order: 4,
+  id: 'e-bike-financing', group: 'argent', order: 7,
   related: ['e-bike-rebates', 'cheap-electric-bike', 'e-bike-vs-car-cost', 'e-bike-models-compared'],
   sources: ['fed_g19', 'reg_z', 'irs_15b'],
   outil: { kind: 'financement' },

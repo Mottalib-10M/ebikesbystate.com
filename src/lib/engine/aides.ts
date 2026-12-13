@@ -22,11 +22,21 @@ export interface Aide {
   combineCap?: number | null;
   /** Announced raise of a flat amount on a date (Colorado: $450 from 2027-01-01). */
   hausse?: { le: string; montant: number };
+  /** The price cap does not apply to a cargo bike (Colorado’s voucher). */
+  priceCapSaufCargo?: boolean;
+  /** Bike categories (data/modeles.json) the program turns down. */
+  exclut?: string[];
+  /** Other states whose residents may apply (Fort Smith metro area: Arkansas and Oklahoma). */
+  autresEtats?: string[];
+  /** Bike brands of our catalog found on the program’s own list. */
+  marques?: string[];
+  /** Who the amount is for, when the area does not fit in a sentence. */
+  lieu?: string;
 }
 export const AIDES: Aide[] = (RAW as unknown as Aide[]).slice().sort((a, b) => a.state.localeCompare(b.state) || a.name.localeCompare(b.name));
 export const STATUT: Record<Statut, string> = { open: 'Open', waitlist: 'Waitlist', upcoming: 'Not open yet', closed: 'Closed', paused: 'Paused', unclear: 'Status not confirmed' };
 export const actif = (a: Aide) => a.status === 'open' || a.status === 'waitlist' || a.status === 'upcoming' || a.status === 'unclear';
-export const aidesEtat = (code: string) => AIDES.filter((a) => a.state === code);
+export const aidesEtat = (code: string) => AIDES.filter((a) => a.state === code || !!a.autresEtats?.includes(code));
 /** States with at least one program that is open, on a waitlist or announced. */
 export const etatsAvecAide = () => [...new Set(AIDES.filter(actif).map((a) => a.state))];
 
@@ -46,11 +56,17 @@ export function montant(a: Aide, prix: number, revenuModeste: boolean, cargo = f
   return Math.round(m);
 }
 
+/** Is the bike too expensive for the program? */
+export const tropCher = (a: Aide, prix: number, cargo = false) => a.priceCap !== null && prix > a.priceCap && !(cargo && a.priceCapSaufCargo);
+/** Denver’s voucher and Colorado’s tax credit on the same bike: the shop adds them, up to a share of the price. */
+export const cumulDenver = (prix: number, voucher: number, credit: number, plafond: number) => Math.round(Math.min(voucher + credit, (plafond / 100) * prix));
+
 export interface Resultat { programmes: Array<{ aide: Aide; montant: number | null; prixDepasse: boolean }>; total: number; clos: Aide[] }
 /** Programs a buyer in `etat` can look at today, with the amount for this price and household. */
 export function aidesPour(etat: string, prix: number, revenuModeste: boolean, cargo = false): Resultat {
   const toutes = aidesEtat(etat);
-  const programmes = toutes.filter(actif).map((aide) => ({ aide, montant: montant(aide, prix, revenuModeste, cargo), prixDepasse: aide.priceCap !== null && prix > aide.priceCap }));
+  const programmes = toutes.filter(actif).map((aide) => ({ aide, montant: montant(aide, prix, revenuModeste, cargo), prixDepasse: tropCher(aide, prix, cargo) }))
+    .sort((x, y) => Number(x.prixDepasse) - Number(y.prixDepasse) || (y.montant ?? 0) - (x.montant ?? 0));
   // A state program and a city program can stack only where both pages say so: the total takes the largest single amount.
   const total = programmes.filter((p) => !p.prixDepasse).reduce((m, p) => Math.max(m, p.montant ?? 0), 0);
   return { programmes, total, clos: toutes.filter((a) => !actif(a)) };
@@ -59,6 +75,7 @@ export function aidesPour(etat: string, prix: number, revenuModeste: boolean, ca
 /** Where the largest program applies: the city or area when it is a local program (Ann Arbor, Denver…), else the state. */
 export function lieuAide(r: Resultat, etat: string): string {
   const top = r.programmes.find((p) => !p.prixDepasse && r.total > 0 && (p.montant ?? 0) === r.total)?.aide;
+  if (top?.lieu) return top.lieu;
   if (!top || top.level === 'state' || !top.area) return `in ${etat}`;
   return `if you live in ${top.area.replace(/^City (and County )?of /, '').replace(/ \(.*\)$/, '')}, ${etat}`;
 }

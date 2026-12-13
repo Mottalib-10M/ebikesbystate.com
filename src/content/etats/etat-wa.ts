@@ -7,7 +7,7 @@ const wsdot = () => aide('wa-wsdot');
 
 export default defineGuide({
   id: 'etat-wa', group: 'etat', order: 12,
-  related: ['e-bike-rebates', 'class-3-e-bike', 'do-you-need-a-license-for-an-e-bike', 'home'],
+  related: ['washington-e-bike-rebate', 'class-3-e-bike', 'do-you-need-a-license-for-an-e-bike', 'home'],
   outil: { kind: 'reponse-etat', etat: 'WA' },
   en: {
     slug: 'e-bike-laws-washington', nav: 'Washington', card: 'Class 3 at 16, shared-use paths, the 2026 definition and the WSDOT rebate',

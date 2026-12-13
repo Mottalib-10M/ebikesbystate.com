@@ -12,24 +12,37 @@
   "opens": "2026-03-30",
   "closes": "2027-03-29",
   "officialUrl": "https://wsdot.wa.gov/travel/bicycling-walking/bicycling-washington/e-bike-rebate-program",
-  "readOn": "2026-12-12",
+  "readOn": "2026-12-13",
   "unverified": [
-   "délai de rachat du rebate",
-   "plafond de prix"
+   "time allowed to use the rebate once selected"
   ],
   "name": "WE-Bike e-bike rebate (second round)",
   "status": "open",
   "area": null,
-  "statusDetail": "Applications open until March 29, 2027; monthly lottery on the second Monday; every $300 applicant is selected, a limited number of $1,200 rebates remain.",
+  "statusDetail": "Apply until March 29, 2027; monthly lottery on the second Monday, next on December 14, 2026. The program says every $300 applicant is selected; a limited number of $1,200 rebates remain.",
   "incomeRule": "Household income at or under 80% of the county median",
   "eligibility": [
    "Washington resident",
-   "16 or older"
+   "16 or older",
+   "one rebate per tax household",
+   "new class 1, 2 or 3 bike on the program’s list, certified to UL 2849 and UL 2271",
+   "no e-mountain bike, no conversion kit"
   ],
   "howItWorks": "taken off the price at a participating shop",
   "pctCapIQ": null,
   "paliers": null,
-  "combineCap": null
+  "combineCap": null,
+  "exclut": [
+   "mountain"
+  ],
+  "marques": [
+   "Addmotor",
+   "Heybike",
+   "Rad Power Bikes",
+   "Specialized",
+   "Tern",
+   "Trek"
+  ]
  },
  {
   "id": "co-tax-credit",
@@ -44,7 +57,7 @@
   "opens": "2024-04-01",
   "closes": "2032-12-31",
   "officialUrl": "https://energyoffice.colorado.gov/ebike-tax-credit",
-  "readOn": "2026-12-12",
+  "readOn": "2026-12-13",
   "unverified": [],
   "name": "Colorado e-bike tax credit (point-of-sale discount)",
   "status": "open",
@@ -54,7 +67,8 @@
   "eligibility": [
    "Colorado resident",
    "one per resident per year",
-   "new bike, motor 750 W or less, participating retailer"
+   "new bike, UL 2849 or EN 15194 certified, motor 750 W or less",
+   "participating retailer"
   ],
   "howItWorks": "taken off the price at the register",
   "pctCapIQ": null,
@@ -78,10 +92,8 @@
   "opens": "2027-01-11",
   "closes": "2027-03-22",
   "officialUrl": "https://energyoffice.colorado.gov/ebike-rebates",
-  "readOn": "2026-12-12",
-  "unverified": [
-   "délai de 60 jours lu sur bouldercounty.gov, pas sur la page CEO"
-  ],
+  "readOn": "2026-12-13",
+  "unverified": [],
   "name": "Colorado E-Bike Rebate (income-qualified)",
   "status": "upcoming",
   "area": null,
@@ -89,12 +101,16 @@
   "incomeRule": "Household income under 80% of the county median, or enrolled in an assistance program such as LEAP or SSI",
   "eligibility": [
    "Colorado resident",
-   "18 or older"
+   "18 or older",
+   "one rebate in a lifetime",
+   "UL 2849 or EN 15194 certified bike",
+   "standard bike $5,000 at most, no full suspension; no price limit on a cargo bike"
   ],
-  "howItWorks": "voucher used at a participating retailer",
+  "howItWorks": "voucher used at a participating retailer within 60 days",
   "pctCapIQ": null,
   "paliers": null,
-  "combineCap": null
+  "combineCap": null,
+  "priceCapSaufCargo": true
  },
  {
   "id": "co-denver",
@@ -109,7 +125,7 @@
   "opens": null,
   "closes": null,
   "officialUrl": "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Climate-Action-Sustainability-and-Resiliency/Cutting-Denvers-Carbon-Pollution/Sustainable-Transportation/Electric-Bike-Rebates",
-  "readOn": "2026-12-12",
+  "readOn": "2026-12-13",
   "unverified": [
    "montant du voucher e-cargo non indiqué sur la page",
    "calendrier 2027"
@@ -121,7 +137,9 @@
   "incomeRule": "Household income at or under the Denver median (e.g. $100,800 for one person, $144,000 for four)",
   "eligibility": [
    "Denver resident",
-   "16 or older"
+   "16 or older",
+   "new bike, motor 750 W or less, no full suspension",
+   "participating shop in person"
   ],
   "howItWorks": "voucher at a participating shop, valid 45 days",
   "combineCap": 80,
@@ -170,16 +188,13 @@
   "opens": null,
   "closes": "2025-12",
   "officialUrl": "https://ww2.arb.ca.gov/our-work/programs/california-e-bike-incentive-project",
-  "readOn": "2026-12-12",
-  "unverified": [
-   "seuil de revenu exact",
-   "dates des fenêtres"
-  ],
+  "readOn": "2026-12-13",
+  "unverified": [],
   "name": "California E-Bike Incentive Project",
   "status": "closed",
   "area": null,
-  "statusDetail": "Ended in December 2025.",
-  "incomeRule": "Lower-income residents",
+  "statusDetail": "Concluded in December 2025 after 2,246 vouchers; the state moved $18 million of its budget to another program in 2025.",
+  "incomeRule": "Household income at or under 300% of the federal poverty level",
   "eligibility": [],
   "howItWorks": "voucher",
   "pctCapIQ": null,
@@ -575,18 +590,19 @@
   "opens": null,
   "closes": null,
   "officialUrl": "https://austinenergy.com/green-power/plug-in-austin/more-ways-to-go-electric/e-ride-rebate",
-  "readOn": "2026-12-12",
+  "readOn": "2026-12-13",
   "unverified": [
    "fonds restants au 2026-12-12"
   ],
   "name": "Austin Energy E-Ride rebate",
   "status": "open",
   "area": "Austin (Austin Energy customers)",
-  "statusDetail": "No closing notice; amounts updated October 8, 2025; funds limited.",
+  "statusDetail": "No closing notice; page last updated October 8, 2025; first come, first served while funds last.",
   "incomeRule": "Enrolled in Austin’s Customer Assistance Program (CAP)",
   "eligibility": [
    "Austin Energy electricity customer",
-   "new bike from an authorized dealer"
+   "new bike from a participating Austin dealer",
+   "three rebates per fiscal year at most"
   ],
   "howItWorks": "check after purchase, apply within 60 days",
   "paliers": [
@@ -854,5 +870,236 @@
   "pctCapIQ": null,
   "paliers": null,
   "combineCap": null
+ },
+ {
+  "id": "ca-ava",
+  "state": "CA",
+  "level": "utility",
+  "admin": "Ava Community Energy",
+  "amountStandard": 400,
+  "amountIncomeQualified": 1000,
+  "amountCargoExtra": 500,
+  "priceCap": null,
+  "pctCap": null,
+  "opens": null,
+  "closes": null,
+  "officialUrl": "https://avaenergy.org/bike-electric/",
+  "readOn": "2026-12-13",
+  "unverified": [],
+  "name": "Ava Bike Electric",
+  "status": "open",
+  "area": "Alameda County, and Ava customers in San Joaquin County",
+  "statusDetail": "Monthly lottery on the fourth Tuesday, next on December 22, 2026. Not drawn? You stay in for the next two draws.",
+  "incomeRule": "Household enrolled in CARE, FERA or the Energy Assistance Program (EAP)",
+  "eligibility": [
+   "18 or older",
+   "bike on the program’s list",
+   "one rebate per person, two per household"
+  ],
+  "howItWorks": "instant rebate code used at a participating shop within 60 days",
+  "pctCapIQ": null,
+  "paliers": null,
+  "combineCap": null,
+  "lieu": "in Alameda County, California"
+ },
+ {
+  "id": "ca-contra-costa",
+  "state": "CA",
+  "level": "county",
+  "admin": "511 Contra Costa (Contra Costa Transportation Authority)",
+  "amountStandard": 150,
+  "amountIncomeQualified": 300,
+  "amountCargoExtra": null,
+  "priceCap": null,
+  "pctCap": null,
+  "opens": null,
+  "closes": null,
+  "officialUrl": "https://511.ccta.ca.gov/biking/electric-bicycle-rebate",
+  "readOn": "2026-12-13",
+  "unverified": [],
+  "name": "511 Contra Costa e-bike rebate",
+  "status": "open",
+  "area": "Contra Costa County",
+  "statusDetail": "First come, first served while funds last.",
+  "incomeRule": "Household income at or under 400% of the federal poverty level ($63,840 for one person, $132,000 for four)",
+  "eligibility": [
+   "18 or older",
+   "new class 1, 2 or 3 bike, or a new conversion kit",
+   "motor 750 W or less, help to 28 mph at most",
+   "California sales tax on the receipt"
+  ],
+  "howItWorks": "check after purchase, apply within 6 months",
+  "pctCapIQ": null,
+  "paliers": null,
+  "combineCap": null
+ },
+ {
+  "id": "ca-pasadena",
+  "state": "CA",
+  "level": "utility",
+  "admin": "Pasadena Water and Power (PWP)",
+  "amountStandard": null,
+  "amountIncomeQualified": 1000,
+  "amountCargoExtra": null,
+  "priceCap": null,
+  "pctCap": null,
+  "opens": "2026-09-01",
+  "closes": null,
+  "officialUrl": "https://pwp.cityofpasadena.net/ebike-rebate-program/",
+  "readOn": "2026-12-13",
+  "unverified": [],
+  "name": "Pasadena residential e-bike rebate",
+  "status": "open",
+  "area": "Pasadena (PWP customers)",
+  "statusDetail": "Income-qualified customers only since September 1, 2026: the standard funds for the year are committed.",
+  "incomeRule": "Enrolled in a PWP income-qualified bill assistance program",
+  "eligibility": [
+   "PWP residential electricity customer",
+   "new class 1, 2 or 3 bike bought in a Pasadena shop",
+   "motor under 750 W",
+   "two rebates per account"
+  ],
+  "howItWorks": "check after purchase, six to eight weeks",
+  "pctCapIQ": null,
+  "paliers": null,
+  "combineCap": null
+ },
+ {
+  "id": "mn-minnesota-power",
+  "state": "MN",
+  "level": "utility",
+  "admin": "Minnesota Power",
+  "amountStandard": 200,
+  "amountIncomeQualified": 400,
+  "amountCargoExtra": null,
+  "priceCap": null,
+  "pctCap": null,
+  "opens": "2026-04-01",
+  "closes": "2026-12-31",
+  "officialUrl": "https://mnpower.com/ProgramsRebates/ElectricBikeRebate",
+  "readOn": "2026-12-13",
+  "unverified": [
+   "2027 offer"
+  ],
+  "name": "Minnesota Power e-bike rebate",
+  "status": "open",
+  "area": "Minnesota Power customers",
+  "statusDetail": "For purchases from April 1 to December 31, 2026; mailed claims postmarked by January 15, 2027.",
+  "incomeRule": "Income-qualified customer, as defined by Minnesota Power",
+  "eligibility": [
+   "Minnesota Power customer",
+   "new bike"
+  ],
+  "howItWorks": "check after purchase, in 8 to 10 weeks",
+  "pctCapIQ": null,
+  "paliers": null,
+  "combineCap": null,
+  "lieu": "for Minnesota Power customers"
+ },
+ {
+  "id": "mn-rochester",
+  "state": "MN",
+  "level": "utility",
+  "admin": "Rochester Public Utilities (RPU)",
+  "amountStandard": 150,
+  "amountIncomeQualified": null,
+  "amountCargoExtra": null,
+  "priceCap": null,
+  "pctCap": 50,
+  "opens": "2026-01-01",
+  "closes": "2026-12-31",
+  "officialUrl": "https://www.rpu.org/media/zmteuzsn/2026-electric-assisted-bicycles-e-bikes-rebate-application-fillable-form-final-uae.pdf",
+  "readOn": "2026-12-13",
+  "unverified": [
+   "2027 offer"
+  ],
+  "name": "Rochester Public Utilities e-bike rebate",
+  "status": "open",
+  "area": "Rochester (RPU customers)",
+  "statusDetail": "For bikes bought in 2026; applications received by March 31, 2027, while funds last.",
+  "incomeRule": null,
+  "eligibility": [
+   "RPU electricity customer",
+   "new bike, no conversion kit",
+   "serial number photo and dated receipt"
+  ],
+  "howItWorks": "credit on the electricity bill after purchase, in 6 to 8 weeks",
+  "pctCapIQ": null,
+  "paliers": null,
+  "combineCap": null,
+  "lieu": "for Rochester Public Utilities customers"
+ },
+ {
+  "id": "ar-bentonville",
+  "state": "AR",
+  "level": "city",
+  "admin": "City of Bentonville",
+  "amountStandard": 800,
+  "amountIncomeQualified": 1200,
+  "amountCargoExtra": 400,
+  "priceCap": null,
+  "pctCap": null,
+  "opens": "2026-03-02",
+  "closes": "2026-12-31",
+  "officialUrl": "https://bentonvilleebikes.aptim.com/faq/",
+  "readOn": "2026-12-13",
+  "unverified": [
+   "2027 offer"
+  ],
+  "name": "Bentonville e-bike rebate",
+  "status": "open",
+  "area": "City of Bentonville",
+  "statusDetail": "Sign-up open since March 2 for the rest of 2026; lottery on the third Monday of each month. Nothing published for 2027.",
+  "incomeRule": "Household income at or under 400% of the federal poverty level ($62,600 for one person, $128,600 for four)",
+  "eligibility": [
+   "Bentonville resident",
+   "18 or older",
+   "motor 750 W or less",
+   "one rebate per resident"
+  ],
+  "howItWorks": "voucher used at a participating shop within 60 days",
+  "pctCapIQ": null,
+  "paliers": null,
+  "combineCap": null
+ },
+ {
+  "id": "ar-tri-region",
+  "state": "AR",
+  "level": "county",
+  "admin": "Metroplan and the Northwest Arkansas Regional Planning Commission",
+  "amountStandard": 700,
+  "amountIncomeQualified": 1200,
+  "amountCargoExtra": null,
+  "priceCap": null,
+  "pctCap": null,
+  "opens": "2026-07-06",
+  "closes": null,
+  "officialUrl": "https://metroplan.org/arkansas-tri-region-e-bike-incentive-program/",
+  "readOn": "2026-12-13",
+  "unverified": [
+   "date of the next draw"
+  ],
+  "name": "Arkansas Tri-Region e-bike voucher",
+  "status": "open",
+  "area": "Northwest Arkansas, Fort Smith (Arkansas and Oklahoma sides) and Central Arkansas metro areas",
+  "statusDetail": "Sign-up open for the length of the program, expected to last into 2027; winners are drawn by lottery, on dates announced by the program.",
+  "incomeRule": "Household income at or under 200% of the federal poverty level, or enrolled in SNAP, SSI, Medicaid, LEAP, WAP or TEA",
+  "eligibility": [
+   "18 or older",
+   "motor 750 W or less",
+   "bike on the program’s list, UL certified",
+   "no full-suspension mountain bike"
+  ],
+  "howItWorks": "voucher used at a participating shop within 60 days",
+  "pctCapIQ": null,
+  "paliers": null,
+  "combineCap": null,
+  "exclut": [
+   "mountain"
+  ],
+  "autresEtats": [
+   "OK"
+  ],
+  "lieu": "in the Arkansas Tri-Region area"
  }
 ]
