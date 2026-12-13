@@ -28,6 +28,9 @@ export function chiffresCarte(m: Modele): Array<[string, string]> {
   return [[usdRond(m.priceUsd), enOffre(m) ? 'sale price' : 'maker’s price'], [classeCourte(m), 'class'], tiers];
 }
 
+/** The six key figures beside the photo of a sheet. */
+export const enBref = (m: Modele): Array<[string, string]> => [chiffresCarte(m)[0], chiffresCarte(m)[1], [m.weightLb ? `${n0(m.weightLb)} lb` : NP, 'weight'], [m.batteryWh ? `${n0(m.batteryWh)} Wh` : NP, 'battery'], [m.rangeMaxMi ? `${n0(m.rangeMaxMi)} mi` : NP, 'top claimed range'], [m.topAssistMph ? `${m.topAssistMph} mph` : NP, 'help stops at']];
+
 /** Table rows: [label, bike A, bike B]. */
 export function lignes(a: Modele, b: Modele): Array<[string, string, string]> {
   const r = (l: string, f: (m: Modele) => string | null): [string, string, string] => [l, f(a) ?? NP, f(b) ?? NP];
@@ -48,16 +51,16 @@ export function lignes(a: Modele, b: Modele): Array<[string, string, string]> {
   ];
 }
 
-interface Critere { titre: string; v: (m: Modele) => number | null; petit: boolean; dire: (g: Modele, p: Modele, d: number) => string; court: (d: number) => string; pour: (g: Modele) => string }
+interface Critere { titre: string; v: (m: Modele) => number | null; petit: boolean; dire: (g: Modele, p: Modele) => string; court: (d: number) => string; pour: (g: Modele) => string }
 /** Under this gap (share of the larger figure) two bikes are « close »: no winner, no advice. */
 export const ECART_NET = 0.15;
 /** Advice must hold on its own, not only against the other bike: 65 lb is not « easy on stairs », 400 Wh is not « far ». */
 export const PORTABLE_LB = 45, LONGUE_WH = 700;
 const CRITERES: Critere[] = [
-  { titre: 'Price', v: tarif, petit: true, dire: (g, p, d) => `at regular prices the ${nomModele(g)} costs ${usdRond(d)} less (${usdExact(tarif(g))} against ${usdExact(tarif(p))})`, court: (d) => `${usdRond(d)} less`, pour: () => 'you want to spend less' },
-  { titre: 'Weight', v: (m) => m.weightLb, petit: true, dire: (g, p, d) => `the ${nomModele(g)} is ${n0(d, 1)} lb lighter (${n0(g.weightLb!, 1)} lb against ${n0(p.weightLb!, 1)} lb)${g.weightLb! <= PORTABLE_LB ? ', which counts on stairs and on a car rack' : '; it is still a heavy bike to lift'}`, court: (d) => `${n0(d, 1)} lb lighter`, pour: (g) => (g.weightLb! <= PORTABLE_LB ? 'you carry the bike up stairs or load it on a car' : 'you want the one that is easier to push and park') },
-  { titre: 'Battery', v: (m) => m.batteryWh, petit: false, dire: (g, p, d) => `the ${nomModele(g)} holds ${n0(d)} Wh more (${n0(g.batteryWh!)} Wh against ${n0(p.batteryWh!)} Wh); watt-hours compare better than range claims`, court: (d) => `${n0(d)} Wh more`, pour: (g) => (g.batteryWh! >= LONGUE_WH ? 'you ride far between charges' : 'you want to charge less often') },
-  { titre: 'Maximum load', v: (m) => m.payloadLb, petit: false, dire: (g, p, d) => `the ${nomModele(g)} is rated for ${n0(d)} lb more (${n0(g.payloadLb!)} lb against ${n0(p.payloadLb!)} lb, rider included)`, court: (d) => `${n0(d)} lb more`, pour: () => 'you carry children, cargo or a heavier rider' },
+  { titre: 'Price', v: tarif, petit: true, dire: (g, p) => `regular prices: ${usdExact(tarif(g))} against ${usdExact(tarif(p))}`, court: (d) => `${usdRond(d)} less`, pour: () => 'you want to spend less' },
+  { titre: 'Weight', v: (m) => m.weightLb, petit: true, dire: (g, p) => `${n0(g.weightLb!, 1)} lb against ${n0(p.weightLb!, 1)} lb${g.weightLb! <= PORTABLE_LB ? ', which counts on stairs and on a car rack' : '; it is still a heavy bike to lift'}`, court: (d) => `${n0(d, 1)} lb lighter`, pour: (g) => (g.weightLb! <= PORTABLE_LB ? 'you carry the bike up stairs or load it on a car' : 'you want the one that is easier to push and park') },
+  { titre: 'Battery', v: (m) => m.batteryWh, petit: false, dire: (g, p) => `${n0(g.batteryWh!)} Wh against ${n0(p.batteryWh!)} Wh; watt-hours compare better than range claims`, court: (d) => `${n0(d)} Wh more`, pour: (g) => (g.batteryWh! >= LONGUE_WH ? 'you ride far between charges' : 'you want to charge less often') },
+  { titre: 'Maximum load', v: (m) => m.payloadLb, petit: false, dire: (g, p) => `${n0(g.payloadLb!)} lb against ${n0(p.payloadLb!)} lb, rider included`, court: (d) => `${n0(d)} lb more`, pour: () => 'you carry children, cargo or a heavier rider' },
 ];
 /** `gagnant` is null when the two figures are within ECART_NET of each other. */
 export interface Point { titre: string; gagnant: Modele | null; court: string; phrase: string; pour: string }
@@ -69,7 +72,7 @@ export function points(a: Modele, b: Modele): Point[] {
     if (x === null || y === null) continue;
     const g = (x <= y) === c.petit ? a : b, p = g === a ? b : a, d = Math.abs(x - y);
     const net = d / Math.max(x, y) >= ECART_NET;
-    out.push({ titre: c.titre, gagnant: net ? g : null, court: net ? c.court(d) : 'close', phrase: d === 0 ? 'the two figures are the same' : c.dire(g, p, d), pour: c.pour(g) });
+    out.push({ titre: c.titre, gagnant: net ? g : null, court: net ? c.court(d) : 'close', phrase: d === 0 ? 'the two figures are the same' : c.dire(g, p), pour: c.pour(g) });
   }
   return out;
 }

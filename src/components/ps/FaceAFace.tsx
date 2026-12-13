@@ -1,13 +1,13 @@
 /** A duel's shared blocks (photos, table, verdict, for whom): drawn at build time in the written duels, in the browser in « Make your own duel ». */
-import { enOffre, nomModele, type Modele } from '../../lib/engine/modeles';
-import { classeCourte, lignes, manquants, NP, points, pourQui, prixSansEcart, regleDuel, usdRond, vitesseEtGaz } from '../../lib/duel';
+import { nomModele, type Modele } from '../../lib/engine/modeles';
+import { chiffresCarte, lignes, manquants, NP, points, pourQui, prixSansEcart, regleDuel, usdRond, vitesseEtGaz } from '../../lib/duel';
 
 export function Photos({ a, b, liens }: { a: Modele; b: Modele; liens: Record<string, string> }) {
   const fig = (m: Modele) => (
     <figure>
       <img src={m.photo.file} width={m.photo.width ?? 1000} height={m.photo.height ?? 667} alt={m.photo.alt} decoding="async" />
       <a href={liens[m.slug]} className="face-name">{nomModele(m)}</a>
-      <p className="m-0 text-sm text-navy-800"><b className="text-base text-navy-900">{usdRond(m.priceUsd)}</b>{enOffre(m) ? ' sale price' : ''} · {classeCourte(m)}{m.weightLb ? ` · ${Math.round(m.weightLb)}\u00a0lb` : ''}</p>
+      <div className="face-facts">{chiffresCarte(m).map(([v, l]) => <span key={l}><b>{v}</b>{l}</span>)}</div>
       <figcaption className="text-xs text-navy-700">Photo: <a href={m.photo.sourcePage} rel="nofollow noopener" className="underline">{m.photo.author}</a>, <a href={m.photo.licenseUrl} rel="nofollow noopener" className="underline">{m.photo.license}</a>{m.photo.note ? `. ${m.photo.note}` : ''}</figcaption>
     </figure>
   );
@@ -31,9 +31,9 @@ export function Verdict({ a, b }: { a: Modele; b: Modele }) {
   const pts = points(a, b), abs = manquants(a, b), offre = prixSansEcart(a, b), allure = vitesseEtGaz(a, b);
   return (
     <>
+      <div className="mb-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{pts.map((p) => <div key={p.titre} className="rounded-lg bg-[#EEF2F8] p-4 text-center text-sm text-navy-900"><p className="m-0 font-medium text-navy-700">{p.titre}</p><p className="m-0 mt-1 font-serif text-lg font-bold leading-tight">{p.gagnant ? nomModele(p.gagnant) : 'Close'}</p>{p.gagnant && <p className="m-0 mt-1 font-semibold">{p.court}</p>}<p className="m-0 mt-1">{p.phrase[0].toUpperCase() + p.phrase.slice(1)}.</p></div>)}</div>
       <ul className="m-0 list-none space-y-2 p-0 text-base text-navy-900">
         {offre && <li className="border-l-4 border-[#0A3161] pl-3"><strong>Price:</strong> {offre}.</li>}
-        {pts.map((p) => <li key={p.titre} className="border-l-4 border-[#0A3161] pl-3"><strong>{p.titre}, {p.court}{p.gagnant ? `: ${nomModele(p.gagnant)}` : ''}.</strong> {p.phrase[0].toUpperCase() + p.phrase.slice(1)}.</li>)}
         {allure && <li className="border-l-4 border-[#0A3161] pl-3"><strong>Speed and throttle:</strong> {allure}.</li>}
         <li className="border-l-4 border-[#0A3161] pl-3"><strong>Rules:</strong> {regleDuel(a, b)}</li>
       </ul>

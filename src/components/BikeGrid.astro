@@ -13,14 +13,14 @@ const PORTEES = [30, 50, 70].filter((r) => modeles.some((m) => (m.rangeMaxMi ?? 
   {filtres && (
     <form class="mb-5 grid gap-3 rounded-lg border border-navy-300 bg-navy-50 p-4 sm:grid-cols-2 lg:grid-cols-3" role="search" aria-label="Filter the bikes">
       <label class="block text-sm font-medium text-navy-900">Search a model<input name="q" type="search" autocomplete="off" placeholder="Brand or model" class="mt-1 block w-full rounded-lg border border-navy-400 bg-white px-3 py-2.5 text-base text-navy-900" /></label>
+      <label class="block text-sm font-medium text-navy-900">Order<select name="sort" class="pick mt-1 block">{types ? <><option value="">Most searched brands first</option><option value="price">Lowest price first</option></> : <option value="">Lowest price first</option>}<option value="-price">Highest price first</option><option value="weight">Lightest first</option><option value="-battery">Biggest battery first</option><option value="-range">Longest claimed range first</option></select></label>
       {/* Phone: these fields sit in a panel, closed until the button is pressed (CSS .filter-more). */}
-      <button type="button" class="filter-open" data-filter-open aria-expanded="false">Filters and order<span data-filter-count></span></button>
+      <button type="button" class="filter-open" data-filter-open aria-expanded="false">Filters<span data-filter-count></span></button>
       <div class="filter-more">
       <label class="block text-sm font-medium text-navy-900">Brand<select name="brand" class="pick mt-1 block"><option value="">All brands</option>{marques.map((b) => <option>{b}</option>)}</select></label>
       <label class="block text-sm font-medium text-navy-900">Budget<select name="budget" class="pick mt-1 block"><option value="">Any price</option>{BUDGETS.map((b) => <option value={b}>Up to ${b.toLocaleString('en-US')}</option>)}</select></label>
       {types && <label class="block text-sm font-medium text-navy-900">Type<select name="type" class="pick mt-1 block"><option value="">All types</option>{CATS.map(([v, l]) => <option value={v}>{l}</option>)}</select></label>}
       <label class="block text-sm font-medium text-navy-900">Claimed range<select name="range" class="pick mt-1 block"><option value="">Any range</option>{PORTEES.map((r) => <option value={r}>{r} miles or more</option>)}</select></label>
-      <label class="block text-sm font-medium text-navy-900">Order<select name="sort" class="pick mt-1 block">{types ? <><option value="">Most searched brands first</option><option value="price">Lowest price first</option></> : <option value="">Lowest price first</option>}<option value="-price">Highest price first</option><option value="weight">Lightest first</option><option value="-battery">Biggest battery first</option><option value="-range">Longest claimed range first</option></select></label>
       </div>
     </form>
   )}
@@ -46,7 +46,7 @@ const PORTEES = [30, 50, 70].filter((r) => modeles.some((m) => (m.rangeMaxMi ?? 
       });
       // A bike whose maker publishes no figure goes last, whatever the order.
       (k ? [...cards].sort((a, b) => { const x = num(a, k), y = num(b, k); return x === null ? (y === null ? 0 : 1) : y === null ? -1 : d * (x - y); }) : cards).forEach((c) => grid.append(c));
-      const mis = ['brand', 'budget', 'type', 'range', 'sort'].filter((k) => val(k)).length;
+      const mis = ['brand', 'budget', 'type', 'range'].filter((k) => val(k)).length;
       form.querySelector('[data-filter-count]')!.textContent = mis ? ` (${mis} set)` : '';
       bloc.querySelector('[data-count]')!.textContent = n ? `${n} of ${cards.length} bikes` : 'No bike matches. Raise the budget or clear a filter.';
     };

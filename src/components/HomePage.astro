@@ -18,7 +18,7 @@ import { helpers } from '../lib/helpers';
 import { P } from '../lib/engine/params';
 import { ETATS, cellule, casqueCourt } from '../lib/engine/regles';
 import { AIDES, actif, STATUT } from '../lib/engine/aides';
-import { MODELES, PAR_RECHERCHE, nomModele, parCategorie } from '../lib/engine/modeles';
+import { MODELES, PAR_RECHERCHE, nomCourt, parCategorie } from '../lib/engine/modeles';
 import { DUELS, aFiche, hrefModele } from '../lib/liens';
 import type { Categorie } from '../lib/guide-types';
 import { PAGES } from '../lib/guides';
@@ -64,7 +64,7 @@ const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No
 
   <section aria-labelledby="recherche">
     <h2 id="recherche" class="mb-3 text-2xl font-bold text-navy-900">Find a bike among {MODELES.length}</h2>
-    <form action={tous} method="get" class="flex max-w-2xl gap-2" role="search"><label class="sr-only" for="home-q">Brand or model</label><input id="home-q" name="q" type="search" autocomplete="off" placeholder="Brand or model" class="min-w-0 flex-1 rounded-lg border border-navy-400 bg-white px-4 py-3 text-base text-navy-900" /><button type="submit" class="bouton-marine min-h-12 rounded-lg px-5 text-base font-semibold">Search</button></form>
+    <form data-open-bike action={tous} method="get" class="grid max-w-2xl gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"><label class="block text-sm font-medium text-navy-900">Which bike are you looking for?<select class="pick mt-1 block"><option value={tous}>All {MODELES.length} bikes</option>{[...MODELES].sort((a, b) => nomCourt(a).localeCompare(nomCourt(b))).map((m) => <option value={hrefModele(m.slug)}>{nomCourt(m)}</option>)}</select></label><button type="submit" class="bouton-marine min-h-12 rounded-lg px-5 text-base font-semibold">Open</button></form>
     <p class="pills mt-4">{[1500, 2000, 3000, 5000].map((b) => <a href={`${tous}?budget=${b}`}>Under ${b.toLocaleString('en-US')}</a>)}<a href={`${tous}?sort=weight`}>Lightest</a><a href={`${tous}?sort=-range`}>Longest range</a><a href={route('electric-cargo-bike', lang)}>Carry kids</a><a href={route('make-your-own-duel', lang)}>Compare two bikes</a></p>
   </section>
 
@@ -95,11 +95,13 @@ const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No
   </section>
 
   <section class="mt-10" aria-labelledby="outils"><h2 id="outils" class="mb-4 text-2xl font-bold text-navy-900">More tools</h2><div class="tool-grid">{OUTILS.map((id) => <a href={route(id, lang)} class="block rounded-lg border border-navy-300 bg-white p-4 text-navy-900 hover:border-accent-500"><strong class="block font-serif text-lg text-accent-700 underline">{label(id, lang)}</strong><span class="block text-sm text-navy-800">{carteOutil(id)}</span></a>)}</div></section>
-  <section class="mt-10" aria-labelledby="marques"><h2 id="marques" class="mb-4 text-2xl font-bold text-navy-900">By brand</h2><p class="pills">{marques.map((b) => { const p = PAGES.find((q) => q.outil?.kind === 'grille' && q.outil.marque === b); return <a href={p ? route(p.id, lang) : `${tous}?brand=${encodeURIComponent(b)}`}>{b}</a>; })}</p></section>
+  <section class="mt-10" aria-labelledby="marques"><h2 id="marques" class="mb-4 text-2xl font-bold text-navy-900">By brand</h2><p class="pills">{marques.map((b) => { const p = PAGES.find((q) => q.outil?.kind === 'grille' && q.outil.marque === b); return <a href={p ? route(p.id, lang) : `${tous}?brand=${encodeURIComponent(b)}`}>{b}</a>; })}</p><p class="mt-5"><a href={tous} class="bouton-marine block rounded-lg px-5 py-3 text-center text-base font-semibold">All {MODELES.length} bikes, with search and filters</a></p></section>
   <section class="mt-10" aria-labelledby="guides"><h2 id="guides" class="mb-3 text-2xl font-bold text-navy-900">The rules explained</h2><ul class="m-0 grid list-none gap-x-8 gap-y-2 p-0 sm:grid-cols-2">{guides.map((p) => <li class="border-b border-navy-200 pb-2"><a href={route(p.id, lang)} class="font-semibold text-accent-700 underline">{p.en.nav}</a><span class="block text-sm text-navy-700">{p.en.card}</span></li>)}</ul></section>
 
   <Clamp text={resume} lang={lang} id="clamp-home" sentences={1} class="mt-10" />
   <p data-chrome class="mt-3 text-sm text-navy-800">Published by <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>, the company that runs this site. Independent: not a government service, not a bike shop, no affiliate links.</p>
   <Fond lang={lang} titre="E-bike laws across the states: classes, ages, helmets, paths, rebates"><div set:html={x.body(H)} /></Fond>
 </PageLayout>
-<script>document.querySelectorAll('[data-more]').forEach((b) => b.addEventListener('click', () => { b.parentElement?.querySelector('.short')?.classList.remove('short'); b.remove(); }));</script>
+<script>
+  document.querySelector('form[data-open-bike]')?.addEventListener('submit', (e) => { e.preventDefault(); location.href = (e.currentTarget as HTMLFormElement).querySelector('select')!.value; });
+  document.querySelectorAll('[data-more]').forEach((b) => b.addEventListener('click', () => { b.parentElement?.querySelector('.short')?.classList.remove('short'); b.remove(); }));</script>

@@ -8,7 +8,7 @@ import { ETATS, verdict, type Classe } from '../lib/engine/regles';
 import { AIDES, actif, montant } from '../lib/engine/aides';
 import { coutCharge } from '../lib/engine/couts';
 import { P } from '../lib/engine/params';
-import { chiffresCarte, lignes, usdExact, usdRond, NP } from '../lib/duel';
+import { enBref, lignes, usdExact, usdRond, NP } from '../lib/duel';
 import { forces } from '../lib/forces';
 import { duelsAvec, hrefModele, hrefOutilDuel } from '../lib/liens';
 import { dateLongue } from '../lib/helpers';
@@ -34,8 +34,20 @@ const wh = whParMile(m);
     <figcaption class="mt-2 text-xs text-navy-700">Photo: <a href={m.photo.sourcePage} rel="nofollow noopener" class="underline">{m.photo.author}</a>{m.photo.year ? `, ${m.photo.year}` : ''}, <a href={m.photo.licenseUrl} rel="nofollow noopener" class="underline">{m.photo.license}</a>, cropped and resized.{m.photo.note ? ` ${m.photo.note}` : ''}</figcaption>
   </figure>
   <div>
-    <dl class="m-0 grid grid-cols-3 gap-3 border-y-2 border-[#0A3161] py-4">{chiffresCarte(m).map(([v, l]) => <div><dt class="text-xs text-navy-700">{l}</dt><dd class="m-0 text-xl font-bold tabular-nums text-navy-900">{v}</dd></div>)}</dl>
-    <h2 class="mb-2 mt-7 text-xl font-bold text-navy-900">Worked out for this bike</h2>
+<form action={route('make-your-own-duel', 'en')} method="get" class="m-0 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+  <input type="hidden" name="a" value={m.slug} />
+  <label class="block text-sm font-medium text-navy-900">Compare the {n} with<select name="b" class="pick mt-1 block">{[...MODELES].filter((o) => o.slug !== m.slug).sort((x, y) => nomModele(x).localeCompare(nomModele(y))).map((o) => <option value={o.slug} selected={o.slug === proches[0].slug}>{nomCourt(o)}</option>)}</select></label>
+  <button type="submit" class="bouton-marine min-h-12 rounded-lg px-5 text-base font-semibold">Compare</button>
+</form>
+    <div data-resultat class="mt-4 rounded-lg border-t-4 border-[#0A3161] bg-[#EEF2F8] p-4">
+      <p class="mb-3 text-base font-bold text-navy-900">{n} at a glance</p>
+      <dl class="m-0 grid grid-cols-2 gap-x-4 gap-y-3 sm:grid-cols-3">{enBref(m).map(([v, l]) => <div><dt class="text-xs text-navy-700">{l}</dt><dd class={`m-0 tabular-nums text-navy-900 ${v === NP ? 'text-sm italic' : 'text-xl font-bold'}`}>{v}</dd></div>)}</dl>
+    </div>
+  </div>
+</div>
+
+<section class="mt-8">
+    <h2 class="mb-3 text-2xl font-bold text-navy-900">Worked out for this bike: class, rebates, charge</h2>
     <ul class="m-0 list-none space-y-2.5 p-0 text-base text-navy-900">
       <li><strong>Its class:</strong> {c.inconnu ? `not printed on the maker’s page${classeParVitesse(m) && `; ${classeParVitesse(m)}`}. The label on the frame decides.` : c.pourquoi}</li>
       {cls && <li><strong>Who may drive it:</strong> {non(cls, 35) ? `an adult may in all but ${non(cls, 35)} states` : `no state law we read stops an adult`}; a 14-year-old may not in {non(cls, 14)} states (this is the driver’s age, not a passenger’s){c.mixte ? `, and in ${non(3, 14)} once it is set to class 3` : ''}.</li>}
@@ -45,31 +57,20 @@ const wh = whParMile(m);
       {m.batteryWh && <li><strong>A full charge:</strong> {(coutCharge(m.batteryWh, P.electricite.centsKwh) * 100).toFixed(1)}¢ at the U.S. average price{wh ? `, and ${wh.toFixed(1)} Wh for each mile of the top range claimed` : ''}.</li>}
     </ul>
     <p class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-base"><a href={`${route('e-bike-law-checker', 'en')}${cls ? `?class=${cls}` : ''}`} class="font-semibold text-accent-700 underline">Check your state’s law</a>{m.priceUsd !== null && <a href={`${route('e-bike-rebates', 'en')}?price=${Math.round(m.priceUsd)}`} class="font-semibold text-accent-700 underline">Find a rebate where you live</a>}</p>
-  </div>
-</div>
+</section>
 
-<form data-simulateur-secondaire action={route('make-your-own-duel', 'en')} method="get" class="my-8 grid gap-3 rounded-lg bg-[#EEF2F8] p-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-  <input type="hidden" name="a" value={m.slug} />
-  <label class="block text-sm font-medium text-navy-900">Compare the {n} with<select name="b" class="pick mt-1 block">{[...MODELES].filter((o) => o.slug !== m.slug).sort((x, y) => nomModele(x).localeCompare(nomModele(y))).map((o) => <option value={o.slug} selected={o.slug === proches[0].slug}>{nomCourt(o)}</option>)}</select></label>
-  <button type="submit" class="bouton-marine min-h-12 rounded-lg px-5 text-base font-semibold">Compare</button>
-</form>
-
-<div class="grid gap-8 md:grid-cols-2">
-  <section>
+<section class="mt-8">
     <h2 class="mb-3 text-2xl font-bold text-navy-900">{n}: maker’s figures</h2>
     <dl class="m-0 text-sm">{lignes(m, m).map(([l, v]) => <div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 border-b border-navy-200 py-2"><dt class="text-navy-700">{l}</dt><dd class={`m-0 tabular-nums text-navy-900${v.startsWith(NP) ? ' italic' : ''}`}>{v}</dd></div>)}</dl>
     <p class="mt-2 text-sm text-navy-700">Read on {dateLongue(m.readOn)} on the <a href={m.specUrl} rel="nofollow noopener" target="_blank" class="underline">maker’s US page</a>.{m.offre ? ' The maker marks this price as a sale price.' : m.listPriceUsd && m.priceUsd && m.listPriceUsd > m.priceUsd ? ` It is a sale price; the regular one is ${usdExact(m.listPriceUsd)}.` : ''}</p>
-  </section>
-  <section>
-    <h2 class="mb-3 text-2xl font-bold text-navy-900">Strengths and weaknesses</h2>
-    <p class="mb-3 text-sm text-navy-700">By rank among the bikes of this site that publish the figure: best third, or last third.</p>
-    {f.plus.length > 0 && <><h3 class="text-base font-bold text-navy-900">Strong points</h3><ul class="mb-4 mt-1 list-disc space-y-1 pl-5 text-base text-navy-900">{f.plus.map((t) => <li>{t}</li>)}</ul></>}
-    {f.moins.length > 0 && <><h3 class="text-base font-bold text-navy-900">Weak points</h3><ul class="mb-4 mt-1 list-disc space-y-1 pl-5 text-base text-navy-900">{f.moins.map((t) => <li>{t}</li>)}</ul></>}
-    {!f.plus.length && !f.moins.length && <p class="text-base text-navy-900">Its published figures sit in the middle third on every count.</p>}
-    {f.absents.length > 0 && <p class="text-sm text-navy-700">Not rated, the maker publishes no figure: {f.absents.join(', ')}.</p>}
+</section>
+
+<section class="mt-8">
+  <h2 class="mb-3 text-2xl font-bold text-navy-900">Strengths and weaknesses</h2>
+  <div class="grid gap-4 sm:grid-cols-2">{([['Strong points', f.plus], ['Weak points', f.moins]] as Array<[string, string[]]>).map(([t, l]) => <div class="rounded-lg border border-navy-300 border-t-4 border-t-[#0A3161] p-4"><h3 class="m-0 text-base font-bold text-navy-900">{t}</h3><ul class="m-0 mt-2 list-none space-y-1 p-0 text-base text-navy-900">{l.length ? l.map((x) => <li>{x}</li>) : <li>No figure in the {t[0] === 'S' ? 'best' : 'last'} third.</li>}</ul></div>)}</div>
+  <p class="mt-2 text-sm text-navy-700">By rank among the bikes of this site: best third, or last third.{f.absents.length > 0 && ` Not rated, the maker publishes no figure: ${f.absents.join(', ')}.`}</p>
     {versions && <><h2 class="mb-2 mt-6 text-2xl font-bold text-navy-900">Versions</h2><div class="text-base text-navy-900 [&_a]:text-accent-700 [&_a]:underline" set:html={versions} /></>}
-  </section>
-</div>
+</section>
 
 {duels.length > 0 && <section class="mt-10"><div class="row-head"><h2 class="text-2xl font-bold text-navy-900">The {n} against another bike</h2><a href={hrefOutilDuel(m.slug)}>Compare any two bikes</a></div><div class="duel-grid">{duels.map((d) => <DuelCard d={d} />)}</div></section>}
 <section class="mt-10" data-chrome><div class="row-head"><h2 class="text-2xl font-bold text-navy-900">Close to the {n}</h2><a href={route('e-bike-models-compared', 'en')}>All {MODELES.length} bikes</a></div><div class="bike-grid">{proches.map((o) => <BikeCard m={o} />)}</div></section>
