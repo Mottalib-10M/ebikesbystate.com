@@ -210,7 +210,7 @@ summary::-webkit-details-marker { display: none; }
   .versus-np { font-style: italic; color: var(--color-navy-700); }
   @media (min-width: 768px) { .versus-row { grid-template-columns: minmax(0, 1fr) 12rem minmax(0, 1fr); grid-template-areas: 'a l b'; align-items: center; } }
   .face-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 22px; margin: 4px 0; } .face-facts span { font-size: .78rem; color: var(--color-navy-700); } .face-facts b { display: block; font-size: 1.05rem; color: var(--color-navy-900); white-space: nowrap; }
-  [data-resultat]:has([data-programmes]) { position: static; max-height: none; overflow: visible; }
+  [data-resultat]:has([data-programmes]) { position: static !important; max-height: none !important; overflow: visible !important; }
   .verdict-tiles { display: flex; flex-wrap: wrap; gap: 12px; }
   .verdict-tiles > * { flex: 1 1 160px; }
   .more-cards { display: none; }
