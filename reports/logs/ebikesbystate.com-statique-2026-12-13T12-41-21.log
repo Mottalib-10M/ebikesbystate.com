@@ -1,0 +1,114 @@
+
+> ebikesbystate.com@0.1.0 check:statique
+> python3 scripts/check-code.py . && npm run build && npx --no-install tsc --noEmit && npx vitest run && node scripts/typo-nbsp.mjs dist --check && node scripts/check-legal.mjs && python3 scripts/check-seo.py . && python3 scripts/check-unique.py . && python3 scripts/check-trame.py . && python3 scripts/check-liens.py . && node scripts/check-sources.mjs . && python3 scripts/check-simulateurs.py . && python3 scripts/check-hreflang.py . && python3 scripts/check-anglais.py . && python3 scripts/check-portefeuille.py . && python3 scripts/check-cookies.py . && node scripts/check-droits.mjs . && node scripts/check-copie.mjs . && python3 scripts/check-regles.py . && python3 scripts/check-motcle.py . && python3 scripts/check-charte.py . && python3 scripts/check-reste-autre-site.py . && node scripts/check-google.mjs . && bash $HOME/Documents/GitHub/_trame/test-naif/relever-statique.sh .
+
+check-code : 0 défaut (barre en bas, formateurs, tests sur dist/)
+
+> ebikesbystate.com@0.1.0 prebuild
+> node scripts/date-maj.mjs
+
+date-maj : 2026-12-13 (inchangée)
+
+> ebikesbystate.com@0.1.0 build
+> astro build && node scripts/typo-nbsp.mjs && python3 scripts/check-snippets.py dist
+
+12:41:23 [types] Generated 18ms
+12:41:23 [build] output: "static"
+12:41:23 [build] mode: "static"
+12:41:23 [build] directory: /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/ebikesbystate.com/dist/
+12:41:23 [build] Collecting build info...
+12:41:23 [build] ✓ Completed in 32ms.
+12:41:23 [build] Building static entrypoints...
+12:41:24 [vite] ✓ built in 1.25s
+12:41:25 [vite] ✓ built in 542ms
+12:41:25 [build] Rearranging server assets...
+
+ generating static routes 
+12:41:25   ├─ /404.html (+10ms) 
+12:41:25   ├─ /embed/e-bike-rules-checker/index.html (+14ms) 
+12:41:25   ├─ /en/about/index.html (+5ms) 
+12:41:25   ├─ /en/contact/index.html (+5ms) 
+12:41:25   ├─ /en/cookies/index.html (+4ms) 
+12:41:25   ├─ /en/editorial-policy/index.html (+6ms) 
+12:41:25   ├─ /en/legal-notice/index.html (+3ms) 
+12:41:25   ├─ /en/method/index.html (+5ms) 
+12:41:25   ├─ /en/photo-credits/index.html (+4ms) 
+12:41:25   ├─ /en/privacy/index.html (+3ms) 
+12:41:25   ├─ /en/widget/index.html (+3ms) 
+12:41:25   ├─ /en/e-bike-law-checker/index.html (+15ms) 
+12:41:25   ├─ /en/e-bike-models-compared/index.html (+9ms) 
+12:41:25   ├─ /en/cheap-electric-bike/index.html (+4ms) 
+12:41:25   ├─ /en/class-3-e-bike/index.html (+4ms) 
+12:41:25   ├─ /en/e-bike-rebates/index.html (+7ms) 
+12:41:25   ├─ /en/class-2-e-bike/index.html (+3ms) 
+12:41:25   ├─ /en/electric-bike-for-adults/index.html (+5ms) 
+12:41:25   ├─ /en/compare-e-bikes/index.html (+6ms) 
+12:41:25   ├─ /en/do-you-need-a-license-for-an-e-bike/index.html (+3ms) 
+12:41:25   ├─ /en/e-bike-classes/index.html (+5ms) 
+12:41:25   ├─ /en/folding-electric-bike/index.html (+3ms) 
+12:41:25   ├─ /en/e-bike-battery/index.html (+4ms) 
+12:41:25   ├─ /en/e-bike-helmet-age-laws/index.html (+2ms) 
+12:41:25   ├─ /en/fat-tire-electric-bike/index.html (+3ms) 
+12:41:25   ├─ /en/e-bike-vs-car-cost/index.html (+5ms) 
+12:41:25   ├─ /en/electric-cargo-bike/index.html (+4ms) 
+12:41:25   ├─ /en/electric-mountain-bike/index.html (+2ms) 
+12:41:25   ├─ /en/e-bike-laws-california/index.html (+3ms) 
+12:41:25   ├─ /en/e-bike-laws-colorado/index.html (+2ms) 
+12:41:25   ├─ /en/e-bike-laws-washington/index.html (+2ms) 
+12:41:25   ├─ /en/e-bike-laws-texas/index.html (+2ms) 
+12:41:25   ├─ /en/e-bike-laws-florida/index.html (+2ms) 
+12:41:25   ├─ /en/e-bike-laws-illinois/index.html (+2ms) 
+12:41:25   ├─ /en/e-bike-laws-utah/index.html (+2ms) 
+12:41:25   ├─ /en/e-bike-laws-michigan/index.html (+2ms) 
+12:41:25   ├─ /en/e-bike-laws-massachusetts/index.html (+3ms) 
+12:41:25   ├─ /en/e-bike-laws-new-york/index.html (+2ms) 
+12:41:25   ├─ /en/e-bike-laws-new-jersey/index.html (+2ms) 
+12:41:25   ├─ /en/e-bike-laws-pennsylvania/index.html (+2ms) 
+12:41:25   ├─ /en/rad-radrunner-plus/index.html (+5ms) 
+12:41:25   ├─ /en/specialized-turbo-vado-2/index.html (+4ms) 
+12:41:25   ├─ /en/trek-verve-plus-2/index.html (+4ms) 
+12:41:25   ├─ /en/specialized-globe-haul-st/index.html (+4ms) 
+12:41:25   ├─ /en/specialized-turbo-levo-4/index.html (+3ms) 
+12:41:25   ├─ /en/tern-gsd-s10/index.html (+4ms) 
+12:41:25   ├─ /en/tern-quick-haul-d8/index.html (+4ms) 
+12:41:25   ├─ /en/brompton-electric-g-line/index.html (+3ms) 
+12:41:25   ├─ /en/heybike-helio-f/index.html (+4ms) 
+12:41:25   ├─ /en/jansno-x70/index.html (+3ms) 
+12:41:25   ├─ /en/tenways-cgo600-pro/index.html (+3ms) 
+12:41:25   ├─ /en/addmotor-greattan/index.html (+5ms) 
+12:41:25   ├─ /en/tern-electric-bikes/index.html (+3ms) 
+12:41:25   ├─ /en/specialized-electric-bikes/index.html (+2ms) 
+12:41:25   ├─ /en/trek-verve-plus-2-vs-specialized-turbo-vado-2/index.html (+7ms) 
+12:41:25   ├─ /en/tern-gsd-s10-vs-quick-haul-long-d9/index.html (+5ms) 
+12:41:25   ├─ /en/tern-quick-haul-d8-vs-specialized-haul-st/index.html (+6ms) 
+12:41:25   ├─ /en/rad-radrunner-plus-vs-addmotor-m-81/index.html (+6ms) 
+12:41:25   ├─ /en/rad-radrunner-plus-vs-specialized-haul-st/index.html (+6ms) 
+12:41:25   ├─ /en/heybike-helio-f-vs-brompton-electric-g-line/index.html (+5ms) 
+12:41:25   ├─ /en/trek-verve-plus-2-vs-tenways-cgo600-pro/index.html (+5ms) 
+12:41:25   ├─ /en/tern-orox-s12-vs-tern-gsd-s10/index.html (+5ms) 
+12:41:25   ├─ /en/index.html (+8ms) 
+12:41:25   ├─ /index.html (+5ms) 
+12:41:25 ✓ Completed in 318ms.
+
+12:41:25 [build] ✓ Completed in 2.16s.
+12:41:25 [@astrojs/sitemap] `sitemap-index.xml` created at `dist`
+12:41:25 [build] 64 page(s) built in 2.22s
+12:41:25 [build] Complete!
+typo-nbsp: 0 espace(s) rendue(s) insécable(s) dans 0 page(s)
+check-snippets : 54 pages indexables, titres 50-60, descriptions 150-160, ordre des mots et unicite conformes
+
+ RUN  v4.1.12 /Users/mottalib/Documents/GitHub/a-publier/Mottalib-10M/ebikesbystate.com
+
+
+ Test Files  14 passed (14)
+      Tests  230 passed (230)
+   Start at  12:41:30
+   Duration  1.11s (transform 2.23s, setup 0ms, import 3.17s, tests 1.07s, environment 1ms)
+
+typo-nbsp: 0 espace(s) à corriger dans 0 page(s)
+typo-nbsp: 0 décimale(s) avec un point dans une langue à virgule
+typo-nbsp: 0 pourcentage(s) écrit(s) mal placé(s) : « 20 % » là où la langue écrit « 20% », ou après le nombre en turc, qui écrit « %20 » (souvent dans un composant React : corriger la source)
+typo-nbsp: 0 mot(s) français sans accent ou avec un accent faux
+Identité légale complète, aucune mention provisoire.
+!! /en/rad-radrunner-plus-vs-specialized-haul-st/       T 56 D156 W 1197 guide    1197 mots < 1200 (guide)
+. : 54 pages indexables, 1 à corriger

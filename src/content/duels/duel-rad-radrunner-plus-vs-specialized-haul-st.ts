@@ -25,6 +25,6 @@ export default defineGuide({
 <h2>If you add a throttle to the Haul ST</h2>
 <p>Specialized sells one that plugs into the bike and pushes to 20 mph, while pedal help still runs to ${B().topAssistMph} mph. Many state definitions of class 3 describe a bike that helps only while you pedal, so that mix may not fit the class. California is explicit: the maker tells riders there to have a class 2 setting loaded by a dealer. The ${h.a('e-bike-classes', 'guide to the three classes')} explains the mismatch.</p>
 <h2>Money</h2>
-<p>The Rad is cheaper by ${usd0(B().priceUsd! - A().priceUsd!)}, and its seat is in the price. The Haul ST returns part of the gap in battery and load. For a delivery rider or a family of three that adds up; for one person with groceries, it rarely does.</p>`,
+<p>The Rad is cheaper by ${usd0(B().priceUsd! - A().priceUsd!)}, and its seat is in the price. The Haul ST returns part of the gap in battery and load. For a delivery rider or a family of three that adds up; for one person with groceries, it rarely does. Both prices were regular ones on the day we read them, so the comparison is a fair one.</p>`,
   },
 });
