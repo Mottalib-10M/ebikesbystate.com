@@ -9,7 +9,6 @@ const charge = (h: { P: { electricite: { centsKwh: number } } }) => `${(coutChar
 export default defineGuide({
   id: 'modele-rad-radrunner-plus', group: 'modele', order: 31, modele: 'rad-radrunner-plus',
   related: ['class-2-e-bike', 'e-bike-helmet-age-laws', 'modele-tern-gsd-s10', 'e-bike-models-compared'],
-  outil: { kind: 'regles', modele: 'rad-radrunner-plus' },
   en: {
     slug: 'rad-radrunner-plus', nav: 'Rad RadRunner Plus', card: 'A class 2 utility bike with a passenger seat: who may ride it, and who may ride behind',
     title: 'Rad RadRunner Plus 2026: Specs and Passenger Rules by State',

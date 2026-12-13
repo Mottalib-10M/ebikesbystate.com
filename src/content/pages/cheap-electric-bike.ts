@@ -10,13 +10,13 @@ const grosse = () => premier('cheap', (m) => m.batteryWh, false);
 export default defineGuide({
   id: 'cheap-electric-bike', group: 'velos', order: 2,
   related: ['e-bike-rebates', 'class-2-e-bike', 'e-bike-models-compared', 'electric-bike-for-adults'],
-  outil: { kind: 'modeles', categorie: 'cheap' },
+  outil: { kind: 'grille', categorie: 'cheap' },
   en: {
     slug: 'cheap-electric-bike', nav: 'Cheap e-bikes', card: 'Low-priced bikes, their real figures and the rebates that cut the price',
     title: 'Cheap Electric Bike 2026: Low-Priced Models, US Rebates',
     description: 'Cheap electric bikes in 2026: the lowest-priced models on their makers’ pages, battery and class compared, the rules they fall under, and rebates that help.',
     h1: 'Cheap electric bikes: what the low-priced models really offer',
-    intro: () => `Cheap electric bikes start at ${bon() ? usd0(bon()!.priceUsd) : 'a few hundred dollars'} on their makers’ US pages. Set your budget and your state to see each bike’s figures and the rule it falls under.`,
+    intro: () => `Cheap electric bikes start at ${bon() ? usd0(bon()!.priceUsd) : 'a few hundred dollars'} on their makers’ US pages. Set your budget to see which bikes fit, then open one for its figures and its class.`,
     resume: (h) => `A low price usually buys a hub motor, a smaller battery and a heavier frame, not a lesser legal status: most cheap e-bikes are class 2, with a throttle and motor help to 20 mph, and many add a 28 mph pedal mode. ${lot().length ? `Among the ${lot().length} low-priced bikes on this site, ${bon() ? `the ${nomModele(bon()!)} lists the lowest price, ${usd0(bon()!.priceUsd)}` : ''}${grosse() ? `, and the ${nomModele(grosse()!)} the biggest battery, ${grosse()!.batteryWh} Wh` : ''}.` : ''} The cheapest way to buy is often a rebate: Washington pays ${usd0(aide('wa-wsdot').amountStandard)} to any resident and ${usd0(aide('wa-wsdot').amountIncomeQualified)} to income-qualified households, and some city programs cover most of the price of an entry-level bike. Before paying, check three lines of the spec sheet: battery watt-hours, continuous motor power, and UL 2849 certification, which some rebates require. Prices are the makers’, read on the dates shown, and move often.`,
     faqs: () => [
       { q: 'Is a cheap e-bike safe?', a: 'Price is not the test; certification is. UL 2849 certifies the electrical system of an e-bike, battery and charger included, and some rebate programs accept only certified bikes. A low-priced bike from a maker that publishes its certification is a safer buy than an uncertified one at any price.' },

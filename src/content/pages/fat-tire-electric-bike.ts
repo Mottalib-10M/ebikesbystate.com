@@ -7,13 +7,13 @@ const L = () => parCategorie('fat-tire');
 export default defineGuide({
   id: 'fat-tire-electric-bike', group: 'velos', order: 5,
   related: ['class-2-e-bike', 'electric-bike-for-adults', 'cheap-electric-bike', 'e-bike-models-compared'],
-  outil: { kind: 'modeles', categorie: 'fat-tire' },
+  outil: { kind: 'grille', categorie: 'fat-tire' },
   en: {
     slug: 'fat-tire-electric-bike', nav: 'Fat tire e-bikes', card: 'Weight, power, beaches and trails: the rules that follow fat tires',
     title: 'Fat Tire Electric Bike 2026: Models, Weight and US Rules',
     description: 'Fat tire electric bikes in 2026: popular models on maker figures, the weight and power of fat tires, and the trail, beach and class rules that apply by state.',
     h1: 'Fat tire electric bikes: figures, weight and where they may ride',
-    intro: () => `Fat tire electric bikes run 4-inch tires for sand, snow and loose ground, and most are class 2 with a throttle. Set your budget and state to compare the models here and the rule each one falls under.`,
+    intro: () => `Fat tire electric bikes run 4-inch tires for sand, snow and loose ground, and most are class 2 with a throttle. Compare the models here by price, weight and class.`,
     resume: (h) => `Wide tires make a bike stable on soft ground and comfortable on rough roads, and they make it heavy: the fat-tire bikes on this site weigh ${L().filter((m) => m.weightLb).map((m) => `${m.weightLb} lb (${nomModele(m)})`).join(', ')} on their makers’ pages. Most are sold with a throttle and a ${h.P.federal.watts} W motor, which keeps them in class 2 as long as motor help stops at 20 mph. Prices run from ${usd0(Math.min(...L().map((m) => m.priceUsd!)))} to ${usd0(Math.max(...L().map((m) => m.priceUsd!)))}. The rules that catch fat-tire riders are about places rather than the bike: some trail managers open dirt trails to class 1 only, and Washington’s statute closes natural-surface trails to e-bikes unless the managing agency allows them, and beaches and dunes are usually governed by local or state park rules. Florida’s statute, for instance, lets a city, county or state agency restrict e-bikes on beaches and dunes. Figures read on ${h.date(h.P.retrieved_at)}.`,
     faqs: () => [
       { q: 'Are fat tire e-bikes street legal?', a: `Yes, when they stay inside a class: motor within the state’s ceiling (${nb((e) => e.maxWatts === 750)} jurisdictions write 750 W) and help that stops at 20 mph with a throttle, or 28 mph pedal-only for class 3. Fat-tire bikes sold with a higher “off-road” power or speed are mopeds or motorcycles on public roads.` },

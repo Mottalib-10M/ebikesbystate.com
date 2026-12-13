@@ -9,7 +9,7 @@ const wm = () => whMileMedian() || EX.whMile;
 const cas = (miles: number, jours: number) => trajet({ milesAller: miles, jours, semaines: EX.semaines, whMile: wm(), centsKwh: P.electricite.centsKwh, prixVelo: EX.prixVelo, ans: EX.ans, centsMileVoiture: P.irs.centsMile });
 
 export default defineGuide({
-  id: 'e-bike-vs-car-cost', group: 'argent', order: 2,
+  id: 'e-bike-vs-car-cost', group: 'outils', order: 6,
   related: ['e-bike-rebates', 'e-bike-battery', 'electric-bike-for-adults', 'home'],
   outil: { kind: 'trajet' },
   sources: ['eia_epm', 'irs_a2611', 'irs_n2610'],

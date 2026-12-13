@@ -8,13 +8,13 @@ const c2 = () => MODELES.filter((m) => { const c = classeModele(m); return c.cla
 export default defineGuide({
   id: 'class-2-e-bike', group: 'lois', order: 3,
   related: ['e-bike-classes', 'class-3-e-bike', 'cheap-electric-bike', 'home'],
-  outil: { kind: 'regles', classe: 2 },
+  outil: { kind: 'vers-loi', classe: 2 },
   en: {
     slug: 'class-2-e-bike', nav: 'Class 2 e-bike', card: 'Throttle bikes: paths, helmets and age in your state',
     title: 'Class 2 E-Bike Rules 2026: Throttle, Paths, Age by State',
     description: 'Class 2 e-bike rules for 2026: a throttle with help to 20 mph, where throttle bikes may ride, helmet ages, trail limits and popular class 2 bikes by state.',
     h1: 'Class 2 e-bike: the throttle class and where it may ride',
-    intro: () => `A class 2 e-bike has a throttle that can move it without pedaling, with motor help cut at 20 mph. Choose your state and age to see where a class 2 may ride and whether a helmet is required.`,
+    intro: () => `A class 2 e-bike has a throttle that can move it without pedaling, with motor help cut at 20 mph. Pick your state to see where it may ride and who needs a helmet.`,
     resume: (h) => `Class 2 is the throttle class: twist or press and the bike moves without pedaling, but the motor stops helping at 20 mph, like a class 1. Most of the cheaper bikes sold online are class 2, or class 2 with an optional 28 mph pedal mode. In the vehicle code of the ${nb((e) => e.threeClass === true)} jurisdictions that use the classes, a class 2 is treated much like a class 1 on roads and in bike lanes, and no state text we read sets a minimum age specific to class 2. The difference shows on trails: some land managers open natural-surface trails to class 1 only, because a throttle lets the bike move with no pedaling at all. Helmet rules follow age, under ${[...new Set(ETATS.map((e) => e.helmetUnderAge).filter((x): x is number => x !== null))].sort((a, b) => a - b).join(', ')} depending on the state. The federal definition that governs how the bike is sold is the same for all classes (${h.src('usc_2085', '15 U.S.C. § 2085')}).`,
     faqs: () => [
       { q: 'Is a throttle e-bike legal on the street?', a: `Yes, as a class 2, in every jurisdiction that uses the classes, if the throttle stops helping at 20 mph and the motor stays under the state’s ceiling. ${nb((e) => e.threeClass === false) ? `${nb((e) => e.threeClass === false)} jurisdictions do not use the classes and apply their own category; check them in the checker.` : ''}` },

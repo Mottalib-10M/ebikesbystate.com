@@ -1,0 +1,13 @@
+---
+/** A written duel as a card: the two photos face to face, the two names, the price gap. */
+import { usdRond } from '../lib/duel';
+import { nomModele } from '../lib/engine/modeles';
+import type { DuelEcrit } from '../lib/liens';
+interface Props { d: DuelEcrit }
+const { d } = Astro.props;
+const petit = (f: string) => f.replace('/modeles/', '/modeles/small/');
+---
+<a class="bike-card" href={d.href}>
+  <span class="duel-photos">{[d.a, d.b].map((m) => <img src={petit(m.photo.file)} width={480} height={Math.round(480 * (m.photo.height ?? 667) / (m.photo.width ?? 1000))} alt={m.photo.alt} loading="lazy" decoding="async" />)}</span>
+  <span class="bike-body"><span class="bike-name">{nomModele(d.a)} vs {nomModele(d.b)}</span><span class="text-sm text-navy-800">{usdRond(d.a.priceUsd)} against {usdRond(d.b.priceUsd)}</span></span>
+</a>

@@ -6,13 +6,13 @@ const E = () => etat('PA')!;
 export default defineGuide({
   id: 'etat-pa', group: 'etat', order: 21,
   related: ['e-bike-classes', 'e-bike-helmet-age-laws', 'do-you-need-a-license-for-an-e-bike', 'home'],
-  outil: { kind: 'regles', etat: 'PA' },
+  outil: { kind: 'reponse-etat', etat: 'PA' },
   en: {
     slug: 'e-bike-laws-pennsylvania', nav: 'Pennsylvania', card: 'One category, riders 16 and up, helmets under 12',
     title: 'E-Bike Laws Pennsylvania 2026: Age 16, Helmet, No Classes',
     description: 'E-bike laws in Pennsylvania for 2026: one category, no classes, riders 16 and older, helmets under 12, no license or registration, and the sidewalk rules.',
     h1: 'Pennsylvania e-bike laws: one category, age 16, helmets and sidewalks',
-    intro: () => `Pennsylvania e-bike laws use a single category, the pedalcycle with electric assist, for riders ${E().minAgeAny} and older. Enter the rider’s age to see whether the rules allow the ride.`,
+    intro: () => `Pennsylvania e-bike laws use a single category, the pedalcycle with electric assist, for riders ${E().minAgeAny} and older. The table shows what that means at three ages.`,
     resume: (h) => `Pennsylvania never adopted the three classes. Since Act 154 of 2014, 75 Pa.C.S. § 102 has defined one category, the pedalcycle with electric assist: no more than 100 pounds, two or three wheels over 11 inches, working pedals, a motor of ${E().maxWatts} watts or less, and no more than 20 mph on motor power alone. Legally it is a pedalcycle, the state’s word for a bicycle. A rider must be at least ${E().minAgeAny} under § 3514, and PennDOT’s bulletin 14-21 confirms that no title, registration, insurance or driver’s license is needed. Riders under ${E().helmetUnderAge} wear a helmet, as on any pedalcycle. Sidewalks in business districts are off limits unless signs allow riding. Because the definition only limits speed on the motor alone, it does not say whether a 28 mph pedal-assist bike fits, and no class bill had been enacted by December 2026. Where e-bikes may go on paths is not settled by the official text we read. Read on ${h.date(E().sources[0].readOn)}.`,
     faqs: () => [
       { q: 'How old do you have to be to ride an e-bike in Pennsylvania?', a: `${E().minAgeAny}. Section 3514 of the Vehicle Code sets that minimum for anyone operating a pedalcycle with electric assist, and PennDOT bulletin 14-21 repeats it. Because Pennsylvania has a single category, the age is the same for every e-bike that fits the definition, whatever its top speed or motor type.` },

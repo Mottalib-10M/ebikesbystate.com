@@ -8,13 +8,13 @@ const austin = () => aide('tx-austin-energy');
 export default defineGuide({
   id: 'etat-tx', group: 'etat', order: 13,
   related: ['class-3-e-bike', 'do-you-need-a-license-for-an-e-bike', 'e-bike-classes', 'home'],
-  outil: { kind: 'regles', etat: 'TX' },
+  outil: { kind: 'reponse-etat', etat: 'TX' },
   en: {
     slug: 'e-bike-laws-texas', nav: 'Texas', card: 'Class 3 at 15, no license or plate, local sidewalk rules',
     title: 'E-Bike Laws Texas 2026: Class 3 at 15, License, Sidewalks',
     description: 'E-bike laws in Texas for 2026: class 3 from age 15, no license, plate or insurance, no state helmet rule, local sidewalk bans and where e-bikes may ride.',
     h1: 'Texas e-bike laws: class 3 at 15, no license, and where you can ride',
-    intro: () => `Texas e-bike laws come from one 2019 bill: three classes, no license, class 3 from age ${E().class3MinAge}. Choose the rider’s age and the class to see the rule.`,
+    intro: () => `Texas e-bike laws come from one 2019 bill: three classes, no license, class 3 from age ${E().class3MinAge}. See who may ride which class at 14, 16 and as an adult.`,
     resume: (h) => `Texas has run on the same e-bike framework since HB 2188 of the 86th Legislature took effect on September 1, 2019. The bill wrote an electric bicycle into Transportation Code § 541.201 and the three classes into § 664.001: a motor under ${E().maxWatts} watts, assistance to ${E().class1Mph} mph for class 1 and 2 and up to ${E().class3Mph} mph for class 3. An owner may not register an e-bike for the road (§ 502.143), and § 551.107(a) switches off the license and financial responsibility chapters, so there is no license, plate or insurance. The one age line sits at class 3, which riders under ${E().class3MinAge} may not operate, though they may ride as passengers. The bill contains no helmet rule. Texas leans toward access: neither the department nor a city may ban e-bikes where ordinary bicycles may go, except on natural-surface paths closed to motor vehicles, while cities may ban them on sidewalks. Read on ${h.date(E().sources[0].readOn)}.`,
     faqs: () => [
       { q: 'How old do you have to be to ride a class 3 e-bike in Texas?', a: `${E().class3MinAge}. Section 551.107(c) of the Transportation Code bars younger riders from operating a class 3, but lets them ride on one as passengers. Class 1 and class 2 bikes carry no state minimum age in HB 2188, so the age question in Texas only arises for the fastest class.` },

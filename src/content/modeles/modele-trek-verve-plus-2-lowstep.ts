@@ -10,7 +10,6 @@ const charge = (h: { P: { electricite: { centsKwh: number } } }) => `${(coutChar
 export default defineGuide({
   id: 'modele-trek-verve-plus-2-lowstep', group: 'modele', order: 33, modele: 'trek-verve-plus-2-lowstep',
   related: ['e-bike-classes', 'e-bike-helmet-age-laws', 'modele-tern-quick-haul-d8', 'e-bike-models-compared'],
-  outil: { kind: 'regles', modele: 'trek-verve-plus-2-lowstep' },
   en: {
     slug: 'trek-verve-plus-2', nav: 'Trek Verve+ 2', card: 'A class 1 with no throttle: the class with the fewest limits on paths and riders',
     title: 'Trek Verve+ 2 Lowstep 2026: Class 1 Specs and Path Access',

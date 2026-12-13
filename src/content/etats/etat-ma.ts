@@ -8,13 +8,13 @@ const masscec = () => aide('ma-masscec');
 export default defineGuide({
   id: 'etat-ma', group: 'etat', order: 18,
   related: ['e-bike-classes', 'e-bike-helmet-age-laws', 'class-3-e-bike', 'home'],
-  outil: { kind: 'regles', etat: 'MA' },
+  outil: { kind: 'reponse-etat', etat: 'MA' },
   en: {
     slug: 'e-bike-laws-massachusetts', nav: 'Massachusetts', card: 'Two classes only, no sidewalks, helmets to 16',
     title: 'E-Bike Laws Massachusetts 2026: Two Classes, Helmet, Paths',
     description: 'E-bike laws in Massachusetts for 2026: only class 1 and 2 count, helmets for riders 16 and under, no sidewalk riding, local path rules and pending 2026 bills.',
     h1: 'Massachusetts e-bike laws: two classes, helmets, sidewalks and paths',
-    intro: () => `Massachusetts e-bike laws recognize only class 1 and class 2, ban sidewalk riding and require a helmet under ${E().helmetUnderAge}. Enter the rider’s age and the bike’s class to check.`,
+    intro: () => `Massachusetts e-bike laws recognize only class 1 and class 2, ban sidewalk riding and require a helmet under ${E().helmetUnderAge}. The table covers each class.`,
     resume: (h) => `Massachusetts is a two-class state. Mass. Gen. Laws ch. 90, § 1 defines an electric bicycle as a class 1 or class 2 bike with a motor of ${E().maxWatts} watts or less, assistance ending at ${E().class1Mph} mph, and excludes it from the meaning of motorized bicycle. There is no class 3: a pedal-assist bike that helps up to 28 mph is not an electric bicycle under state law, and the text we read does not say what it is instead. Whether e-bikes are also excluded from motor vehicles, which would settle license, registration and insurance, is a question the official text we read does not settle. Other rules are clear. Riders and passengers under ${E().helmetUnderAge} wear a helmet under ch. 85, § 11B. Sidewalk riding is prohibited statewide. E-bikes have the rights of bicycles on paths, but a city or state agency may prohibit or regulate them after notice and a hearing. Bills drafted in 2026 to replace this system had not been enacted by December 12, 2026. Read on ${h.date(E().sources[0].readOn)}.`,
     faqs: () => [
       { q: 'Is a class 3 e-bike legal in Massachusetts?', a: 'Massachusetts law does not have a class 3. Its definition covers class 1 and class 2 only, so a pedal-assist bike that helps up to 28 mph is not an “electric bicycle” under state law. The text we read does not settle what such a bike counts as instead, so treat its legal status as an open question.' },

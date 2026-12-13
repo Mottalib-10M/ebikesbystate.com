@@ -10,7 +10,7 @@ const ri = () => aide('ri-oer');
 const aus = () => aide('tx-austin-energy');
 
 export default defineGuide({
-  id: 'e-bike-rebates', group: 'argent', order: 1,
+  id: 'e-bike-rebates', group: 'outils', order: 2,
   related: ['home', 'e-bike-vs-car-cost', 'cheap-electric-bike', 'etat-co', 'etat-wa'],
   outil: { kind: 'aides' },
   en: {

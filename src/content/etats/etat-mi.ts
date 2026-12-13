@@ -8,13 +8,13 @@ const a2 = () => aide('mi-ann-arbor');
 export default defineGuide({
   id: 'etat-mi', group: 'etat', order: 17,
   related: ['class-3-e-bike', 'e-bike-helmet-age-laws', 'e-bike-rebates', 'home'],
-  outil: { kind: 'regles', etat: 'MI' },
+  outil: { kind: 'reponse-etat', etat: 'MI' },
   en: {
     slug: 'e-bike-laws-michigan', nav: 'Michigan', card: 'Class 3 at 14, helmets under 18 on class 3, trail rules by class',
     title: 'E-Bike Laws Michigan 2026: Class 3 at 14, Helmet, Trails',
     description: 'E-bike laws in Michigan for 2026: class 3 from 14 with a helmet under 18, no license or registration, which class may use rail trails, and Mackinac Island.',
     h1: 'Michigan e-bike laws: class 3 at 14, helmets and trail access by class',
-    intro: () => `Michigan e-bike laws open class 3 to riders from ${E().class3MinAge} and sort trail access by class. Enter an age and a class to see the rule.`,
+    intro: () => `Michigan e-bike laws open class 3 to riders from ${E().class3MinAge} and sort trail access by class. The table answers for a child, a teenager and an adult.`,
     resume: (h) => `Michigan defines the electric bicycle in MCL 257.13e: three classes, a motor of not more than ${E().maxWatts} watts, assistance to ${E().class1Mph} mph for class 1 and 2 and ${E().class3Mph} mph for class 3. MCL 257.662a(1) puts e-bike riders under the same requirements as cyclists, which is why there is no license, registration or insurance. The class 3 minimum age is ${E().class3MinAge}, and class 3 operators and passengers under 18 wear a helmet; class 1 and 2 riders have no statewide helmet rule. Trail access is the most detailed part of the law. Class 1 may use paved, crushed-limestone and similar linear trails and rail trails unless an authority restricts it, class 2 and 3 only where an authority allows them, and natural-surface trails stay closed unless opened, always after a public hearing. Cities that ban nonemergency motor vehicles also ban e-bikes unless they decide otherwise. Our reading rests on official texts complete through 2024. Read on ${h.date(E().sources[0].readOn)}.`,
     faqs: () => [
       { q: 'Can a 14-year-old ride a class 3 e-bike in Michigan?', a: `Yes. MCL 257.662a sets ${E().class3MinAge} as the minimum age for a class 3, and a rider of that age must wear a helmet, as must any class 3 operator or passenger under 18. Class 1 and class 2 bikes have no statewide minimum age in the text we read. Bills on licenses and helmets for minors were pending in 2026.` },

@@ -11,7 +11,6 @@ const vt = () => aide('vt-bed');
 export default defineGuide({
   id: 'modele-tenways-cgo600-pro', group: 'modele', order: 39, modele: 'tenways-cgo600-pro',
   related: ['e-bike-classes', 'e-bike-vs-car-cost', 'modele-heybike-helio-f', 'modele-trek-verve-plus-2-lowstep'],
-  outil: { kind: 'regles', modele: 'tenways-cgo600-pro' },
   en: {
     slug: 'tenways-cgo600-pro', nav: 'Tenways CGO600 Pro', card: 'The lightest bike on this site, with no class printed: what the figures point to',
     title: 'Tenways CGO600 Pro 2026: Light City E-Bike Specs and Rules',

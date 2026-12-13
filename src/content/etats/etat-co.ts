@@ -10,13 +10,13 @@ const denver = () => aide('co-denver');
 export default defineGuide({
   id: 'etat-co', group: 'etat', order: 11,
   related: ['e-bike-rebates', 'class-3-e-bike', 'e-bike-helmet-age-laws', 'home'],
-  outil: { kind: 'regles', etat: 'CO' },
+  outil: { kind: 'reponse-etat', etat: 'CO' },
   en: {
     slug: 'e-bike-laws-colorado', nav: 'Colorado', card: 'Class 3 at 16, the 2025 label reform and the tax credit',
     title: 'E-Bike Laws Colorado 2026: Class 3 Age, Labels, Tax Credit',
     description: 'E-bike laws in Colorado for 2026: class 3 from 16, helmets under 18 on a class 3, the 2025 reform on modified bikes and labels, and the tax credit at checkout.',
     h1: 'Colorado e-bike laws: class 3 age, path access, labels and the tax credit',
-    intro: () => `Colorado e-bike laws keep class 3 for riders ${E().class3MinAge} and older and send class 3 off most paths. Pick the rider’s age and the class to read the rule that applies.`,
+    intro: () => `Colorado e-bike laws keep class 3 for riders ${E().class3MinAge} and older and send class 3 off most paths. Who may ride what is worked out below.`,
     resume: (h) => `Colorado writes its e-bike definition into C.R.S. § 42-1-102(28.5): two or three wheels, a motor of no more than ${E().maxWatts} W, and three classes cut at ${E().class1Mph} and ${E().class3Mph} mph. The same title takes e-bikes out of the meaning of motor vehicle and spares them registration; the license and insurance exemptions were not found as explicit sentences in what we read. Riders under ${E().class3MinAge} may not operate a class 3, though they can sit as passengers on one built to carry them, and anyone under 18 on a class 3 wears a bicycle helmet. Class 1 and 2 bikes may use paths that bicycles use unless a local authority says otherwise, while class 3 stays off them unless the path runs inside a street or the authority opens it. HB25-1197, in force since August 6, 2025, shut out modified bikes and tightened labels. Colorado also pays buyers, through a point-of-sale tax credit and an income-qualified voucher. Read on ${h.date(E().sources[0].readOn)}.`,
     faqs: () => [
       { q: 'How old do you have to be to ride a class 3 e-bike in Colorado?', a: `${E().class3MinAge}. A younger child may ride on a class 3 only as a passenger, and only on a bike designed to carry passengers. Since the 2025 reform, sellers must tell buyers about this under-16 ban along with the bike’s wattage, top speed and class, so the rule should appear at the point of sale.` },

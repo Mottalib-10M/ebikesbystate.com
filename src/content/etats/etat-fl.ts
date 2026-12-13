@@ -6,13 +6,13 @@ const E = () => etat('FL')!;
 export default defineGuide({
   id: 'etat-fl', group: 'etat', order: 14,
   related: ['e-bike-helmet-age-laws', 'e-bike-classes', 'do-you-need-a-license-for-an-e-bike', 'home'],
-  outil: { kind: 'regles', etat: 'FL' },
+  outil: { kind: 'reponse-etat', etat: 'FL' },
   en: {
     slug: 'e-bike-laws-florida', nav: 'Florida', card: 'Helmets under 16, local age rules since 2025, the 2026 veto',
     title: 'E-Bike Laws Florida 2026: Helmet, Local Age Rules, Paths',
     description: 'E-bike laws in Florida for 2026: helmet under 16, no license or registration, local age and ID rules since 2025, paths, sidewalks and the 2026 vetoed bill.',
     h1: 'Florida e-bike laws: helmets under 16, local age rules and paths',
-    intro: () => `Florida e-bike laws treat an e-bike like a bicycle, with a helmet under ${E().helmetUnderAge}, while letting cities and counties add age rules. Enter the age and class to check.`,
+    intro: () => `Florida e-bike laws treat an e-bike like a bicycle, with a helmet under ${E().helmetUnderAge}, while letting cities and counties add age rules. The table gives the answer by class and age.`,
     resume: (h) => `Florida defines the electric bicycle in Fla. Stat. § 316.003(23): a bicycle or tricycle with a seat and a motor of less than ${E().maxWatts} watts, sorted into three classes with assistance cut at ${E().class1Mph} mph or ${E().class3Mph} mph. Section 316.20655 gives e-bike riders the rights and duties of cyclists and spares them a driver’s license, registration and insurance. The state helmet rule is the bicycle rule: riders and passengers under ${E().helmetUnderAge} wear one, whatever the class. State law sets no minimum age of its own, but since July 1, 2025 a city or county may set one, require riders to carry a government photo ID, and offer training. E-bikes may use bicycle and multiuse paths, which local and state bodies may restrict, and sidewalk use follows the bicycle rules unless a local ordinance says more. A 2026 bill that would have capped sidewalk speeds was vetoed. Read on ${h.date(E().sources[0].readOn)}.`,
     faqs: () => [
       { q: 'Is there a minimum age to ride an e-bike in Florida?', a: 'Not in state law. The statutes we read set no statewide minimum age for any class. Since July 1, 2025, however, chapter 2025-149 lets local governments set minimum ages for e-bikes, so a city or county ordinance may require an older rider. Check the ordinance where you live before handing a teenager a class 3.' },

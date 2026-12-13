@@ -6,13 +6,13 @@ const E = () => etat('NY')!;
 export default defineGuide({
   id: 'etat-ny', group: 'etat', order: 19,
   related: ['class-3-e-bike', 'e-bike-helmet-age-laws', 'class-2-e-bike', 'home'],
-  outil: { kind: 'regles', etat: 'NY' },
+  outil: { kind: 'reponse-etat', etat: 'NY' },
   en: {
     slug: 'e-bike-laws-new-york', nav: 'New York', card: 'Age 16 for every class, class 3 only in New York City',
     title: 'E-Bike Laws New York 2026: Age 16, Class 3 in NYC, Helmet',
     description: 'E-bike laws in New York for 2026: riders 16 and older, class 3 capped at 25 mph and only in New York City, helmets, sidewalks, local bans, the NYC 15 mph limit.',
     h1: 'New York e-bike laws: age 16, class 3 in the city, helmets and local rules',
-    intro: () => `New York e-bike laws set ${E().minAgeAny} as the minimum age for every class and cap class 3 at ${E().class3Mph} mph, in New York City only. Pick an age and a class to check.`,
+    intro: () => `New York e-bike laws set ${E().minAgeAny} as the minimum age for every class and cap class 3 at ${E().class3Mph} mph, in New York City only. The table applies both limits.`,
     resume: (h) => `New York’s definition sits in Vehicle and Traffic Law § 102-c: a bicycle with electric assist has a motor under ${E().maxWatts} watts, is no wider than 36 inches and complies with the CPSC bicycle rules in 16 CFR 1512. Class 1 and 2 stop helping at ${E().class1Mph} mph; class 3 stops at ${E().class3Mph} mph, and exists only in cities of a million people or more, which means New York City. Class 2 and class 3 may run on a throttle. Every rider must be at least ${E().minAgeAny} (§ 1242(2)). Helmets are required under ${E().helmetUnderAge} on any bicycle and for every class 3 rider. We found no license, registration or insurance requirement in the e-bike sections. Local governments hold wide powers, up to banning e-bikes outright, and sidewalks are closed unless a local law opens them. The e-bike sections were last revised on April 17, 2020. Read on ${h.date(E().sources[0].readOn)}.`,
     faqs: () => [
       { q: 'How old do you have to be to ride an e-bike in New York?', a: `${E().minAgeAny}, for every class. Vehicle and Traffic Law § 1242(2) sets that minimum for any bicycle with electric assist, so New York does not split ages between class 1, 2 and 3. A 15-year-old may not ride even a class 1 e-bike on New York roads.` },

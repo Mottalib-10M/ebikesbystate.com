@@ -10,7 +10,6 @@ const charge = (h: { P: { electricite: { centsKwh: number } } }) => `${(coutChar
 export default defineGuide({
   id: 'modele-tern-quick-haul-d8', group: 'modele', order: 36, modele: 'tern-quick-haul-d8',
   related: ['modele-tern-gsd-s10', 'e-bike-vs-car-cost', 'e-bike-rebates', 'e-bike-models-compared'],
-  outil: { kind: 'regles', modele: 'tern-quick-haul-d8' },
   en: {
     slug: 'tern-quick-haul-d8', nav: 'Tern Quick Haul D8', card: 'A compact cargo bike for errands and commutes: the class, the rebates and the numbers',
     title: 'Tern Quick Haul D8 2026: Compact Cargo Specs and Rules',

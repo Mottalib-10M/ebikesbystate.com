@@ -8,13 +8,13 @@ const L = () => parCategorie('mountain');
 export default defineGuide({
   id: 'electric-mountain-bike', group: 'velos', order: 7,
   related: ['class-2-e-bike', 'e-bike-classes', 'e-bike-models-compared', 'fat-tire-electric-bike'],
-  outil: { kind: 'regles', classe: 1, focus: 'paths' },
+  outil: { kind: 'grille', categorie: 'mountain' },
   en: {
     slug: 'electric-mountain-bike', nav: 'Mountain e-bikes', card: 'Class 1 on trails: where an eMTB may ride in your state',
     title: 'Electric Mountain Bike 2026: Trail Rules by State, Class 1',
     description: 'Electric mountain bike rules for 2026: why trails usually mean class 1, what each state says about paths and trails, and an eMTB compared on maker figures.',
     h1: 'Electric mountain bikes: class 1, trails and what your state allows',
-    intro: () => `An electric mountain bike is almost always a class 1: pedal help only, cut at 20 mph, no throttle, the class trail managers accept most. Choose your state and age to see the path rule for class 1.`,
+    intro: () => `An electric mountain bike is almost always a class 1: pedal help only, cut at 20 mph, no throttle, the class trail managers accept most. Compare the bikes here, then check where a class 1 may ride in your state.`,
     resume: (h) => `Mountain e-bikes are built for dirt: a mid-drive motor, full suspension, wide knobby tires and a battery sized for a long climb. ${L()[0] ? `The ${nomModele(L()[0])} on this site lists at ${usd0(L()[0].priceUsd)} on its maker’s page, with an ${L()[0].batteryWh} Wh battery and a weight of ${L()[0].weightLb} lb.` : ''} The law around them is mostly about trails. State vehicle codes govern roads and, in many states, paved paths; natural-surface trails belong to their managers, and those managers decide by class. Washington’s statute says it outright: non-motorized natural-surface trails are closed to e-bikes unless the managing agency opens them. Class 1, with no throttle, is the class closest to an ordinary mountain bike. In ${nb((e) => e.class3OnPaths === 'no-unless-allowed')} jurisdictions class 3 is kept off shared paths by default, which on a mountain bike is one more reason to stay in class 1. State rules read on ${h.date(h.P.retrieved_at)}.`,
     faqs: () => [
       { q: 'Are electric mountain bikes allowed on mountain bike trails?', a: 'Where the trail manager allows them. State e-bike laws usually leave natural-surface trails to the agency or owner that runs them, and some trail systems that accept e-bikes accept class 1 only. Washington’s law closes non-motorized natural-surface trails to e-bikes unless the managing agency opens them. Look at the trail map or the sign at the trailhead.' },

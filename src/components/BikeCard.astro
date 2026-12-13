@@ -1,0 +1,30 @@
+---
+/** One bike as a photo card: photo, brand, name, three figures at most. `panneau`: full figures unfold (All bikes page, for a bike without its own sheet). */
+import { nomModele, classeModele, type Modele } from '../lib/engine/modeles';
+import { chiffresCarte, lignes } from '../lib/duel';
+import { aFiche, hrefModele, hrefOutilDuel } from '../lib/liens';
+interface Props { m: Modele; panneau?: boolean; eager?: boolean }
+const { m, panneau = false, eager = false } = Astro.props;
+const c = classeModele(m);
+const petit = m.photo.file.replace('/modeles/', '/modeles/small/');
+const detail = panneau && !aFiche(m.slug);
+const data = { 'data-id': m.slug, 'data-name': nomModele(m).toLowerCase(), 'data-brand': m.brand, 'data-price': m.priceUsd ?? '', 'data-weight': m.weightLb ?? '', 'data-battery': m.batteryWh ?? '', 'data-range': m.rangeMaxMi ?? '', 'data-cat': m.category.join(' '), 'data-class': c.inconnu ? 'label' : c.mixte ? '2 3' : String(c.classe ?? 'none') };
+---
+<div class="bike-card" id={panneau ? m.slug : undefined} {...data}>
+  <a class="bike-lien" href={detail ? hrefOutilDuel(m.slug) : hrefModele(m.slug)}>
+    <img class="bike-photo" src={petit} srcset={`${petit} 480w, ${m.photo.file} ${m.photo.width ?? 1000}w`} sizes="(max-width: 560px) 34vw, (max-width: 900px) 50vw, 270px" width={m.photo.width ?? 1000} height={m.photo.height ?? 667} alt={m.photo.alt} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <span class="bike-body">
+      <span class="bike-brand">{m.brand}</span>
+      <span class="bike-name">{m.model}</span>
+      <span class="bike-facts">{chiffresCarte(m).map(([v, l]) => <span class="bike-fact"><b>{v}</b><small>{l}</small></span>)}</span>
+    </span>
+  </a>
+  {detail && (
+    <details class="border-t border-navy-200 px-3.5 py-2 text-sm">
+      <summary class="cursor-pointer py-1.5 font-semibold text-accent-700 underline">All figures</summary>
+      <dl class="mt-1">{lignes(m, m).map(([l, v]) => <div class="border-b border-navy-100 py-1.5"><dt class="text-xs text-navy-700">{l}</dt><dd class="m-0 text-navy-900">{v}</dd></div>)}</dl>
+      {m.photo.note && <p class="mt-2 text-xs text-navy-700">{m.photo.note}</p>}
+      <p class="mt-2 text-xs"><a href={m.specUrl} rel="nofollow noopener" target="_blank" class="underline">Maker’s page</a> · <a href={m.photo.sourcePage} rel="nofollow noopener" class="underline">photo: {m.photo.author}</a>, <a href={m.photo.licenseUrl} rel="nofollow noopener" class="underline">{m.photo.license}</a></p>
+    </details>
+  )}
+</div>

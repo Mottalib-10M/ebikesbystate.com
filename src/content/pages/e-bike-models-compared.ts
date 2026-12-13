@@ -9,13 +9,13 @@ const inconnus = () => MODELES.filter((m) => classeModele(m).inconnu);
 export default defineGuide({
   id: 'e-bike-models-compared', group: 'velos', order: 1,
   related: ['cheap-electric-bike', 'electric-bike-for-adults', 'e-bike-classes', 'e-bike-battery'],
-  outil: { kind: 'modeles' },
+  outil: { kind: 'grille' },
   en: {
     slug: 'e-bike-models-compared', nav: 'All bikes compared', card: 'Every bike on the site, its figures and its class in your state',
     title: 'Best Electric Bike 2026: Popular Models Compared on Figures',
     description: 'Best electric bike for you in 2026: popular US models compared on maker figures (price, battery, motor, weight) and checked against your state’s class rules.',
     h1: 'Popular electric bikes compared on their makers’ figures',
-    intro: () => `The best electric bike is the one your state lets you ride where you need to go. ${MODELES.length} popular models, from ${usd0(prix()[0])} to ${usd0(prix()[prix().length - 1])}, compared on their makers’ figures and checked against your state.`,
+    intro: () => `The best electric bike is the one your state lets you ride where you need to go. ${MODELES.length} popular models, from ${usd0(prix()[0])} to ${usd0(prix()[prix().length - 1])}, to sort by price, weight, battery or claimed range.`,
     resume: (h) => `We do not rank bikes on opinion: no test rides, no stars, no paid placement. What we compare is what each maker publishes on its US product page, read on ${h.date(h.P.retrieved_at)}: the price, the motor’s continuous power, the battery in watt-hours, the claimed range, the weight and the class. Those figures already answer most questions. The class tells you where you may ride and from what age; the watt-hours tell you more about range than the range claim; the weight tells you whether the bike will go up the stairs. ${parClasse(2).length} of the ${MODELES.length} bikes are sold as class 2, ${parClasse(1).length} as class 1, ${MODELES.filter((m) => classeModele(m).mixte).length} can switch to class 3, and for ${inconnus().length} the maker’s page does not give the class at all, so the label on the frame decides. Each bike has its own page with a free-license photo, the full figures and a checker for your state and age.`,
     faqs: () => [
       { q: 'Why is there no “best e-bike” ranking here?', a: 'Because the figures that matter depend on you: a 12-mile commute, a child seat, a trail system that allows class 1 only, a third-floor apartment. A single ranking would hide that. The tool lets you set a budget, sort by price, weight, battery or claimed range, and see how each bike fits your state’s rules for your age.' },

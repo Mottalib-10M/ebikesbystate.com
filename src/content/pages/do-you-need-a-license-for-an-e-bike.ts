@@ -7,13 +7,13 @@ const codes = (f: (e: (typeof ETATS)[number]) => boolean) => ETATS.filter(f).map
 export default defineGuide({
   id: 'do-you-need-a-license-for-an-e-bike', group: 'lois', order: 4,
   related: ['e-bike-classes', 'e-bike-helmet-age-laws', 'home', 'class-3-e-bike'],
-  outil: { kind: 'regles', focus: 'license' },
+  outil: { kind: 'vers-loi' },
   en: {
     slug: 'do-you-need-a-license-for-an-e-bike', nav: 'License and registration', card: 'License, plate, insurance: what your state asks',
     title: 'E-Bike License 2026: Do You Need One? Rules by State',
     description: 'E-bike license, registration and insurance rules by state for 2026: when a compliant e-bike needs none, the states that ask, and when it becomes a moped.',
     h1: 'Do you need a license for an e-bike? State by state in 2026',
-    intro: () => `In most states (${nb((e) => e.licenseRequired === false)} of the ${ETATS.length} we read) no license is needed for an e-bike that stays in its class; a few, like New Jersey since 2026, now require one. Choose your state and class.`,
+    intro: () => `In most states (${nb((e) => e.licenseRequired === false)} of the ${ETATS.length} we read) no license is needed for an e-bike that stays in its class; a few, like New Jersey since 2026, now require one. Pick your state to read its line.`,
     resume: (h) => { const p = codes((e) => e.licenseRequired === true); const r = codes((e) => e.registrationRequired === true); const i = codes((e) => e.insuranceRequired === true); const u = codes((e) => e.licenseRequired === null); return `An e-bike that stays inside its class is a bicycle for licensing purposes in most of the country: ${nb((e) => e.licenseRequired === false)} of the ${ETATS.length} jurisdictions read for this site say in their own text that no driver’s license is needed. ${p.length ? `${noms(p)} still ${p.length === 1 ? 'asks' : 'ask'} for one.` : 'None of them asks for one.'} ${r.length ? `Registration is required in ${noms(r)}.` : 'None requires registration.'} ${i.length ? `Insurance is required in ${noms(i)}.` : 'None requires insurance.'} ${u.length ? `The official text we read does not settle the license question in ${noms(u)}.` : ''} The answer changes as soon as the bike leaves its class: a motor above the ceiling, ${h.P.federal.watts} W in most states, or help beyond 28 mph turns it into a moped or motor vehicle, with a title, plate, insurance and a license.`; },
     faqs: (h) => [
       { q: 'Do I need a driver’s license to ride a class 3 e-bike?', a: `Not in the states that use the classes and say so, which is most of them; a class 3 is treated like the other classes for licensing, even though it often has an age limit. ${codes((e) => e.licenseRequired === true).length ? `${noms(codes((e) => e.licenseRequired === true))} ${codes((e) => e.licenseRequired === true).length === 1 ? 'is the exception' : 'are the exceptions'} in the texts we read.` : ''}` },

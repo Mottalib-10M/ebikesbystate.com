@@ -7,7 +7,7 @@ const avec = () => MODELES.filter((m) => m.batteryWh).sort((a, b) => (b.batteryW
 const ch = (wh: number) => `${(coutCharge(wh, P.electricite.centsKwh) * 100).toFixed(1)}¢`;
 
 export default defineGuide({
-  id: 'e-bike-battery', group: 'argent', order: 3,
+  id: 'e-bike-battery', group: 'outils', order: 5,
   related: ['e-bike-vs-car-cost', 'e-bike-models-compared', 'electric-cargo-bike', 'home'],
   outil: { kind: 'batterie' },
   sources: ['eia_epm'],

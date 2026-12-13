@@ -8,13 +8,13 @@ const legers = () => MODELES.filter((m) => m.weightLb).sort((a, b) => a.weightLb
 export default defineGuide({
   id: 'folding-electric-bike', group: 'velos', order: 4,
   related: ['electric-bike-for-adults', 'e-bike-battery', 'e-bike-models-compared', 'class-2-e-bike'],
-  outil: { kind: 'modeles', tri: 'weight' },
+  outil: { kind: 'grille', categorie: 'folding' },
   en: {
     slug: 'folding-electric-bike', nav: 'Folding e-bikes', card: 'Weight, wheel size and what a folding bike may ride where',
     title: 'Folding Electric Bike 2026: Weight, Range and US Rules',
     description: 'Folding electric bike figures for 2026: weight, battery and wheel size from the maker’s page, the lightest bikes compared, and the class rules that apply.',
     h1: 'Folding electric bike: the figures that matter when you carry it',
-    intro: () => `A folding electric bike is chosen on its weight first: you will lift it. The tool lists every bike on this site from the lightest; set a budget and your state to check the rule each one falls under.`,
+    intro: () => `A folding electric bike is chosen on its weight first: you will lift it. Here are the bikes that fold, with the maker’s weight.`,
     resume: (h) => `Folding e-bikes trade wheel size and battery for a package you can lift into a car trunk, a train or a closet. ${H() ? `The folding bike on this site, the ${nomModele(H())}, weighs ${H().weightLb} lb on its maker’s page, with ${H().batteryWh} Wh of battery, ${H().wheel ?? '20-inch'} wheels and ${H().throttle ? 'a throttle' : 'no throttle'}.` : ''} That is the honest tension of the category: every watt-hour adds weight, and weight is what you feel on the stairs. Legally, a folding e-bike is no different from any other: its class comes from the motor and the speed where help stops, so most are class 1 or class 2 at 20 mph and ride where those classes ride. What changes is transit: rail and bus operators set their own rules for folded e-bikes and their batteries, separate from state e-bike law. Figures read on ${h.date(h.P.retrieved_at)}.`,
     faqs: () => [
       { q: 'How heavy is a folding electric bike?', a: `Heavier than people expect, because the battery and motor weigh the same on a small frame. ${H() ? `The ${nomModele(H())} is ${H().weightLb} lb on its maker’s page.` : ''} Compare the maker’s weight with and without the battery when both are given, and lift one in a shop before buying if you will carry it up stairs.` },

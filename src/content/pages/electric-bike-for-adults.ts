@@ -7,13 +7,13 @@ const etroits = () => MODELES.filter((m) => m.frame && /step|low/i.test(m.frame)
 export default defineGuide({
   id: 'electric-bike-for-adults', group: 'velos', order: 3,
   related: ['e-bike-models-compared', 'e-bike-helmet-age-laws', 'e-bike-vs-car-cost', 'e-bike-classes'],
-  outil: { kind: 'modeles', tri: 'battery' },
+  outil: { kind: 'grille', categorie: 'commuter' },
   en: {
     slug: 'electric-bike-for-adults', nav: 'E-bikes for adults', card: 'Frame, battery, weight and the rules that apply to adult riders',
     title: 'Electric Bike for Adults 2026: How to Choose, US Rules',
     description: 'Electric bike for adults in 2026: frame, battery and weight to look at, the helmet and class 3 rules that apply to adults by state, and popular models compared.',
     h1: 'Electric bike for adults: choosing one, and the rules that still apply',
-    intro: () => `An electric bike for adults is chosen on three figures: battery watt-hours, weight and frame. Set your budget and state to compare popular models and see the rule each one falls under at your age.`,
+    intro: () => `An electric bike for adults is chosen on three figures: battery watt-hours, weight and frame. Filter the bikes below by budget, brand and range.`,
     resume: (h) => `For an adult rider most age rules fall away, but not all of them. In ${nb((e) => !!e.helmetClass3All)} jurisdictions a helmet is required on a class 3 at any age, and a class 3 stays off shared paths by default in ${nb((e) => e.class3OnPaths === 'no-unless-allowed')}. A few states also ask more of every rider: New Jersey requires registration and a license for every e-bike since January 2026, and Hawaii requires registration. The choice of bike then comes down to use. A step-through frame, which ${etroits().length} of the ${MODELES.length} bikes here offer, makes stopping and mounting easier with bags or a child seat. The battery decides how far you can go between charges: ${premier(undefined, (m) => m.batteryWh, false) ? `the largest here is ${premier(undefined, (m) => m.batteryWh, false)!.batteryWh} Wh on the ${nomModele(premier(undefined, (m) => m.batteryWh, false)!)}` : ''}. The weight decides whether you can carry it: ${premier(undefined, (m) => m.weightLb) ? `the lightest here is the ${nomModele(premier(undefined, (m) => m.weightLb)!)} at ${premier(undefined, (m) => m.weightLb)!.weightLb} lb` : ''}. Figures read on each maker’s page on ${h.date(h.P.retrieved_at)}.`,
     faqs: () => [
       { q: 'What size e-bike battery does an adult commuter need?', a: 'Work from your round trip and your terrain. Compare batteries in watt-hours, not range claims, which makers set at low assist on flat ground. A pack that covers your round trip twice over leaves room for cold days, headwinds and higher assist, and lets you charge every other day.' },

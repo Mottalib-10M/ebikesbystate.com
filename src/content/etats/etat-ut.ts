@@ -6,13 +6,13 @@ const E = () => etat('UT')!;
 export default defineGuide({
   id: 'etat-ut', group: 'etat', order: 16,
   related: ['e-bike-helmet-age-laws', 'class-3-e-bike', 'e-bike-classes', 'home'],
-  outil: { kind: 'regles', etat: 'UT' },
+  outil: { kind: 'reponse-etat', etat: 'UT' },
   en: {
     slug: 'e-bike-laws-utah', nav: 'Utah', card: 'Helmets under 21 since May 2026, age 8, and the 2027 rules',
     title: 'E-Bike Laws Utah 2026: Helmet Under 21, Age 8, 2027 Rules',
     description: 'E-bike laws in Utah for 2026: helmet under 21 since May 6, 2026, no motor under 8, class 3 from 16, supervision for children and the rules due on May 5, 2027.',
     h1: 'Utah e-bike laws: helmets under 21, age limits and the 2027 changes',
-    intro: () => `Utah e-bike laws changed in 2026: riders under ${E().helmetUnderAge} wear a helmet on the road, no one under ${E().minAgeAny} uses the motor, and class 3 starts at ${E().class3MinAge}. Check an age here.`,
+    intro: () => `Utah e-bike laws changed in 2026: riders under ${E().helmetUnderAge} wear a helmet on the road, no one under ${E().minAgeAny} uses the motor, and class 3 starts at ${E().class3MinAge}. The table puts the three age lines together.`,
     resume: (h) => `Utah defines the electric assisted bicycle in Utah Code § 41-6a-102: three classes, assistance cut at ${E().class1Mph} or ${E().class3Mph} mph, a motor of no more than ${E().maxWatts} watts, original cranks fixed in place and a bike that works as a bicycle with the motor off. Because state law treats an e-bike as a bicycle (§ 41-6a-1115.5(1)), it needs no license, registration or insurance, though we read no sentence that grants the exemption in so many words. Ages are layered. Until May 4, 2027, nobody under ${E().minAgeAny} may ride with the motor engaged, riders under 14 need a parent or guardian with them on public property, and class 3 waits until ${E().class3MinAge}. Since May 6, 2026, H.B. 381 requires a helmet for riders under ${E().helmetUnderAge} on a highway, except on a rented class 1. Paths, trails and sidewalks are open unless a local authority or state agency restricts them. A new set of age rules starts on May 5, 2027. Read on ${h.date(E().sources[0].readOn)}.`,
     faqs: () => [
       { q: 'Do adults need a helmet on an e-bike in Utah?', a: `Only up to age 20. Since May 6, 2026, § 41-6a-1505 requires anyone under ${E().helmetUnderAge} who operates or rides an e-bike on a highway to wear a helmet meeting 16 C.F.R. Part 1203. Riders 21 and older have no state helmet duty, and the rule does not apply to someone on a rented class 1 e-bike.` },

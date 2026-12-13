@@ -7,7 +7,6 @@ const M = () => modele('addmotor-greattan')!;
 export default defineGuide({
   id: 'modele-addmotor-greattan', group: 'modele', order: 40, modele: 'addmotor-greattan',
   related: ['class-2-e-bike', 'e-bike-classes', 'e-bike-helmet-age-laws', 'e-bike-models-compared'],
-  outil: { kind: 'regles', modele: 'addmotor-greattan' },
   en: {
     slug: 'addmotor-greattan', nav: 'Addmotor Greattan', card: 'An electric trike: which state definitions take three wheels, and which stop at 100 lb',
     title: 'Addmotor Greattan 2026: Electric Trike Specs and State Rules',

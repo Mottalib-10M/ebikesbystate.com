@@ -6,16 +6,22 @@ import type { Params } from './engine/params';
 import type { Classe } from './engine/regles';
 
 export type Lang = 'en';
-export type Group = 'lois' | 'velos' | 'argent' | 'modele' | 'etat';
+export type Group = 'outils' | 'lois' | 'velos' | 'argent' | 'modele' | 'duel' | 'marque' | 'etat';
 export type Categorie = 'cheap' | 'adults' | 'folding' | 'fat-tire' | 'cargo' | 'mountain' | 'commuter' | 'moped';
 /** The page's tool. */
 export type Outil =
-  | { kind: 'regles'; classe?: Classe; etat?: string; modele?: string; focus?: 'license' | 'helmet' | 'paths' }
+  | { kind: 'regles' }
+  /** One state, already worked out class by class and age by age (the interactive checker has its own page). */
+  | { kind: 'reponse-etat'; etat: string }
+  /** A state picker that opens the checker, class already chosen: one checker on the site, not one per page. */
+  | { kind: 'vers-loi'; classe?: Classe }
+  /** Grid of photo cards, with search, filters and order. */
+  | { kind: 'grille'; categorie?: Categorie; marque?: string }
+  | { kind: 'duel' }
   | { kind: 'classe' }
   | { kind: 'aides'; etat?: string }
   | { kind: 'trajet' }
-  | { kind: 'batterie'; modele?: string }
-  | { kind: 'modeles'; categorie?: Categorie; tri?: 'price' | 'weight' | 'battery' | 'range' };
+  | { kind: 'batterie' };
 export interface FAQ { q: string; a: string }
 
 /** Writing tools passed to every page body: internal links, tables, the engine. */
@@ -45,13 +51,16 @@ export interface PageText {
   resume: (h: Helpers) => string;
   faqs: (h: Helpers) => FAQ[];
   body: (h: Helpers) => string;
+  /** Model sheet: the other versions of the bike on the maker's US site, as read. */
+  versions?: () => string;
   /** Title of the folded background text (never a vague « Full guide »). */
   fond?: string;
 }
 
 export interface PageDef {
   id: string;
-  outil: Outil;
+  /** Absent on a model sheet, a duel: their results are worked out in the page. */
+  outil?: Outil;
   /** Source keys of params-2026.json cited by the page, on top of the common ones. */
   sources?: string[];
   group: Group;
@@ -59,6 +68,8 @@ export interface PageDef {
   related: string[];
   /** Model fiche: slug in data/modeles.json (photo, specs). */
   modele?: string;
+  /** Written duel: the two slugs of data/modeles.json, in the order of the title. */
+  duel?: [string, string];
   en: PageText;
 }
 export const defineGuide = (g: PageDef): PageDef => g;

@@ -7,13 +7,13 @@ const L = () => parCategorie('cargo');
 export default defineGuide({
   id: 'electric-cargo-bike', group: 'velos', order: 6,
   related: ['e-bike-rebates', 'e-bike-vs-car-cost', 'electric-bike-for-adults', 'e-bike-helmet-age-laws'],
-  outil: { kind: 'modeles', categorie: 'cargo' },
+  outil: { kind: 'grille', categorie: 'cargo' },
   en: {
     slug: 'electric-cargo-bike', nav: 'Cargo e-bikes', card: 'Longtails and compact haulers, passengers, and the cargo rebates',
     title: 'Electric Cargo Bike 2026: Models, Passengers, US Rebates',
     description: 'Electric cargo bikes in 2026: longtail and compact models on maker figures, passenger and helmet rules for children, and the extra rebate some programs pay.',
     h1: 'Electric cargo bikes: carrying kids and groceries, and what the law says',
-    intro: () => `Electric cargo bikes carry children or a week of groceries; prices on this site run from ${usd0(Math.min(...L().map((m) => m.priceUsd!)))} to ${usd0(Math.max(...L().map((m) => m.priceUsd!)))}. Set your budget and state to compare them.`,
+    intro: () => `Electric cargo bikes carry children or a week of groceries; prices on this site run from ${usd0(Math.min(...L().map((m) => m.priceUsd!)))} to ${usd0(Math.max(...L().map((m) => m.priceUsd!)))}. Sort them by price, weight or battery.`,
     resume: (h) => `A cargo e-bike is built around a load: a long rear rack that takes child seats (a longtail), a short frame with big racks front and back (a compact), or a box in front. The ${L().length} cargo bikes on this site are ${L().map((m) => `the ${nomModele(m)} (${usd0(m.priceUsd)})`).join(', ')}. Legally they are e-bikes like any other, with a class set by the motor and the speed where help stops. What changes for families are passengers and helmets: helmet laws usually cover passengers as well as riders, California and Florida write it out for young passengers, and Illinois will bar riders under 18 from carrying passengers outside close family from January 2027. Several rebate programs pay more for a cargo bike: Colorado’s income-qualified voucher adds ${usd0(aide('co-ceo-rebate').amountCargoExtra)}, Portland’s ${usd0(aide('or-portland').amountCargoExtra)}. Figures read on ${h.date(h.P.retrieved_at)}.`,
     faqs: () => [
       { q: 'Can I carry my child on an electric cargo bike?', a: 'Yes, on a bike built for passengers, with the seats or rails its maker approves. State helmet laws generally apply to passengers too: California requires a helmet for class 3 passengers of every age, Florida for riders and passengers under 16. Colorado and Texas let riders under their class 3 age travel on a class 3 only as passengers; check your state in the checker.' },

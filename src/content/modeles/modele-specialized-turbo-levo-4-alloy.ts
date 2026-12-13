@@ -10,7 +10,6 @@ const charge = (h: { P: { electricite: { centsKwh: number } } }) => `${(coutChar
 export default defineGuide({
   id: 'modele-specialized-turbo-levo-4-alloy', group: 'modele', order: 34, modele: 'specialized-turbo-levo-4-alloy',
   related: ['e-bike-classes', 'class-3-e-bike', 'e-bike-battery', 'e-bike-models-compared'],
-  outil: { kind: 'regles', modele: 'specialized-turbo-levo-4-alloy' },
   en: {
     slug: 'specialized-turbo-levo-4', nav: 'Specialized Levo 4', card: 'An electric mountain bike with no class on its page: which trails take which class',
     title: 'Specialized Turbo Levo 4 Alloy 2026: Specs and Trail Rules',

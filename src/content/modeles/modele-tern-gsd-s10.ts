@@ -11,7 +11,6 @@ const portland = () => aide('or-portland');
 export default defineGuide({
   id: 'modele-tern-gsd-s10', group: 'modele', order: 35, modele: 'tern-gsd-s10',
   related: ['e-bike-rebates', 'e-bike-helmet-age-laws', 'modele-tern-quick-haul-d8', 'modele-rad-radrunner-plus'],
-  outil: { kind: 'regles', modele: 'tern-gsd-s10' },
   en: {
     slug: 'tern-gsd-s10', nav: 'Tern GSD S10', card: 'A longtail for children and cargo, priced above some rebate caps: what that means',
     title: 'Tern GSD S10 2026: Cargo Specs, Child Passengers, Rebates',

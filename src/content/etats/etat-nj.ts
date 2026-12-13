@@ -6,13 +6,13 @@ const E = () => etat('NJ')!;
 export default defineGuide({
   id: 'etat-nj', group: 'etat', order: 20,
   related: ['do-you-need-a-license-for-an-e-bike', 'e-bike-classes', 'e-bike-helmet-age-laws', 'home'],
-  outil: { kind: 'regles', etat: 'NJ' },
+  outil: { kind: 'reponse-etat', etat: 'NJ' },
   en: {
     slug: 'e-bike-laws-new-jersey', nav: 'New Jersey', card: 'Registration and a license for every e-bike since 2026, age 15',
     title: 'E-Bike Laws New Jersey 2026: Registration, License, Age 15',
     description: 'E-bike laws in New Jersey for 2026: every e-bike registered with the MVC, a license and a minimum age of 15 under P.L.2025 c.285, and its own e-bike categories.',
     h1: 'New Jersey e-bike laws: registration, a license and the age of 15',
-    intro: () => `New Jersey e-bike laws changed on January 19, 2026: every e-bike is registered and every rider needs a license and must be ${E().minAgeAny}. Enter an age to see what applies.`,
+    intro: () => `New Jersey e-bike laws changed on January 19, 2026: every e-bike is registered and every rider needs a license and must be ${E().minAgeAny}. See below who may still ride.`,
     resume: (h) => `New Jersey does not use the three-class system. Under N.J.S.A. 39:1-1, a low-speed electric bicycle is a pedal-assist bike whose help stops at ${E().class1Mph} mph. Throttle bikes and pedal-assist bikes running from 21 to 28 mph are motorized bicycles, under the moped rules, and a bike over 750 watts that can pass 28 mph is an electric motorized bicycle, treated as a motorcycle. P.L.2025, c.285, approved on January 19, 2026 and effective at once, changed the rest. Every e-bike, low-speed ones included, must be registered with the Motor Vehicle Commission, and the rider must be at least ${E().minAgeAny} and hold an e-bike or moped license, open from 15, or a driver’s license, which the MVC requires from 17. The MVC allowed a grace period until July 2026. Insurance applies to motorized bicycles only. Sidewalk riding is prohibited, and the MVC requires a helmet on motorized e-bikes at any age. Read on ${h.date(E().sources[0].readOn)}.`,
     faqs: () => [
       { q: 'Do you need to register an e-bike in New Jersey?', a: 'Yes, since P.L.2025, c.285 was approved on January 19, 2026. Every e-bike, including a low-speed pedal-assist bike, must be registered with the Motor Vehicle Commission. The MVC gave owners a six-month grace period, until July 2026, and waived its fees for one year, so every bike on the road now needs its registration.' },

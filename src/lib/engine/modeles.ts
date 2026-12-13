@@ -20,6 +20,14 @@ export const modele = (slug: string) => MODELES.find((m) => m.slug === slug);
 export const nomModele = (m: Modele) => `${m.brand} ${m.model}`;
 export const parCategorie = (c?: Categorie) => (c ? MODELES.filter((m) => m.category.includes(c)) : MODELES);
 
+/**
+ * Brands with the largest US search volume (Google Keyword Planner, United States, read 2026-12-12: 10,000 to 100,000
+ * searches a month each). No volume per model is published in that reading: the order is by brand, then by price.
+ */
+export const MARQUES_CHERCHEES = ['Trek', 'Specialized', 'Rad', 'Aventon', 'Lectric', 'Super73'];
+const rangMarque = (m: Modele) => (MARQUES_CHERCHEES.includes(m.brand) ? 0 : 1);
+export const PAR_RECHERCHE: Modele[] = MODELES.slice().sort((a, b) => rangMarque(a) - rangMarque(b));
+
 /** The bike as the class engine sees it; a null figure falls back to the federal ceiling, and the page says so. */
 export const commeVelo = (m: Modele) => ({ assistMph: m.topAssistMph ?? PLAFONDS.mph12, throttle: !!m.throttle, throttleMph: m.throttle ? PLAFONDS.mph12 : 0, watts: m.motorW ?? PLAFONDS.watts });
 /**

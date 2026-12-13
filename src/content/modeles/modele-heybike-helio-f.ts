@@ -11,7 +11,6 @@ const vt = () => aide('vt-bed');
 export default defineGuide({
   id: 'modele-heybike-helio-f', group: 'modele', order: 37, modele: 'heybike-helio-f',
   related: ['class-2-e-bike', 'cheap-electric-bike', 'modele-tenways-cgo600-pro', 'e-bike-models-compared'],
-  outil: { kind: 'regles', modele: 'heybike-helio-f' },
   en: {
     slug: 'heybike-helio-f', nav: 'Heybike Helio F', card: 'A 40 lb folding bike with a throttle and two top speeds on one page',
     title: 'Heybike Helio F 2026: Folding E-Bike Specs and Class Rules',

@@ -151,3 +151,62 @@ summary::-webkit-details-marker { display: none; }
 .bouton-marine { background: #0A3161; color: #fff; }
 .bouton-marine:hover { background: #061f3f; }
 .section-teinte { background: #EEF2F8; }
+
+/* Catalogue (redesign of 2026-12-13): photo cards, tiles, duels, tools. Same organization as the publisher's car guide,
+   this site's own navy and red. On phones: photo at the left of a compact card, four cards per home section. */
+.pick { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23334155' stroke-width='1.8'%3E%3Cpath d='M5 7.5l5 5 5-5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .75rem center / 1.1rem; padding: .7rem 2.5rem .7rem .85rem; border: 1px solid var(--color-navy-400); border-radius: .5rem; color: var(--color-navy-900); font-size: 1rem; width: 100%; }
+@layer components {
+  .bike-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; align-items: start; }
+  .duel-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .need-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+  .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .bike-card { position: relative; display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--color-navy-300); border-top: 4px solid #0A3161; border-radius: 8px; background: #fff; color: var(--color-navy-900); text-decoration: none; }
+  a.bike-card:hover, .bike-card:has(> .bike-lien:hover) { border-color: var(--color-accent-500); box-shadow: 0 4px 14px rgb(10 49 97 / .16); }
+  .bike-lien { display: block; color: inherit; text-decoration: none; }
+  .bike-photo { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: var(--color-navy-100); }
+  .bike-body { display: block; padding: 12px 14px 14px; }
+  .bike-brand { display: block; font-size: .78rem; font-weight: 600; color: var(--color-navy-600); }
+  .bike-name { display: block; font-family: var(--font-serif); font-weight: 700; font-size: 1.2rem; line-height: 1.2; margin: 0 0 10px; }
+  .bike-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 8px; }
+  .bike-fact b { display: block; font-size: 1rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .bike-fact small { display: block; font-size: .72rem; color: var(--color-navy-600); white-space: nowrap; }
+  .duel-photos { display: grid; grid-template-columns: 1fr 1fr; gap: 3px; background: #0A3161; }
+  .duel-photos img { display: block; width: 100%; height: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--color-navy-100); }
+  .need { display: block; border-radius: 8px; overflow: hidden; border: 1px solid var(--color-navy-300); background: #fff; color: var(--color-navy-900); text-decoration: none; }
+  .need:hover { border-color: var(--color-accent-500); }
+  .need img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; }
+  .need strong { display: block; padding: 10px 14px 0; } .need small { display: block; padding: 0 14px 12px; font-size: .82rem; color: var(--color-navy-700); }
+  .row-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 18px; margin-bottom: 14px; }
+  .row-head > a { font-weight: 600; color: var(--color-accent-700); text-decoration: underline; text-underline-offset: 3px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pills a { display: inline-flex; align-items: center; min-height: 44px; padding: 6px 16px; border: 1px solid #0A3161; border-radius: 6px; background: #fff; color: #0A3161; font-weight: 600; font-size: .92rem; text-decoration: none; }
+  .pills a:hover { background: #0A3161; color: #fff; }
+  .face { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 18px; align-items: start; }
+  .face figure { margin: 0; text-align: center; }
+  .face img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; background: var(--color-navy-100); }
+  .face-vs { align-self: center; display: grid; place-items: center; width: 48px; height: 48px; margin-top: -70px; border-radius: 50%; background: var(--color-accent-500); color: #fff; font-weight: 700; }
+  .face-name { display: block; margin-top: 10px; font-family: var(--font-serif); font-weight: 700; font-size: 1.25rem; color: var(--color-navy-900); }
+  a.face-name { color: var(--color-accent-700); text-decoration: underline; }
+  .more-cards { display: none; }
+  .bike-card[hidden] { display: none; }
+  @media (max-width: 1100px) { .bike-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 900px) { .bike-grid, .duel-grid, .need-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .tool-grid { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) {
+    .bike-grid, .duel-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .bike-grid > .bike-card, .duel-grid > .bike-card { display: block; border-top-width: 1px; border-left: 4px solid #0A3161; }
+    .bike-lien, .duel-grid > .bike-card { display: grid; grid-template-columns: 34% minmax(0, 1fr); }
+    .bike-photo { height: 100%; min-height: 118px; aspect-ratio: auto; }
+    .duel-grid .duel-photos { grid-template-columns: minmax(0, 1fr); grid-template-rows: 1fr 1fr; }
+    .duel-grid .duel-photos img { aspect-ratio: 3 / 2; }
+    .bike-body { padding: 8px 12px 10px; }
+    .bike-name { font-size: 1.08rem; margin-bottom: 6px; }
+    .bike-fact b { font-size: .92rem; }
+    .need-grid { gap: 10px; }
+    .short > :nth-child(n+5) { display: none !important; }
+    .short ~ .more-cards { display: block; width: 100%; min-height: 44px; margin-top: 12px; border: 1px solid #0A3161; border-radius: 6px; background: #fff; color: #0A3161; font-weight: 600; }
+    .face { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; }
+    .face-vs { display: none; }
+    .face-name { font-size: 1.02rem; }
+  }
+}

@@ -8,7 +8,7 @@ const autresW = () => ETATS.filter((e) => e.maxWatts !== null && e.maxWatts !== 
 const etiquette = () => nb((e) => e.labelRequired === true);
 
 export default defineGuide({
-  id: 'e-bike-classes', group: 'lois', order: 1,
+  id: 'e-bike-classes', group: 'outils', order: 4,
   related: ['class-3-e-bike', 'class-2-e-bike', 'home', 'e-bike-models-compared'],
   outil: { kind: 'classe' },
   en: {

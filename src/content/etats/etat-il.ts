@@ -6,13 +6,13 @@ const E = () => etat('IL')!;
 export default defineGuide({
   id: 'etat-il', group: 'etat', order: 15,
   related: ['e-bike-helmet-age-laws', 'class-3-e-bike', 'e-bike-classes', 'home'],
-  outil: { kind: 'regles', etat: 'IL' },
+  outil: { kind: 'reponse-etat', etat: 'IL' },
   en: {
     slug: 'e-bike-laws-illinois', nav: 'Illinois', card: 'Class 3 at 16, no sidewalks, a new age of 15 from 2027',
     title: 'E-Bike Laws Illinois 2026: Age 15 From 2027, Sidewalks',
     description: 'E-bike laws in Illinois for 2026: class 3 from 16, age 15 for class 1 and 2 from January 1, 2027, no sidewalk riding, no license and the new passenger rule.',
     h1: 'Illinois e-bike laws: class 3 at 16, the 2027 age rule and sidewalks',
-    intro: () => `Illinois e-bike laws keep class 3 for riders ${E().class3MinAge} and over and ban sidewalk riding; a minimum age for class 1 and 2 arrives on January 1, 2027. Check an age below.`,
+    intro: () => `Illinois e-bike laws keep class 3 for riders ${E().class3MinAge} and over and ban sidewalk riding; a minimum age for class 1 and 2 arrives on January 1, 2027. The table shows today’s rule at three ages.`,
     resume: (h) => `Illinois calls the e-bike a low-speed electric bicycle and defines it in 625 ILCS 5/1-140.10: three classes, a motor of less than ${E().maxWatts} watts, help cut at ${E().class1Mph} mph for class 1 and 2 and ${E().class3Mph} mph for class 3, which needs a speedometer in miles per hour. Because these bikes fall outside the definition of motor vehicle (1-146) and are neither mopeds nor motor driven cycles, no license, registration or insurance applies. A rider must be ${E().class3MinAge} to operate a class 3. For class 1 and 2 there is no minimum age today, but Public Act 104-0854 will set one at 15 from January 1, 2027. The same act will limit passengers carried by riders under 18 and recast faster bikes as motor driven cycles. Sidewalk riding is banned statewide; bike paths stay open unless the body in charge closes them. We found no statewide helmet rule. Read on ${h.date(E().sources[0].readOn)}.`,
     faqs: () => [
       { q: 'What is the minimum age to ride an e-bike in Illinois?', a: `On a class 3, ${E().class3MinAge}, and that does not change. On a class 1 or class 2 there is no state minimum through December 31, 2026. From January 1, 2027, Public Act 104-0854 will require riders of those classes to be at least 15, so a 14-year-old riding legally in December 2026 will have to stop in January.` },

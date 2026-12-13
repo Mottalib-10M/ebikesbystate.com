@@ -7,7 +7,6 @@ const M = () => modele('jansno-x70')!;
 export default defineGuide({
   id: 'modele-jansno-x70', group: 'modele', order: 38, modele: 'jansno-x70',
   related: ['class-2-e-bike', 'do-you-need-a-license-for-an-e-bike', 'modele-rad-radrunner-plus', 'cheap-electric-bike'],
-  outil: { kind: 'regles', modele: 'jansno-x70' },
   en: {
     slug: 'jansno-x70', nav: 'Jansno X70', card: 'Labeled class 2, advertised at 28 and 35 mph: where a moped-style bike stops being an e-bike',
     title: 'Jansno X70 2026: Moped-Style E-Bike Specs and State Rules',

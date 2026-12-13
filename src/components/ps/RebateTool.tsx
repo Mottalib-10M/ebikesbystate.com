@@ -11,6 +11,7 @@ import { ETATS, etat as fiche } from '../../lib/engine/regles';
 import { aidesPour, lieuAide, STATUT } from '../../lib/engine/aides';
 import { P } from '../../lib/engine/params';
 import { CLE_ETAT } from './RulesTool';
+import { readParams } from '../../lib/url-state';
 
 interface Props { id: string; lang?: 'en'; etat?: string }
 const EX = P.exemple.valeurs;
@@ -35,7 +36,8 @@ export default function RebateTool({ id, etat: etatPage }: Props) {
   const [cargo, setCargo] = useState<string>('no');
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const toucher = (k: string) => setTouched((t) => (t[k] ? t : { ...t, [k]: true }));
-  useEffect(() => { if (etatPage) return; let mem: string | null = null; try { mem = localStorage.getItem(CLE_ETAT); } catch { /* storage blocked */ } if (mem && fiche(mem)) setEtat(mem); }, []);
+  // State and price carried by a link from the home page or a bike sheet (?state=CO&price=1699).
+  useEffect(() => { if (etatPage) return; const u = readParams(window.location.search); const px = Number(u.get('price')); if (px > 0 && px <= 20000) setPrix(px); const st = u.get('state'); if (st && fiche(st)) { setEtat(st); return; } let mem: string | null = null; try { mem = localStorage.getItem(CLE_ETAT); } catch { /* storage blocked */ } if (mem && fiche(mem)) setEtat(mem); }, []);
   const choisir = (x: string) => { toucher('state'); setEtat(x); try { if (x) localStorage.setItem(CLE_ETAT, x); } catch { /* storage blocked */ } };
   const e = etat ? fiche(etat) : undefined;
   const form = (

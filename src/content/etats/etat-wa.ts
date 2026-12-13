@@ -8,13 +8,13 @@ const wsdot = () => aide('wa-wsdot');
 export default defineGuide({
   id: 'etat-wa', group: 'etat', order: 12,
   related: ['e-bike-rebates', 'class-3-e-bike', 'do-you-need-a-license-for-an-e-bike', 'home'],
-  outil: { kind: 'regles', etat: 'WA' },
+  outil: { kind: 'reponse-etat', etat: 'WA' },
   en: {
     slug: 'e-bike-laws-washington', nav: 'Washington', card: 'Class 3 at 16, shared-use paths, the 2026 definition and the WSDOT rebate',
     title: 'E-Bike Laws Washington 2026: Class 3 Age, Paths, Rebate',
     description: 'E-bike laws in Washington for 2026: class 3 from 16, kept off shared-use paths and sidewalks, the 2026 definition change and the WSDOT rebate up to $1,200.',
     h1: 'Washington e-bike laws: class 3 age, shared-use paths and the 2026 definition',
-    intro: () => `Washington e-bike laws let anyone ride a class 1 or 2 without a license and hold class 3 for riders ${E().class3MinAge} and up. Set the age and class to see what applies.`,
+    intro: () => `Washington e-bike laws let anyone ride a class 1 or 2 without a license and hold class 3 for riders ${E().class3MinAge} and up. The table gives the answer at three ages.`,
     resume: (h) => `Washington defines the electric-assisted bicycle in RCW 46.04.169: three classes, a motor of no more than ${E().maxWatts} watts, help cut at ${E().class1Mph} mph for class 1 and 2 and at ${E().class3Mph} mph for class 3, which must carry a speedometer. No driver’s license is needed, but RCW 46.20.500 bars anyone under ${E().class3MinAge} from operating a class 3. Title 46 treats an e-bike like a bicycle (RCW 46.37.690), which is why there is no registration or insurance; we found no separate sentence spelling out that exemption. The state sets no helmet rule for e-bikes in the sections we read, although some cities have their own. Where you may ride depends on the class: shared-use paths are open to class 1 and 2, closed to class 3 unless a local jurisdiction allows it, and class 3 stays off sidewalks in most cases. In 2026 the legislature tightened the definition against bikes that can be unlocked. Washington also runs a statewide rebate. Read on ${h.date(E().sources[0].readOn)}.`,
     faqs: () => [
       { q: 'How old do you need to be for a class 3 e-bike in Washington?', a: `${E().class3MinAge}. RCW 46.20.500(3) says a person under that age may not operate a class 3 electric-assisted bicycle. Class 1 and class 2 bikes carry no state minimum age in the sections we read, and no driver’s license is required for any of the three classes.` },
