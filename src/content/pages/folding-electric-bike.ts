@@ -37,6 +37,6 @@ ${tableModeles(h, 'folding', 'Maker figures, read on the product page.')}
 <p>Ask also how the folded bike stays closed. A magnet or a strap holds it on a flat floor and lets go on a staircase. A frame that locks onto itself can be picked up by the saddle or rolled on its own wheels. If you can, fold the bike ten times in the shop: the difference between ten seconds and a minute decides whether you will still fold it in three months.</p>
 <h2>Trains, buses, elevators and planes</h2>
 <p>Transit agencies write their own rules. Many accept a folded bike at any hour where a full-size one is banned at peak times; some exclude batteries above a given size or ask for a UL mark. Building managers may have their own policy on charging. Airlines refuse batteries of this size in the cabin and usually in the hold, so a folding e-bike travels by car, bus or train. State law has no say in any of this: look up the operator’s page and keep a copy on your phone.</p>
-<p>If your trip mixes a train and a ride at each end, test the whole sequence once on a day off, with your bag, before you count on it for work.</p>`,
+<p>If your trip mixes a train and a ride at each end, test the whole sequence once on a day off, with your bag, before you count on it for work, and time the fold with gloves on.</p>`,
   },
 });
