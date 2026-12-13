@@ -6,6 +6,7 @@ const A = () => modele('tern-quick-haul-d8')!, B = () => modele('specialized-hau
 
 export default defineGuide({
   id: 'duel-tern-quick-haul-d8-vs-specialized-haul-st', group: 'duel', order: 62, duel: ['tern-quick-haul-d8', 'specialized-haul-st'],
+  pourQui: ['Flat neighborhoods and shared paths, with a bike one person can lift over a curb and a Bosch system that independent shops know.', 'Heavy shopping on roads with traffic: 772 Wh, 419 lb with the rider, and no need to carry it anywhere.'],
   related: ['modele-tern-quick-haul-d8', 'modele-specialized-haul-st', 'electric-cargo-bike', 'class-3-e-bike'],
   en: {
     slug: 'tern-quick-haul-d8-vs-specialized-haul-st', nav: 'Tern Quick Haul vs Globe Haul ST', card: 'Short cargo bikes: the light one with a mid-drive, or the fast one with the big battery',

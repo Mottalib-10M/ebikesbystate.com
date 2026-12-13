@@ -80,7 +80,7 @@ const liens = Object.fromEntries((duel ?? []).map((b) => [b.slug, hrefModele(b.s
         <h2 class="mb-3 mt-8 text-2xl font-bold text-navy-900">{nomDuel}: the verdict</h2>
         <Verdict a={duel[0]} b={duel[1]} />
         <h2 class="mb-3 mt-8 text-2xl font-bold text-navy-900">For whom</h2>
-        <PourQui a={duel[0]} b={duel[1]} />
+        <PourQui a={duel[0]} b={duel[1]} textes={page.pourQui} />
         <Suites a={duel[0]} b={duel[1]} aides={route('e-bike-rebates', lang)} loi={route('e-bike-law-checker', lang)} />
         <h2 class="mb-3 mt-8 text-2xl font-bold text-navy-900">Every published figure, side by side</h2>
         <Tableau a={duel[0]} b={duel[1]} />

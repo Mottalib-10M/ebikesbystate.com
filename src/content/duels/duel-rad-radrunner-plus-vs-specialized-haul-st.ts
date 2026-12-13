@@ -6,6 +6,7 @@ const A = () => modele('rad-radrunner-plus')!, B = () => modele('specialized-hau
 
 export default defineGuide({
   id: 'duel-rad-radrunner-plus-vs-specialized-haul-st', group: 'duel', order: 64, duel: ['rad-radrunner-plus', 'specialized-haul-st'],
+  pourQui: ['Stop-and-go streets and greenways: press the throttle at the light, stay at 20 mph, and the passenger seat is already in the price.', 'A delivery rider or a parent on faster roads who pedals, wants help to 28 mph and 69 lb more load, and has a Specialized dealer nearby.'],
   related: ['modele-rad-radrunner-plus', 'modele-specialized-haul-st', 'e-bike-classes', 'cheap-electric-bike'],
   en: {
     slug: 'rad-radrunner-plus-vs-specialized-haul-st', nav: 'Rad RadRunner Plus vs Globe Haul ST', card: 'Utility bikes of the same weight: throttle and seat, or speed and load',

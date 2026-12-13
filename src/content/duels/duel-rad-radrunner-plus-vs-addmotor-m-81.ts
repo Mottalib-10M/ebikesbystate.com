@@ -7,6 +7,7 @@ const A = () => modele('rad-radrunner-plus')!, B = () => modele('addmotor-m-81')
 
 export default defineGuide({
   id: 'duel-rad-radrunner-plus-vs-addmotor-m-81', group: 'duel', order: 63, duel: ['rad-radrunner-plus', 'addmotor-m-81'],
+  pourQui: ['A renter who runs errands, gives a friend a lift on the passenger seat and wants every limit in writing: class 2, 75 lb, 120 lb on the rack.', 'A buyer who hauls bulky loads on a long rear rack, has a garage, and will get the weight and the class from the seller before paying.'],
   related: ['modele-rad-radrunner-plus', 'cheap-electric-bike', 'class-2-e-bike', 'electric-cargo-bike'],
   en: {
     slug: 'rad-radrunner-plus-vs-addmotor-m-81', nav: 'Rad RadRunner Plus vs Addmotor M-81', card: 'Two budget haulers with 750 W hub motors: what one of the two pages leaves out',

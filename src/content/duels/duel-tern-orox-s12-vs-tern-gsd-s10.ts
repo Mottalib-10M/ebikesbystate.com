@@ -6,6 +6,7 @@ const A = () => modele('tern-orox-s12')!, B = () => modele('tern-gsd-s10')!;
 
 export default defineGuide({
   id: 'duel-tern-orox-s12-vs-tern-gsd-s10', group: 'duel', order: 67, duel: ['tern-orox-s12', 'tern-gsd-s10'],
+  pourQui: ['A dirt driveway, a snowy winter or a weekend with camping gear: four-inch tires where the pavement ends.', 'Paved school runs, where 20-inch wheels keep the children low and the bike still fits an ordinary rack.'],
   related: ['modele-tern-gsd-s10', 'marque-tern', 'fat-tire-electric-bike', 'electric-cargo-bike'],
   en: {
     slug: 'tern-orox-s12-vs-tern-gsd-s10', nav: 'Tern Orox S12 vs GSD S10', card: 'Same gross limit, different ground: four-inch tires for trails or 20-inch wheels for town',

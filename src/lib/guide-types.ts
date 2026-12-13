@@ -71,6 +71,8 @@ export interface PageDef {
   modele?: string;
   /** Written duel: the two slugs of data/modeles.json, in the order of the title. */
   duel?: [string, string];
+  /** « For whom » of a written duel: one hand-written sentence per bike, never shared with another duel. */
+  pourQui?: [string, string];
   en: PageText;
 }
 export const defineGuide = (g: PageDef): PageDef => g;

@@ -22,7 +22,25 @@ export interface Etat {
   autreRegime?: string | null;
   /** What the license line says when the state text gives more than yes or no (New Jersey). */
   licenseNote?: string | null;
+  /** What was searched for age, helmet, license and insurance: a missing rule is « not found in … », never « none ». */
+  lu: string;
+  /** Minimum age on a class 2 when it differs from the general one (Maine). */
+  class2MinAge?: number;
+  /** Under `moinsDe`, these classes are open only with an adult (Virginia, Hawaii, Utah); `qui` as the statute writes it. */
+  surveillance?: Array<{ classes: Classe[]; moinsDe: number; qui: string; cite: string }>;
+  /** Helmet required on a class 3 under this age only. */
+  helmetClass3Under?: number;
+  /** Helmet required at any age on every class (Connecticut). */
+  helmetTous?: boolean;
+  /** What to add to the helmet line: local option, general law whose text we could not open. */
+  casqueNote?: string;
+  /** No exemption sentence: the papers follow from the e-bike not being a motor vehicle. */
+  papiersDeduits?: boolean;
 }
+/** Age from which a class may be ridden alone, when the state sets one. */
+export const ageSeul = (e: Etat, c: Classe): number | null => { const v = [c === 3 ? e.class3MinAge : c === 2 ? e.class2MinAge : null, e.minAgeAny].filter((x): x is number => typeof x === 'number'); return v.length ? Math.max(...v) : null; };
+/** The adult-supervision rule that opens a class to this rider, if any. */
+export const sousAdulte = (e: Etat, c: Classe, age: number) => (e.minAgeAny !== null && age < e.minAgeAny ? undefined : e.surveillance?.find((s) => s.classes.includes(c) && age < s.moinsDe));
 
 export const ETATS: Etat[] = (RAW as unknown as Etat[]).slice().sort((a, b) => a.name.localeCompare(b.name));
 export const CODES = ETATS.map((e) => e.code);
@@ -71,12 +89,16 @@ const oui = (b: boolean | null, si: string, non: string, inconnu = 'not settled 
 
 /** Helmet rule for one rider on one class in one state. A helmet age the official text did not settle is never read as « none ». */
 export function casque(e: Etat, classe: Classe, age: number): { requis: boolean | null; texte: string } {
+  if (e.helmetTous) return { requis: true, texte: `Required in ${e.name} at any age, on every class.` };
   if (classe === 3 && e.helmetClass3All) return { requis: true, texte: `Required on a class 3 at any age in ${e.name}.` };
   if (e.helmetUnderAge !== null && age < e.helmetUnderAge) return { requis: true, texte: `Required in ${e.name} for riders under ${e.helmetUnderAge}.` };
+  if (classe === 3 && e.helmetClass3Under && age < e.helmetClass3Under) return { requis: true, texte: `Required on a class 3 in ${e.name} for riders under ${e.helmetClass3Under}.${e.casqueNote ? ` ${e.casqueNote}` : ''}` };
   const ageIncertain = e.helmetUnderAge === null && e.unverified.includes('helmetUnderAge');
   const c3Incertain = classe === 3 && e.helmetClass3All === null;
-  if (ageIncertain || c3Incertain) return { requis: null, texte: `No ${e.name} helmet rule${c3Incertain && !ageIncertain ? ' for class 3' : ''} found in its e-bike law${classe !== 3 && e.helmetClass3All ? ` for a class ${classe} (one is required on a class 3 at any age)` : ''}. A city or park can require one, and at e-bike speeds a helmet is wise.` };
-  return { requis: false, texte: `Not required by ${e.name} law at ${age}${classe === 3 ? ' on a class 3' : ''}; a city can still require one.` };
+  const note = e.casqueNote ? ` ${e.casqueNote}` : ' A city or park can require one, and at e-bike speeds a helmet is wise.';
+  if (ageIncertain || c3Incertain) return { requis: null, texte: `No helmet rule for a class ${classe} at ${age} found in ${e.lu}.${note}` };
+  const seuils = [e.helmetUnderAge !== null ? `under ${e.helmetUnderAge}` : '', e.helmetClass3Under ? `under ${e.helmetClass3Under} on a class 3` : '', classe !== 3 && e.helmetClass3All ? 'at any age on a class 3' : ''].filter(Boolean).join(', and ');
+  return { requis: false, texte: seuils ? `Not required for you: ${e.name} asks for one ${seuils}.${note}` : `No helmet rule found in ${e.lu}.${note}` };
 }
 
 /** Where a class may ride: road, bike path, sidewalk. */
@@ -126,39 +148,50 @@ export function verdict(e: Etat, classe: Classe, age: number): Verdict {
     avertissements.push(e.autreRegime ?? `${e.name} does not use the three e-bike classes; read the state rule below before you ride.`);
   }
   if (e.minAgeAny !== null && age < e.minAgeAny) { ton = 'defavorable'; reponse = `No: ${e.minAgeAny} or older in ${e.name}`; }
-  else if (classe === 3 && e.class3MinAge !== null && age < e.class3MinAge) { ton = 'defavorable'; reponse = `No: class 3 is ${e.class3MinAge}+ in ${e.name}`; }
+  const adulte = sousAdulte(e, classe, age), seul = ageSeul(e, classe);
+  if (ton !== 'defavorable' && adulte) { ton = 'attention'; reponse = 'Only with an adult supervising'; avertissements.push(`Under ${adulte.moinsDe}, ${e.name} allows a class ${classe} only ${adulte.qui}.`); }
+  else if (ton !== 'defavorable' && classe !== 1 && seul !== null && age < seul) { ton = 'defavorable'; reponse = `No: class ${classe} is ${seul}+ in ${e.name}`; }
   // Never a bare « Yes » on a rule the state text did not settle (coordinator, 2026-12-12): the answer says so.
   let neutre = false;
-  const flou = (champ: 'minAgeAny' | 'class3MinAge') => e[champ] === null && (e.threeClass === null || e.unverified.includes(champ));
   const c = casque(e, classe, age);
-  if (ton !== 'defavorable' && e.threeClass !== null && (flou('minAgeAny') || (classe === 3 && flou('class3MinAge')))) {
+  // No age found: an adult is not stopped by it; a minor is told so, never « yes ».
+  if (ton !== 'defavorable' && !adulte && e.threeClass !== null && seul === null && (age < 18 || e.unverified.includes('minAgeAny') || (classe === 3 && e.unverified.includes('class3MinAge')))) {
     ton = 'attention';
     if (age >= 18) { neutre = true; reponse = `Nothing in ${e.name}’s e-bike law stops a rider aged ${age}`; }
-    else reponse = classe === 3 && flou('class3MinAge') ? `No ${e.name} age rule found for class 3: check local rules` : `No ${e.name} age rule found: check local rules`;
-  } else if (c.requis && ton === 'favorable') { ton = 'attention'; reponse = `Yes, with a helmet`; }
+    else reponse = `No ${e.name} age rule found for class ${classe}: check local rules`;
+  } else if (c.requis && ton === 'favorable') { ton = 'attention'; reponse = 'Yes, with a helmet'; }
   else if (c.requis === null && ton === 'favorable') { ton = 'attention'; reponse = 'Allowed; no state helmet rule found'; }
   lignes.push(['Helmet', c.texte]);
   lignes.push(['Where you can ride', chemins(e, classe)]);
   lignes.push(['Sidewalks', e.sidewalks ? enClair(e.sidewalks) : `${e.name}’s e-bike law does not say: many cities set their own sidewalk rule, so check yours.`]);
-  lignes.push(['Driver’s license', e.licenseRequired && e.licenseNote ? e.licenseNote : oui(e.licenseRequired, 'Required', 'Not required')]);
-  lignes.push(['Registration and plate', oui(e.registrationRequired, 'Required', 'Not required')]);
-  lignes.push(['Insurance', oui(e.insuranceRequired, 'Required', 'Not required')]);
+  const pas = e.papiersDeduits ? 'Not required: the law treats it as a bicycle, not a motor vehicle' : 'Not required';
+  lignes.push(['Driver’s license', e.licenseRequired && e.licenseNote ? e.licenseNote : oui(e.licenseRequired, 'Required', pas)]);
+  lignes.push(['Registration and plate', oui(e.registrationRequired, 'Required', pas)]);
+  lignes.push(['Insurance', oui(e.insuranceRequired, 'Required', pas)]);
   // What the rider must do comes first when the state asks for papers.
   lignes.sort((x, y) => Number(/^Driver|^Registration/.test(y[0]) && /^Required/.test(y[1])) - Number(/^Driver|^Registration/.test(x[0]) && /^Required/.test(x[1])));
-  if (classe === 3) lignes.push(['Minimum age, class 3', e.class3MinAge !== null ? `${e.class3MinAge}` : flou('class3MinAge') ? 'None found in the state text' : 'No state rule']);
-  lignes.push(['Minimum age, any e-bike', e.minAgeAny !== null ? `${e.minAgeAny}` : flou('minAgeAny') ? 'None found in the state text' : 'No state rule']);
+  const avec = e.surveillance?.find((x) => x.classes.includes(classe));
+  lignes.push([`Minimum age, class ${classe}`, seul === null && !avec ? `No rule found in ${e.lu}` : avec ? `${e.minAgeAny !== null ? `${e.minAgeAny}; ` : ''}under ${avec.moinsDe}, only ${avec.qui}` : `${seul}`]);
   return { ton, reponse, lignes, avertissements, neutre };
 }
 
 /** States ranked by how much of their rule the official text settles (used on the method page). */
 export const nbVerifies = (e: Etat) => 14 - e.unverified.length;
 
-/** A number field shown in a table: the value, « none set » when the text was read and sets none, « not settled » otherwise. */
-export const cellule = (e: Etat, champ: 'class3MinAge' | 'minAgeAny' | 'helmetUnderAge') => (e[champ] !== null ? String(e[champ]) : e.unverified.includes(champ) || e.threeClass === null ? 'not settled' : 'no state rule');
+/** A number field shown in a table: the value, « no rule found » in the text searched (`lu`), « not settled » when a text we could not open may set one. */
+export const cellule = (e: Etat, champ: 'class3MinAge' | 'minAgeAny' | 'helmetUnderAge'): string => {
+  if (champ === 'helmetUnderAge' && e.helmetTous) return 'every age';
+  const v = e[champ], s = e.surveillance?.find((x) => (champ === 'class3MinAge' ? x.classes.includes(3) : champ === 'minAgeAny' && !x.classes.includes(3)));
+  if (champ === 'class3MinAge' && s) return `${s.moinsDe}; younger with an adult`;
+  if (champ === 'minAgeAny' && s) return `${v ?? ''}; under ${s.moinsDe} with a parent`;
+  if (champ === 'minAgeAny' && v === null && e.class2MinAge) return `${e.class2MinAge} on a class 2${e.surveillance ? '; younger with an adult' : ''}`;
+  return v !== null ? String(v) : e.unverified.includes(champ) || e.threeClass === null ? 'not settled' : 'no rule found';
+};
 /** The helmet rule in a few words, for tables. */
 export function casqueCourt(e: Etat): string {
-  const c3 = e.helmetClass3All ? 'all ages on class 3' : '';
+  if (e.helmetTous) return 'every age, every class';
+  const c3 = e.helmetClass3All ? 'all ages on class 3' : e.helmetClass3Under ? `under ${e.helmetClass3Under} on class 3` : '';
   const age = e.helmetUnderAge !== null ? `under ${e.helmetUnderAge}` : '';
   if (c3 || age) return [c3, age && (c3 ? `${age} on any class` : `${age}, any class`)].filter(Boolean).join('; ');
-  return cellule(e, 'helmetUnderAge') === 'not settled' ? 'not settled' : 'no state rule';
+  return cellule(e, 'helmetUnderAge');
 }

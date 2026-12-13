@@ -47,6 +47,7 @@ export function Suites({ a, b, aides, loi }: { a: Modele; b: Modele; aides: stri
   const cls = "font-semibold text-accent-700 underline";
   return <p className="mt-4 rounded-lg bg-[#EEF2F8] p-4 text-base text-navy-900"><strong>Does your state or city pay part of it?</strong> See the rebate on {[a, b].filter((m) => m.priceUsd).map((m, i) => <span key={m.slug}>{i > 0 && ' or '}<a className={cls} href={`${aides}?price=${Math.round(m.priceUsd!)}`}>the {nomModele(m)}, {usdRond(m.priceUsd)}</a></span>)}. License, helmet, age: <a className={cls} href={loi}>the rule in your state</a>.</p>;
 }
-export function PourQui({ a, b }: { a: Modele; b: Modele }) {
-  return <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">{pourQui(a, b).map(([m, t]) => <li key={m.slug} className="rounded-lg bg-[#EEF2F8] p-4 text-center text-base text-navy-900"><strong className="block font-serif text-lg">{nomModele(m)}</strong>{t[0].toUpperCase() + t.slice(1)}</li>)}</ul>;
+/** `textes`: hand-written sentences of a written duel; without them, the automatic rule of « Make your own duel ». */
+export function PourQui({ a, b, textes }: { a: Modele; b: Modele; textes?: [string, string] }) {
+  return <ul className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2">{(textes ? [[a, textes[0]], [b, textes[1]]] as Array<[Modele, string]> : pourQui(a, b)).map(([m, t]) => <li key={m.slug} className="rounded-lg bg-[#EEF2F8] p-4 text-center text-base text-navy-900"><strong className="block font-serif text-lg">{nomModele(m)}</strong>{t[0].toUpperCase() + t.slice(1)}</li>)}</ul>;
 }

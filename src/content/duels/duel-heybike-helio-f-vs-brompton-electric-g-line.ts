@@ -6,6 +6,7 @@ const A = () => modele('heybike-helio-f')!, B = () => modele('brompton-electric-
 
 export default defineGuide({
   id: 'duel-heybike-helio-f-vs-brompton-electric-g-line', group: 'duel', order: 65, duel: ['heybike-helio-f', 'brompton-electric-g-line'],
+  pourQui: ['A second bike that lives in a car trunk or an RV and gets unfolded for a few rides a month, with a throttle for the lazy ones.', 'A commuter who folds twice a day on a platform, slides the bike under a desk and wants a dealer and a seven-year frame warranty behind it.'],
   related: ['modele-heybike-helio-f', 'modele-brompton-electric-g-line', 'folding-electric-bike', 'e-bike-battery'],
   en: {
     slug: 'heybike-helio-f-vs-brompton-electric-g-line', nav: 'Heybike Helio F vs Brompton G Line', card: 'Folding bikes on 20-inch wheels: nearly the same weight, more than three times the price',

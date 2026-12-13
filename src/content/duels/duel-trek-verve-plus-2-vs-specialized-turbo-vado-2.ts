@@ -6,6 +6,7 @@ const A = () => modele('trek-verve-plus-2-lowstep')!, B = () => modele('speciali
 
 export default defineGuide({
   id: 'duel-trek-verve-plus-2-vs-specialized-turbo-vado-2', group: 'duel', order: 60, duel: ['trek-verve-plus-2-lowstep', 'specialized-turbo-vado-2-5-igh'],
+  pourQui: ['Short rides along a greenway, a low frame to step through in work clothes, and a class 1 label no trail will argue with.', 'Ten miles each way on open roads, at a pace closer to the traffic, with a belt to spare you an oily chain in winter.'],
   related: ['modele-trek-verve-plus-2-lowstep', 'modele-specialized-turbo-vado-2-5-igh', 'class-3-e-bike', 'electric-bike-for-adults'],
   en: {
     slug: 'trek-verve-plus-2-vs-specialized-turbo-vado-2', nav: 'Trek Verve+ 2 vs Turbo Vado 2', card: 'The two most searched bike brands, at 20 and 28 mph: price, weight and rules',

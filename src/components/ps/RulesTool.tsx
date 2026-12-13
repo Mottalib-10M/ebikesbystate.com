@@ -113,6 +113,7 @@ export default function RulesTool({ id, classe: classePage, etat: etatPage, mode
           <summary className={REPLI}>Details and sources<Chevron /></summary>
           {e.bikePaths && <p className="mt-2 text-navy-800"><span className="font-semibold">Paths, as read: </span>{e.bikePaths}</p>}
           {e.sidewalks && <p className="mt-2 text-navy-800"><span className="font-semibold">Sidewalks, as read: </span>{e.sidewalks}</p>}
+          <p className="mt-2 text-navy-800"><span className="font-semibold">Searched for age, helmet, license and insurance rules: </span>{e.lu}.</p>
           <ul className="mt-2 list-disc space-y-1 pl-5 text-navy-800">
             {e.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="nofollow noopener noreferrer" className="underline">{s.label}</a>, read on {new Date(s.readOn + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</li>)}
           </ul>

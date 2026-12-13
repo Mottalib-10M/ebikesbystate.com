@@ -94,5 +94,11 @@
   "chiffre": "SFPUC Electrify My Ride: confirm the lottery opening of December 15",
   "source": "sfpuc.gov/electrify-my-ride",
   "relireLe": "2026-12-16"
+ },
+ {
+  "page": "/en/e-bike-laws-utah/",
+  "chiffre": "Utah Code 41-6a-1115.5, version effective May 5, 2027: ages 8 to 15 with a supervising adult or a certificate; update etats.json (surveillance, class3MinAge)",
+  "source": "le.utah.gov",
+  "relireLe": "2027-05-05"
  }
 ]

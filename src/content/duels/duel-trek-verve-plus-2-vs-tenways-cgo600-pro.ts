@@ -7,6 +7,7 @@ const A = () => modele('trek-verve-plus-2-lowstep')!, B = () => modele('tenways-
 
 export default defineGuide({
   id: 'duel-trek-verve-plus-2-vs-tenways-cgo600-pro', group: 'duel', order: 66, duel: ['trek-verve-plus-2-lowstep', 'tenways-cgo600-pro'],
+  pourQui: ['An upright ride with a child seat or panniers, a stiff hip, and a shop that assembles the bike and looks after it.', 'A third-floor apartment and a flat commute: 37 lb on the shoulder, and a local mechanic who agrees to service it.'],
   related: ['modele-trek-verve-plus-2-lowstep', 'modele-tenways-cgo600-pro', 'electric-bike-for-adults', 'e-bike-vs-car-cost'],
   en: {
     slug: 'trek-verve-plus-2-vs-tenways-cgo600-pro', nav: 'Trek Verve+ 2 vs Tenways CGO600', card: 'Comfort from a shop, or a light bike by mail: two quiet 20 mph commuters',

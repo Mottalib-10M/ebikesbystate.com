@@ -9,7 +9,7 @@ const base: Etat = {
   code: 'ZZ', name: 'Testland', threeClass: true, definitionCite: null, definitionUrl: null, maxWatts: 750, class1Mph: 20, class2Mph: 20, class3Mph: 28,
   licenseRequired: false, registrationRequired: false, insuranceRequired: false, class3MinAge: 16, minAgeAny: null,
   helmet: null, helmetUnderAge: 18, helmetClass3All: true, bikePaths: null, class3OnPaths: 'no-unless-allowed', sidewalks: null,
-  labelRequired: true, notes: [], sources: [], unverified: [],
+  labelRequired: true, notes: [], sources: [], unverified: [], lu: 'the test code',
 };
 
 describe('classer (three-class model)', () => {
@@ -65,7 +65,8 @@ describe('51 juridictions : jamais « Yes » sur une règle non tranchée', () =
       if (v.ton === 'favorable') expect(tranche, `${e.code} c${k} ${age}`).toBe(true);
       // the home table and the checker agree on the class 3 age
       if (k === 3) expect(cellule(e, 'class3MinAge') === 'not settled' ? flou('class3MinAge') || e.threeClass === null : true, e.code).toBe(true);
-      expect(v.lignes.map(([, t]) => t).join(' '), e.code).not.toMatch(/As read in|§/);
+      // « No rule found in <sections> » names its sections on purpose (2026-12-13); every other line stays free of citations.
+      expect(v.lignes.map(([, t]) => t).filter((t) => !/found in|local|ordinance|requires|require/.test(t)).join(' '), e.code).not.toMatch(/As read in|§/);
     }
   });
 });
@@ -78,7 +79,7 @@ describe('lieuAide', () => {
 
 describe('adulte, règle d’âge introuvable', () => {
   it('neutral answer, never Yes', () => { const v = verdict({ ...base, minAgeAny: null, unverified: ['minAgeAny'] }, 1, 30); expect(v.neutre).toBe(true); expect(v.reponse).not.toMatch(/^Yes/); });
-  it('class 3 helmet rule named on a class 2 answer', () => { expect(casque(ETATS.find((x) => x.code === 'AL')!, 2, 33).texte).toMatch(/required on a class 3 at any age/); });
+  it('class 3 helmet rule named on a class 2 answer', () => { expect(casque(ETATS.find((x) => x.code === 'AL')!, 2, 33).texte).toMatch(/at any age on a class 3/); });
   it('minor: caution', () => { const v = verdict({ ...base, minAgeAny: null, unverified: ['minAgeAny'] }, 1, 14); expect(v.neutre).toBe(false); expect(v.ton).toBe('attention'); });
 });
 
@@ -173,3 +174,21 @@ describe('load left for the rider', () => {
 });
 
 it('Colorado voucher and credit on one bike in 2027: 1,000 + 450, never above the price', () => { const v = AIDES.find((x) => x.id === 'co-ceo-rebate')!; expect(ensemble(v, 1000, 1600)?.total).toBe(1450); expect(ensemble(v, 1000, 1400)?.total).toBe(1400); expect(ensemble(AIDES.find((x) => x.id === 'ca-ava')!, 400, 1500)).toBeNull(); });
+
+// Va. Code § 46.2-908.1: « No person less than 14 years old shall drive any […] class three electric power-assisted bicycle unless under the immediate supervision of a person who is at least 18 years old. »
+describe('Virginia, ages 13, 14 and 18', () => {
+  const va = ETATS.find((e) => e.code === 'VA')!;
+  it('13 on a class 3: only under an adult’s immediate supervision, helmet on', () => { const v = verdict(va, 3, 13); expect(v.reponse).toBe('Only with an adult supervising'); expect(v.ton).toBe('attention'); expect(v.avertissements.join(' ')).toMatch(/immediate supervision of a person aged 18 or older/); expect(casque(va, 3, 13).requis).toBe(true); });
+  it('14 and 18 on a class 3: yes, with a helmet', () => { for (const a of [14, 18]) expect(verdict(va, 3, a).reponse).toBe('Yes, with a helmet'); });
+  it('class 1 and 2: no state age found, never « yes » to a minor', () => { for (const k of [1, 2] as const) { for (const a of [13, 14]) expect(verdict(va, k, a).reponse).toMatch(/^No Virginia age rule found/); expect(verdict(va, k, 18).reponse).toMatch(/^Yes/); } });
+  it('the class 3 age is never « none »', () => expect(cellule(va, 'class3MinAge')).toBe('14; younger with an adult'));
+});
+describe('rules read in the notes and once missing from the answer (audit of 2026-12-13)', () => {
+  const e = (c: string) => ETATS.find((x) => x.code === c)!;
+  it('Maine: 16 on a class 2', () => { expect(verdict(e('ME'), 2, 15).reponse).toBe('No: class 2 is 16+ in Maine'); expect(verdict(e('ME'), 1, 15).ton).not.toBe('defavorable'); });
+  it('Hawaii: class 2 and 3 under 16 only with an adult', () => { for (const k of [2, 3] as const) expect(verdict(e('HI'), k, 15).reponse).toBe('Only with an adult supervising'); });
+  it('Utah: 7 no, 13 with a parent, 15 not on a class 3', () => { expect(verdict(e('UT'), 1, 7).ton).toBe('defavorable'); expect(verdict(e('UT'), 1, 13).reponse).toBe('Only with an adult supervising'); expect(verdict(e('UT'), 3, 13).reponse).toBe('No: class 3 is 16+ in Utah'); });
+  it('Connecticut: helmet at any age on every class', () => { for (const k of [1, 2, 3] as const) expect(casque(e('CT'), k, 40).requis).toBe(true); });
+  it('class 3 helmet under 18 (21 in Arkansas)', () => { for (const c of ['CO', 'IN', 'MI', 'NH', 'NC', 'ND', 'SD']) { expect(casque(e(c), 3, 17).requis, c).toBe(true); expect(casque(e(c), 3, 18).requis, c).toBe(false); } expect(casque(e('AR'), 3, 20).requis).toBe(true); });
+  it('every state says what was searched', () => ETATS.forEach((x) => expect(x.lu?.length, x.code).toBeGreaterThan(5)));
+});

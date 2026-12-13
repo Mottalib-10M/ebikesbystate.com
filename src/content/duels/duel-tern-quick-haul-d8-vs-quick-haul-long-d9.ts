@@ -7,6 +7,7 @@ const reste = (m: { grossLb?: number | null; weightLb: number | null }) => (m.gr
 
 export default defineGuide({
   id: 'duel-tern-quick-haul-d8-vs-quick-haul-long-d9', group: 'duel', order: 68, duel: ['tern-quick-haul-d8', 'tern-quick-haul-long-d9'],
+  pourQui: ['One child, a shared hallway and a doorstep to clear every morning.', 'Two children, or one heavy rider with one child: the load stays inside Tern’s limit.'],
   related: ['modele-tern-quick-haul-d8', 'electric-cargo-bike', 'marque-tern', 'e-bike-rebates'],
   en: {
     slug: 'tern-quick-haul-d8-vs-quick-haul-long-d9', nav: 'Tern Quick Haul vs Quick Haul Long', card: 'One child or two: what the longer frame changes besides its length',

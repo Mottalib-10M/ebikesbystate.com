@@ -3,7 +3,7 @@ import { ETATS, verdict } from '../../lib/engine/regles';
 import { nb, noms } from '../../lib/blocs';
 
 const barre = (k: 1 | 2 | 3, age: number) => ETATS.filter((e) => verdict(e, k, age).ton === 'defavorable');
-const flous = () => ETATS.filter((e) => e.unverified.includes('minAgeAny') || e.unverified.includes('helmetUnderAge') || e.unverified.includes('class3MinAge'));
+const flous = () => ETATS.filter((e) => e.minAgeAny === null || e.class3MinAge === null || (e.helmetUnderAge === null && !e.helmetTous));
 
 export default defineGuide({
   id: 'e-bike-law-checker', group: 'outils', order: 1,
@@ -18,7 +18,7 @@ export default defineGuide({
     resume: (h) => `The checker applies the e-bike statute of one state to one rider. It reads the class on the label (class 1 and 2 stop helping at 20 mph, class 3 at 28 mph), then compares the rider’s age with the minimum age and the helmet age written in that state’s code, and lists where the class may ride. On ${h.date(h.P.retrieved_at)} a 14-year-old was barred from a class 3 in ${barre(3, 14).length} of the ${ETATS.length} jurisdictions, and from a class 1 in ${barre(1, 14).length}: ${noms(barre(1, 14).map((e) => e.code))}. The tool never turns silence into a yes. For ${flous().length} jurisdictions at least one age or helmet point could not be found in the official text, and the answer then reads “no rule found” or “check local rules” instead of a guess. Cities, counties, parks and trail managers can be stricter than the state, above all on sidewalks and natural-surface trails.`,
     faqs: () => [
       { q: 'What if my bike has no class label?', a: 'Use the class finder first: it asks whether the bike has a throttle, the speed at which the motor stops helping and the motor’s rated watts. A bike that helps past 28 mph, or whose throttle pushes past 20 mph, fits no class and is usually treated as a moped or motorcycle.' },
-      { q: 'Why does the answer sometimes say “no rule found”?', a: 'Because the statute we read does not decide the point. A missing age is not a permission: a city ordinance, a school district or a park may set one. The checker shows the source it read, so you can open it and look for a newer amendment.' },
+      { q: 'Why does the answer sometimes say “no rule found”?', a: 'Because we found none in the state law we searched, which the result names. A missing age is not a permission: a city ordinance, a school district or a park may set one. The checker shows the source it read, so you can open it and look for a newer amendment.' },
       { q: 'My bike switches between class 2 and class 3: which do I choose?', a: 'The setting you ride in. A bike with a throttle and a 28 mph pedal mode follows class 3 rules, age and helmet included, when that mode is on. Set back to 20 mph it follows class 2 rules. Check both, then decide which setting suits the rider and the path.' },
       { q: 'Does the checker cover city rules?', a: `No. It covers state statutes. Sidewalks are the point most often left to cities, and ${nb((e) => e.class3OnPaths === 'local')} of the jurisdictions read here leave class 3 on paths to the local authority. Look for the ordinance of the city where you ride, and the sign at the path entrance.` },
     ],

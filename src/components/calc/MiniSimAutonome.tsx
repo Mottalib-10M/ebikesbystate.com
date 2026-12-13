@@ -45,11 +45,11 @@ function Field({ id, label, value, onChange, unit, max = 1e9, decimals = 0, loca
           onFocus={() => { setRaw(value === 0 ? '' : nombreBrut(value, locale)); setFocused(true); selectPending.current = true; guard.current = true; }}
           onBlur={() => { guard.current = false; setFocused(false); if (value > max) onChange(max); }}
           aria-describedby={over ? `${id}-help` : undefined}
-          className="tabular-nums h-12 w-full rounded-lg border bg-white px-4 text-right text-lg focus:outline-none focus:ring-2"
-          style={{ borderColor: C.border, color: C.text, ...(unit ? { paddingRight: margeUnite(unit) } : {}) }} />
-        {unit && <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-sm" style={{ color: C.muted }} aria-hidden="true">{unit}</span>}
+          className={`tabular-nums h-12 w-full rounded-lg border bg-white px-4 ${unit === '$' ? 'text-left' : 'text-right'} text-lg focus:outline-none focus:ring-2`}
+          style={{ borderColor: C.border, color: C.text, ...(unit === '$' ? { paddingLeft: '1.75rem' } : unit ? { paddingRight: margeUnite(unit) } : {}) }} />
+        {unit && <span className={`pointer-events-none absolute ${unit === '$' ? 'left-3' : 'right-3'} top-1/2 -translate-y-1/2 text-sm`} style={{ color: C.muted }} aria-hidden="true">{unit}</span>}
       </div>
-      {over ? <p id={`${id}-help`} role="status" className="mt-1 text-xs font-medium" style={{ color: C.warn }}>≤ {fmt(max)}{unit ? ` ${unit}` : ''}</p>
+      {over ? <p id={`${id}-help`} role="status" className="mt-1 text-xs font-medium" style={{ color: C.warn }}>≤ {unit === '$' ? `$${fmt(max)}` : `${fmt(max)}${unit ? ` ${unit}` : ''}`}</p>
         : help && <p className="mt-1 text-xs" style={{ color: C.muted }}>{help}</p>}
     </div>
   );

@@ -7,6 +7,7 @@ const reste = (m: { grossLb?: number | null; weightLb: number | null }) => (m.gr
 
 export default defineGuide({
   id: 'duel-tern-quick-haul-d8-vs-tern-gsd-s10', group: 'duel', order: 69, duel: ['tern-quick-haul-d8', 'tern-gsd-s10'],
+  pourQui: ['A family with one young child that keeps its car for the longer trips.', 'A family that sells the second car and needs one bike for two passengers, bags and rain or shine.'],
   related: ['modele-tern-quick-haul-d8', 'modele-tern-gsd-s10', 'electric-cargo-bike', 'colorado-e-bike-rebate'],
   en: {
     slug: 'tern-quick-haul-d8-vs-tern-gsd-s10', nav: 'Tern Quick Haul vs GSD', card: 'The cheapest and the dearest Tern on this site: what separates them',

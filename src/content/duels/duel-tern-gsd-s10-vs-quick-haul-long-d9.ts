@@ -6,6 +6,7 @@ const A = () => modele('tern-gsd-s10')!, B = () => modele('tern-quick-haul-long-
 
 export default defineGuide({
   id: 'duel-tern-gsd-s10-vs-quick-haul-long-d9', group: 'duel', order: 61, duel: ['tern-gsd-s10', 'tern-quick-haul-long-d9'],
+  pourQui: ['Two growing children plus the week’s groceries, or long days that call for a second battery.', 'Two small children on the school run, a bike 18 lb lighter to wheel into the garage, and the rest of the budget kept for seats and rain covers.'],
   related: ['modele-tern-gsd-s10', 'electric-cargo-bike', 'e-bike-rebates', 'marque-tern'],
   en: {
     slug: 'tern-gsd-s10-vs-quick-haul-long-d9', nav: 'Tern GSD S10 vs Quick Haul Long', card: 'Two Tern longtails for two children: what the dearer one adds',

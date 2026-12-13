@@ -6,6 +6,7 @@ const A = () => modele('stromer-st7')!, B = () => modele('specialized-turbo-vado
 
 export default defineGuide({
   id: 'duel-stromer-st7-vs-specialized-turbo-vado-2', group: 'duel', order: 70, duel: ['stromer-st7', 'specialized-turbo-vado-2-5-igh'],
+  pourQui: ['A rider who replaces a long drive with 30 or more road miles a day and cannot plug in at work.', 'A year-round commuter with a round trip under 25 miles who likes gears that shift by themselves and a radar for the cars behind.'],
   related: ['modele-specialized-turbo-vado-2-5-igh', 'class-3-e-bike', 'e-bike-vs-car-cost', 'electric-bike-for-adults'],
   en: {
     slug: 'stromer-st7-vs-specialized-turbo-vado-2', nav: 'Stromer ST7 vs Turbo Vado 2', card: 'Two 28 mph commuters with belts: twice the battery at more than twice the price',
