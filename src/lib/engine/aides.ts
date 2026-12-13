@@ -28,6 +28,8 @@ export interface Aide {
   exclut?: string[];
   /** Other states whose residents may apply (Fort Smith metro area: Arkansas and Oklahoma). */
   autresEtats?: string[];
+  /** Local programs whose residents may also apply here (Bentonville lies in the Tri-Region area). */
+  couvre?: string[];
   /** Bike brands of our catalog found on the program’s own list. */
   marques?: string[];
   /** Who the amount is for, when the area does not fit in a sentence. */
@@ -62,9 +64,13 @@ export const tropCher = (a: Aide, prix: number, cargo = false) => a.priceCap !==
 export const cumulDenver = (prix: number, voucher: number, credit: number, plafond: number) => Math.round(Math.min(voucher + credit, (plafond / 100) * prix));
 
 export interface Resultat { programmes: Array<{ aide: Aide; montant: number | null; prixDepasse: boolean }>; total: number; clos: Aide[] }
-/** Programs a buyer in `etat` can look at today, with the amount for this price and household. */
-export function aidesPour(etat: string, prix: number, revenuModeste: boolean, cargo = false): Resultat {
-  const toutes = aidesEtat(etat);
+/** « Elsewhere in the state »: no local program applies. */
+export const AILLEURS = 'elsewhere';
+/** A selection comes first (lottery or sign-up): the amount is never certain, and a bike bought before is not covered. */
+export const surSelection = (a: Aide) => /lottery|sign-up|sign up|selected|entries|waitlist/i.test(`${a.howItWorks ?? ''} ${a.statusDetail ?? ''}`);
+/** Programs a buyer in `etat` can look at today, with the amount for this price and household. `lieu`: id of the local program where the buyer lives, AILLEURS, or '' when not said. */
+export function aidesPour(etat: string, prix: number, revenuModeste: boolean, cargo = false, lieu = ''): Resultat {
+  const toutes = aidesEtat(etat).filter((a) => !lieu || a.level === 'state' || a.id === lieu || !!a.couvre?.includes(lieu));
   const programmes = toutes.filter(actif).map((aide) => ({ aide, montant: montant(aide, prix, revenuModeste, cargo), prixDepasse: tropCher(aide, prix, cargo) }))
     .sort((x, y) => Number(x.prixDepasse) - Number(y.prixDepasse) || (y.montant ?? 0) - (x.montant ?? 0));
   // A state program and a city program can stack only where both pages say so: the total takes the largest single amount.

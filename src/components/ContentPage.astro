@@ -37,7 +37,7 @@ const m = page.modele ? modele(page.modele) : undefined;
 const duel = page.duel?.map((s) => modele(s)!) as [NonNullable<typeof m>, NonNullable<typeof m>] | undefined;
 const jsonLd = [articleSchema({ title: x.h1, description: x.description, path, lang }), webPageSchema({ name: x.h1, description: x.description, path, lang }), breadcrumbSchema([{ name: ui.breadcrumbHome, path: route('home', lang) }, { name: x.nav, path }]), webApplicationSchema({ name: x.h1, description: x.description, path, lang })];
 if (faqs.length) jsonLd.push(faqSchema(faqs, lang));
-const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: label(id, lang), description: pageById(id)?.[lang].card ?? '' }));
+const related = page.related.filter((id) => ROUTES.some((r) => r.id === id)).map((id) => ({ href: route(id, lang), name: id.startsWith('etat-') ? `${label(id, lang)} e-bike rules` : label(id, lang), description: pageById(id)?.[lang].card ?? '' }));
 const S = P.sources as Record<string, { url: string; label: { en: string } }>;
 const cles = [...new Set(['usc_2085', ...(page.sources ?? [])])];
 const e = page.group === 'etat' ? etat(page.id.replace('etat-', '').toUpperCase()) : undefined;
@@ -62,7 +62,7 @@ const liens = Object.fromEntries((duel ?? []).map((b) => [b.slug, hrefModele(b.s
       <h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
       <p class="mt-2 text-base text-white sm:text-lg" set:html={x.intro(H)} />
       {o && !grille && <div id="outil" data-outil class={`mt-4 scroll-mt-24${/^(reponse-etat|vers-loi|duel)$/.test(o.kind) ? '' : ' rounded-xl border-t-[6px] border-[#0A3161] bg-white text-navy-900'}`}><Outil lang={lang} id={`outil-${page.id}`} outil={o} methodHref={methodHref} /></div>}
-      {o && !grille && <p data-chrome class="mt-3 text-sm text-white">Free, no sign-up: we sell no bikes and ask for no name, email or phone number.</p>}
+      {((o && !grille) || duel) && <p data-chrome class="mt-3 text-sm text-white">Free, no sign-up: we sell no bikes and ask for no name, email or phone number.</p>}
     </div>
   </Fragment>
   <article>

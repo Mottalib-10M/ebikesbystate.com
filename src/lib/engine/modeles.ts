@@ -20,6 +20,9 @@ export interface Modele {
   topAssistMph: number | null; throttle: boolean | null; wheel: string | null; frame: string | null; folding: boolean | null;
   /** Passengers, as the maker's page says it (cargo bikes). */
   passager?: string;
+  /** Passengers the maker lists the bike for, and the limit of its rear rack. */
+  nbPassagers?: number;
+  rackLb?: number;
   specUrl: string; readOn: string; specNotes: string | null; photo: Photo; unverified: string[];
 }
 export const MODELES: Modele[] = (RAW as unknown as Modele[]).slice().sort((a, b) => (a.priceUsd ?? 1e9) - (b.priceUsd ?? 1e9));

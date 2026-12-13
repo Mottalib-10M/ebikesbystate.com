@@ -59,7 +59,7 @@
   "officialUrl": "https://energyoffice.colorado.gov/ebike-tax-credit",
   "readOn": "2026-12-13",
   "unverified": [],
-  "name": "Colorado e-bike tax credit (point-of-sale discount)",
+  "name": "Colorado e-bike tax credit (off the price at the register, nothing to file)",
   "status": "open",
   "area": null,
   "statusDetail": "$225 off in 2026, rising to $450 for sales from January 1, 2027; no income limit.",
@@ -97,8 +97,8 @@
   "name": "Colorado E-Bike Rebate (income-qualified)",
   "status": "upcoming",
   "area": null,
-  "statusDetail": "Sign-up in one-week windows: January 11–18, 2027 and March 15–22, 2027, with a lottery at the close of each. Buy only after you are selected. It adds to the state tax credit if the shop takes part in both programs, but not to a local program such as Denver’s on the same bike.",
-  "incomeRule": "Household income under 80% of the county median, or enrolled in an assistance program such as LEAP or SSI",
+  "statusDetail": "Sign up January 11–18 or March 15–22, 2027; a lottery follows each window. Buy only after you are selected. It adds to the state discount at a shop that takes both, not to Denver’s voucher on the same bike.",
+  "incomeRule": "Household income under 80% of the county median (the state page has a lookup by county), or enrolled in a program such as SNAP, Medicaid or LEAP",
   "eligibility": [
    "Colorado resident",
    "18 or older",
@@ -133,8 +133,8 @@
   "name": "Denver electric bike rebates",
   "status": "waitlist",
   "area": "City and County of Denver",
-  "statusDetail": "All 2026 rebates claimed; waitlist only, expired vouchers reissued. Nothing announced for 2027.",
-  "incomeRule": "Household income at or under the Denver median (e.g. $100,800 for one person, $144,000 for four)",
+  "statusDetail": "All 2026 rebates claimed; waitlist only, expired vouchers reissued. Nothing announced for 2027. You may also enter the state lottery, but only one of the two vouchers goes on a bike.",
+  "incomeRule": "Household income at or under $100,800 for one person, $115,200 for two, $129,600 for three, $144,000 for four",
   "eligibility": [
    "Denver resident",
    "16 or older",
@@ -1100,6 +1100,9 @@
   "autresEtats": [
    "OK"
   ],
-  "lieu": "in the Arkansas Tri-Region area"
+  "lieu": "in the Arkansas Tri-Region area",
+  "couvre": [
+   "ar-bentonville"
+  ]
  }
 ]

@@ -1,9 +1,9 @@
 import { describe, it, expect } from 'vitest';
 import { classer, verdict, casque, enClair, chemins, cellule, ETATS, type Etat } from './regles';
-import { AIDES, montant, aidesPour, aidesEtat, cumulDenver, lieuAide, tropCher, type Aide } from './aides';
+import { AIDES, montant, aidesPour, aidesEtat, cumulDenver, lieuAide, surSelection, tropCher, type Aide } from './aides';
 import { mensualite, trajet, coutCharge, coutMile } from './couts';
 import { classeModele, modele } from './modeles';
-import { manquants, points, pourQui, prixSansEcart, regleDuel } from '../duel';
+import { charge, manquants, points, pourQui, prixSansEcart, regleDuel } from '../duel';
 
 const base: Etat = {
   code: 'ZZ', name: 'Testland', threeClass: true, definitionCite: null, definitionUrl: null, maxWatts: 750, class1Mph: 20, class2Mph: 20, class3Mph: 28,
@@ -158,4 +158,16 @@ describe('programs read on 2026-12-13', () => {
   it('Colorado voucher: price cap for a standard bike, none for a cargo bike', () => { const v = a('co-ceo-rebate'); expect(tropCher(v, 7999)).toBe(true); expect(tropCher(v, 7999, true)).toBe(false); expect(tropCher(v, 5000)).toBe(false); });
   it('Denver with the state credit: 80% of $1,000, then $900', () => { expect(cumulDenver(1000, 675, 225, 80)).toBe(800); expect(cumulDenver(1125, 675, 225, 80)).toBe(900); expect(cumulDenver(2000, 675, 225, 80)).toBe(900); });
   it('the Fort Smith area program reaches Oklahoma', () => expect(aidesEtat('OK').map((x) => x.id)).toContain('ar-tri-region'));
+});
+
+describe('where the buyer lives', () => {
+  const ids = (etat: string, lieu: string) => aidesPour(etat, 1800, false, false, lieu).programmes.map((p) => p.aide.id);
+  it('Contra Costa: one program, not the others of California', () => expect(ids('CA', 'ca-contra-costa')).toEqual(['ca-contra-costa']));
+  it('elsewhere in Colorado: the two state programs', () => expect(ids('CO', 'elsewhere').sort()).toEqual(['co-ceo-rebate', 'co-tax-credit']));
+  it('Bentonville keeps the regional program', () => expect(ids('AR', 'ar-bentonville')).toEqual(['ar-bentonville', 'ar-tri-region']));
+  it('a lottery is never shown as certain', () => { expect(surSelection(AIDES.find((x) => x.id === 'ca-ava')!)).toBe(true); expect(surSelection(AIDES.find((x) => x.id === 'co-tax-credit')!)).toBe(false); });
+});
+describe('load left for the rider', () => {
+  it('total limit minus the bike, or the maker’s payload', () => { expect(charge(modele('tern-quick-haul-d8')!)).toBe(280); expect(charge(modele('tern-quick-haul-long-d9')!)).toBe(354); expect(charge(modele('specialized-haul-st')!)).toBe(419); });
+  it('two children: the Long', () => expect(pourQui(modele('tern-quick-haul-d8')!, modele('tern-quick-haul-long-d9')!)[1][1]).toMatch(/two children/));
 });

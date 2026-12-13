@@ -19,13 +19,13 @@ export default function FinanceTool({ id, aidesHref }: { id: string; aidesHref: 
   const [mois, setMois] = useState<number>(24);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const toucher = (k: string) => setTouched((t) => (t[k] ? t : { ...t, [k]: true }));
-  useEffect(() => { const px = Number(readParams(window.location.search).get('price')); if (px > 0 && px <= 20000) { setPrix(px); toucher('price'); } }, []);
+  useEffect(() => { const u = readParams(window.location.search), px = Number(u.get('price')), ap = Number(u.get('down')); if (px > 0 && px <= 20000) { setPrix(px); toucher('price'); if (ap > 0 && ap < px) { setApport(ap); toucher('down'); } } }, []);
   const form = (
     <div className="grid gap-x-4 gap-y-5 sm:grid-cols-2">
       <NumberField id={`${id}-price`} label="Bike price, tax included" value={prix} onChange={(x) => { toucher('price'); setPrix(x); }} max={20000} unit="$" />
       <NumberField id={`${id}-down`} label="Down payment and rebate" value={apport} onChange={(x) => { toucher('down'); setApport(x); }} max={20000} unit="$" />
-      <NumberField id={`${id}-apr`} label="APR of the offer" value={apr} decimals={2} onChange={(x) => { toucher('apr'); setApr(x); }} max={400} unit="%" help={`Average 24-month personal loan: ${P.credit.pret24}% (${P.credit.periode}). Type the one you are offered.`} />
-      <NumberField id={`${id}-months`} label="Number of monthly payments" value={mois} onChange={(x) => { toucher('months'); setMois(Math.round(x)); }} max={84} unit="months" />
+      <NumberField id={`${id}-apr`} className="sm:col-span-2" label="APR of the offer" value={apr} decimals={2} onChange={(x) => { toucher('apr'); setApr(x); }} max={400} unit="%" help={`Average 24-month personal loan: ${P.credit.pret24}% (${P.credit.periode}). Type the one you are offered.`} />
+      <NumberField id={`${id}-months`} className="sm:col-span-2" label="Number of monthly payments" value={mois} onChange={(x) => { toucher('months'); setMois(Math.round(x)); }} max={84} unit="months" />
     </div>
   );
   const du = Math.max(0, prix - apport), m = mensualite(du, apr, mois), interets = m * mois - du, carte = mensualite(du, P.credit.carte, mois) * mois - du;
@@ -36,10 +36,10 @@ export default function FinanceTool({ id, aidesHref }: { id: string; aidesHref: 
         ['Interest you pay', usd(interets), true],
         ['Total for the bike, down payment included', usd(m * mois + apport)],
         [`Interest at the average card rate, ${P.credit.carte}%`, usd(carte)],
-        ['To pay on time with “no interest if paid in full”', `${usd(du / mois)} a month, without fail`],
+        [`Store offer “no interest if paid in full within ${mois} months”: pay at least this each month, or the interest comes back`, usd(du / mois)],
       ]} />
       <EtapeSuivante texte="A rebate lowers the amount you borrow, so it saves interest too." lien={['See the rebates where you live', aidesHref]} />
-      <Note>Equal monthly payments, no fees counted. If the lender charges an origination fee, use the APR, not the interest rate: the APR includes it. Nothing you type is sent anywhere.</Note>
+      <Note>Add your local sales tax to the price: the shop’s quote shows it. Equal monthly payments, no fees counted. If the lender charges an origination fee, use the APR, not the interest rate: the APR includes it. Nothing you type is sent anywhere.</Note>
     </>
   ) : <><p className="text-sm font-medium text-navy-700">Your payment</p><p data-attente className="mt-1 text-lg font-semibold text-navy-900">Enter a price above the down payment and a number of months.</p></>;
   return <Shell id={id} lang="en" form={form} result={result} exemple={{ touched, suppose: `Example for a $${EX.prixVelo.toLocaleString('en-US')} bike paid over 24 months`, champs: [{}, {}, {}, {}] }} />;

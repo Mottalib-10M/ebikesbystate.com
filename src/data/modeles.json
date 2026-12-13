@@ -44,7 +44,8 @@
    "Photo shows the 2021 version of the same frame; battery and display differ on the current 2025 model"
   ],
   "rangeMaxMi": 55.0,
-  "passager": "it is sold with a passenger seat on its rack, which takes 120 lb. A young child needs a child seat on top of that: ask which one fits."
+  "passager": "it is sold with a passenger seat on its rack, which takes 120 lb. A young child needs a child seat on top of that: ask which one fits.",
+  "rackLb": 120
  },
  {
   "slug": "trek-verve-plus-2-lowstep",
@@ -176,7 +177,9 @@
   ],
   "rangeMaxMi": 61,
   "grossLb": 463,
-  "passager": "Tern lists it for two passengers. The rear rack takes 220 lb; ask the shop which seats fit your children."
+  "passager": "Tern lists it for two passengers. The rear rack takes 220 lb; ask the shop which seats fit your children.",
+  "nbPassagers": 2,
+  "rackLb": 220
  },
  {
   "slug": "tern-quick-haul-d8",
@@ -222,7 +225,9 @@
   ],
   "rangeMaxMi": 65.2,
   "grossLb": 330.7,
-  "passager": "Tern lists it for one passenger. The rear rack takes 110 lb; ask the shop which seat fits your child."
+  "passager": "Tern lists it for one passenger. The rear rack takes 110 lb; ask the shop which seat fits your child.",
+  "nbPassagers": 1,
+  "rackLb": 110
  },
  {
   "slug": "heybike-helio-f",
@@ -483,7 +488,8 @@
   },
   "unverified": [],
   "rangeMaxMi": 60,
-  "passager": "Specialized says you can “bring the kids” and has a passenger-seat guide for it, but gives no number of children. The rear rack takes 132 lb; ask the shop which seat fits your child."
+  "passager": "Specialized says you can “bring the kids” and has a passenger-seat guide for it, but gives no number of children. The rear rack takes 132 lb; ask the shop which seat fits your child.",
+  "rackLb": 132
  },
  {
   "slug": "tern-orox-s12",
@@ -570,7 +576,10 @@
   "unverified": [],
   "rangeMaxMi": 53,
   "grossLb": 419,
-  "offre": true
+  "offre": true,
+  "nbPassagers": 2,
+  "rackLb": 198,
+  "passager": "Tern says it is “designed to safely carry 2 kids”. The rear rack takes 198 lb, seats included; ask the shop which seats fit your children."
  },
  {
   "slug": "brompton-electric-g-line",
