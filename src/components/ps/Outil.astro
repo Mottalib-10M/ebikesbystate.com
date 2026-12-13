@@ -27,4 +27,4 @@ const pagesClasses = { c3: route('class-3-e-bike', lang), c2: route('class-2-e-b
 {o.kind === 'aides' && <RebateTool client:load lang={lang} id={id} />}
 {o.kind === 'trajet' && <CommuteTool client:load lang={lang} id={id} aidesHref={aidesHref} methodHref={methodHref} />}
 {o.kind === 'batterie' && <BatteryTool client:load lang={lang} id={id} commuteHref={route('e-bike-vs-car-cost', lang)} />}
-{o.kind === 'duel' && <DuelTool client:load id={id} liens={liens} ecrits={duelsEcrits()} />}
+{o.kind === 'duel' && <DuelTool client:load id={id} liens={liens} ecrits={duelsEcrits()} aides={aidesHref} loi={pagesClasses.home} />}

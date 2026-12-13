@@ -3,12 +3,12 @@ import { useEffect, useState } from 'react';
 import { MODELES, modele, nomCourt, nomModele } from '../../lib/engine/modeles';
 import { cleDuel } from '../../lib/duel';
 import { readParams } from '../../lib/url-state';
-import { Photos, PourQui, Tableau, Verdict } from './FaceAFace';
+import { Photos, PourQui, Suites, Tableau, Verdict } from './FaceAFace';
 
 const LISTE = [...MODELES].sort((x, y) => nomModele(x).localeCompare(nomModele(y)));
 const autre = (s: string) => MODELES.find((m) => m.slug !== s)!.slug;
 
-export default function DuelTool({ id, liens, ecrits }: { id: string; liens: Record<string, string>; ecrits: Record<string, string> }) {
+export default function DuelTool({ id, liens, ecrits, aides, loi }: { id: string; aides: string; loi: string; liens: Record<string, string>; ecrits: Record<string, string> }) {
   const [pair, setPair] = useState<[string, string]>([MODELES[0].slug, MODELES[1].slug]);
   useEffect(() => {
     const u = readParams(window.location.search), a = u.get('a'), b = u.get('b');
@@ -36,6 +36,7 @@ export default function DuelTool({ id, liens, ecrits }: { id: string; liens: Rec
         <Verdict a={a} b={b} />
         <h2 className="mb-3 mt-7 text-2xl font-bold">For whom</h2>
         <PourQui a={a} b={b} />
+        <Suites a={a} b={b} aides={aides} loi={loi} />
         <h2 className="mb-3 mt-7 text-2xl font-bold">Every published figure</h2>
         <Tableau a={a} b={b} />
       </div>

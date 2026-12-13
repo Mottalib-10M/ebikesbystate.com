@@ -8,7 +8,7 @@ const inconnus = () => MODELES.filter((m) => classeModele(m).inconnu);
 
 export default defineGuide({
   id: 'e-bike-models-compared', group: 'velos', order: 1,
-  related: ['cheap-electric-bike', 'electric-bike-for-adults', 'e-bike-classes', 'e-bike-battery'],
+  related: ['electric-cargo-bike', 'cheap-electric-bike', 'make-your-own-duel', 'e-bike-classes'],
   outil: { kind: 'grille' },
   en: {
     slug: 'e-bike-models-compared', nav: 'All bikes compared', card: 'Every bike on the site, its figures and its class in your state',

@@ -39,7 +39,7 @@ export default function RulesTool({ id, classe: classePage, etat: etatPage, mode
     let mem: string | null = null;
     try { mem = localStorage.getItem(CLE_ETAT); } catch { /* storage blocked */ }
     if (mem && fiche(mem)) setMemo(mem);
-    if (!etatPage) { const c = u.get('state') ?? mem; if (c && fiche(c)) setEtat(c); }
+    if (!etatPage) { const c = u.get('state') ?? mem; if (c && fiche(c)) setEtat(c); if (u.get('state')) toucher('state'); }
     const a = Number(u.get('age')); if (a > 0 && a < 120) setAge(a);
     const k = u.get('class'); if (!classePage && !m && k && ['1', '2', '3'].includes(k)) setClasse(k);
   }, []);

@@ -43,7 +43,8 @@
   "unverified": [
    "Photo shows the 2021 version of the same frame; battery and display differ on the current 2025 model"
   ],
-  "rangeMaxMi": 55.0
+  "rangeMaxMi": 55.0,
+  "passager": "it is sold with a passenger seat on its rack, which takes 120 lb. A young child needs a child seat on top of that: ask which one fits."
  },
  {
   "slug": "trek-verve-plus-2-lowstep",
@@ -174,7 +175,8 @@
    "Source photo only 744 px wide"
   ],
   "rangeMaxMi": 61,
-  "grossLb": 463
+  "grossLb": 463,
+  "passager": "Tern lists it for two passengers. The rear rack takes 220 lb; ask the shop which seats fit your children."
  },
  {
   "slug": "tern-quick-haul-d8",
@@ -219,7 +221,8 @@
    "Trim (D8 vs P9) not identifiable in photo"
   ],
   "rangeMaxMi": 65.2,
-  "grossLb": 330.7
+  "grossLb": 330.7,
+  "passager": "Tern lists it for one passenger. The rear rack takes 110 lb; ask the shop which seat fits your child."
  },
  {
   "slug": "heybike-helio-f",
@@ -479,7 +482,8 @@
    "note": "Cropped to the bike. The basket is an accessory."
   },
   "unverified": [],
-  "rangeMaxMi": 60
+  "rangeMaxMi": 60,
+  "passager": "Specialized says you can “bring the kids” and has a passenger-seat guide for it, but gives no number of children. The rear rack takes 132 lb; ask the shop which seat fits your child."
  },
  {
   "slug": "tern-orox-s12",

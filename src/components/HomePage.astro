@@ -56,7 +56,7 @@ const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No
       <h1 class="text-[1.75rem] font-bold text-white max-sm:leading-tight sm:text-3xl md:text-4xl">{x.h1}</h1>
       <p class="mt-2 text-base text-white sm:text-lg">{x.intro(H)}</p>
       <div data-outil class="tool-grid mt-4">
-        <VersLoi id="home-law" titre="What may I ride in my state?" texte="Age, helmet, paths, license: the answer from your state’s own statute." />
+        <VersLoi id="home-law" titre="What may I ride in my state?" texte="Age, helmet, paths, license: the answer from your state’s own law." />
         <VersLoi id="home-rebate" titre="Is there a rebate where I live?" texte={`${ouverts.length} programs checked, with the amount for your bike’s price.`} vers="e-bike-rebates" bouton="See the amount" />
       </div>
     </div>
@@ -65,7 +65,7 @@ const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No
   <section aria-labelledby="recherche">
     <h2 id="recherche" class="mb-3 text-2xl font-bold text-navy-900">Find a bike among {MODELES.length}</h2>
     <form action={tous} method="get" class="flex max-w-2xl gap-2" role="search"><label class="sr-only" for="home-q">Brand or model</label><input id="home-q" name="q" type="search" autocomplete="off" placeholder="Brand or model" class="min-w-0 flex-1 rounded-lg border border-navy-400 bg-white px-4 py-3 text-base text-navy-900" /><button type="submit" class="bouton-marine min-h-12 rounded-lg px-5 text-base font-semibold">Search</button></form>
-    <p class="pills mt-4">{[1500, 2000, 3000, 5000].map((b) => <a href={`${tous}?budget=${b}`}>Under ${b.toLocaleString('en-US')}</a>)}<a href={`${tous}?sort=weight`}>Lightest</a><a href={`${tous}?sort=-range`}>Longest range</a></p>
+    <p class="pills mt-4">{[1500, 2000, 3000, 5000].map((b) => <a href={`${tous}?budget=${b}`}>Under ${b.toLocaleString('en-US')}</a>)}<a href={`${tous}?sort=weight`}>Lightest</a><a href={`${tous}?sort=-range`}>Longest range</a><a href={route('electric-cargo-bike', lang)}>Carry kids</a><a href={route('make-your-own-duel', lang)}>Compare two bikes</a></p>
   </section>
 
   <section class="mt-10" aria-labelledby="cherches"><div class="row-head"><h2 id="cherches" class="text-2xl font-bold text-navy-900">From the most searched brands</h2><a href={tous}>All {MODELES.length} bikes</a></div><BikeGrid modeles={cherches} id="cherches" /></section>
@@ -75,7 +75,7 @@ const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No
     <div class="need-grid lg:!grid-cols-3">{besoins.map((b) => <a class="need" href={route(b.id, lang)}><img src={b.m.photo.file.replace('/modeles/', '/modeles/small/')} alt="" width="480" height="320" loading="lazy" decoding="async" /><strong>{b.titre}</strong><small>{b.n} {b.n === 1 ? 'bike' : 'bikes'}, from {usd(Math.min(...parCategorie(BESOINS.find(([i]) => i === b.id)![2] ?? undefined).map((m) => m.priceUsd ?? 1e9)))}</small></a>)}</div>
   </section>
 
-  {DUELS.length > 0 && <section class="mt-10" aria-labelledby="duels"><div class="row-head"><h2 id="duels" class="text-2xl font-bold text-navy-900">Duels</h2><a href={route('make-your-own-duel', lang)}>Make your own duel</a></div><div><div class="duel-grid short">{DUELS.slice(0, 6).map((d) => <DuelCard d={d} />)}</div>{DUELS.length > 4 && <button type="button" class="more-cards" data-more>Show more duels</button>}</div>{DUELS.length > 6 && <p class="mt-4 text-base">Also: {DUELS.slice(6).map((d, i) => <>{i > 0 && ' · '}<a href={d.href} class="text-accent-700 underline">{d.titre}</a></>)}</p>}</section>}
+  {DUELS.length > 0 && <section class="mt-10" aria-labelledby="duels"><div class="row-head"><h2 id="duels" class="text-2xl font-bold text-navy-900">Duels: two bikes side by side</h2><a href={route('make-your-own-duel', lang)}>Compare any two bikes</a></div><div><div class="duel-grid short">{DUELS.slice(0, 6).map((d) => <DuelCard d={d} />)}</div>{DUELS.length > 4 && <button type="button" class="more-cards" data-more>Show more duels</button>}</div>{DUELS.length > 6 && <p class="mt-4 text-base">Also: {DUELS.slice(6).map((d, i) => <>{i > 0 && ' · '}<a href={d.href} class="text-accent-700 underline">{d.titre}</a></>)}</p>}</section>}
 
   <section class="section-teinte -mx-4 mt-10 px-4 py-8" aria-labelledby="table-etats">
     <h2 id="table-etats" class="text-2xl font-bold text-navy-900">Your state’s e-bike law</h2>

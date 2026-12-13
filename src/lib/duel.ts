@@ -18,7 +18,7 @@ export const prixAffiche = (m: Modele) => `${usdRond(m.priceUsd)}${enOffre(m) ? 
 /** Class in two words, for cards and tables. */
 export function classeCourte(m: Modele): string {
   const c = classeModele(m);
-  if (c.inconnu) return 'On label';
+  if (c.inconnu) return 'Not stated';
   if (!c.classe) return 'None';
   return c.mixte ? 'Class 2/3' : `Class ${c.classe}`;
 }
@@ -81,6 +81,11 @@ export const prixSansEcart = (a: Modele, b: Modele): string | null => {
   return o.length ? `${o.map((m) => `the ${nomModele(m)} is shown at a sale price (${usdExact(m.priceUsd)}) with no regular price beside it`).join(', and ')}, so we give no price gap` : null;
 };
 
+/** Throttle and top assisted speed, when both makers give both: what decides a ride in town. */
+export function vitesseEtGaz(a: Modele, b: Modele): string | null {
+  if ([a, b].some((m) => m.throttle === null || m.topAssistMph === null) || (a.throttle === b.throttle && a.topAssistMph === b.topAssistMph)) return null;
+  return [a, b].map((m) => `the ${nomModele(m)} helps to ${m.topAssistMph} mph ${m.throttle ? 'and moves without pedaling' : 'and only while you pedal'}`).join('; ');
+}
 /** What the class of each bike changes for the rider, counted over the states of this site. */
 export function regleDuel(a: Modele, b: Modele): string {
   const ca = classeModele(a), cb = classeModele(b);

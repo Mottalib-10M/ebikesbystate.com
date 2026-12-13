@@ -37,7 +37,7 @@ export default function RebateTool({ id, etat: etatPage }: Props) {
   const [touched, setTouched] = useState<Record<string, boolean>>({});
   const toucher = (k: string) => setTouched((t) => (t[k] ? t : { ...t, [k]: true }));
   // State and price carried by a link from the home page or a bike sheet (?state=CO&price=1699).
-  useEffect(() => { if (etatPage) return; const u = readParams(window.location.search); const px = Number(u.get('price')); if (px > 0 && px <= 20000) setPrix(px); const st = u.get('state'); if (st && fiche(st)) { setEtat(st); return; } let mem: string | null = null; try { mem = localStorage.getItem(CLE_ETAT); } catch { /* storage blocked */ } if (mem && fiche(mem)) setEtat(mem); }, []);
+  useEffect(() => { if (etatPage) return; const u = readParams(window.location.search); const px = Number(u.get('price')); if (px > 0 && px <= 20000) { setPrix(px); toucher('price'); } const st = u.get('state'); if (st && fiche(st)) { setEtat(st); toucher('state'); return; } let mem: string | null = null; try { mem = localStorage.getItem(CLE_ETAT); } catch { /* storage blocked */ } if (mem && fiche(mem)) setEtat(mem); }, []);
   const choisir = (x: string) => { toucher('state'); setEtat(x); try { if (x) localStorage.setItem(CLE_ETAT, x); } catch { /* storage blocked */ } };
   const e = etat ? fiche(etat) : undefined;
   const form = (
@@ -45,7 +45,7 @@ export default function RebateTool({ id, etat: etatPage }: Props) {
       {!etatPage && <SelectField id={`${id}-state`} label="Where you live" value={etat} onChange={choisir} options={[{ value: '', label: 'Choose your state' }, ...ETATS.map((s) => ({ value: s.code, label: s.name }))]} />}
       <NumberField id={`${id}-price`} label="Bike price before tax" value={prix} onChange={(x) => { toucher('price'); setPrix(x); }} max={20000} unit="$" />
       <Toggle id={`${id}-income`} label="Household income under the program’s limit? (Not sure? Each program’s limit is shown with the result)" value={modeste} onChange={(x) => { toucher('income'); setModeste(x); }} options={[{ value: 'no', label: 'No' }, { value: 'yes', label: 'Yes' }, { value: 'unsure', label: 'Not sure' }]} />
-      <Toggle id={`${id}-cargo`} label="Cargo e-bike?" value={cargo} onChange={(x) => { toucher('cargo'); setCargo(x); }} options={[{ value: 'no', label: 'No' }, { value: 'yes', label: 'Yes' }]} />
+      <Toggle id={`${id}-cargo`} label="Cargo e-bike? (built to carry loads or a passenger)" value={cargo} onChange={(x) => { toucher('cargo'); setCargo(x); }} options={[{ value: 'no', label: 'No' }, { value: 'yes', label: 'Yes' }]} />
     </div>
   );
   let result;
@@ -63,9 +63,9 @@ export default function RebateTool({ id, etat: etatPage }: Props) {
               <p className="font-semibold text-navy-900">{a.name}</p>
               <p className="text-navy-800">{a.status === 'upcoming' && a.opens ? `Opens ${jour(a.opens)}` : `${STATUT[a.status]}${a.closes && a.status !== 'upcoming' ? `, until ${jour(a.closes)}` : ''}`}{a.area && !a.admin.includes(a.area) ? ` · ${a.area}` : ''} · {a.admin}</p>
               {a.statusDetail && a.statusDetail !== `${STATUT[a.status]}.` && !/^Open[,.]/.test(a.statusDetail) ? <p className="text-navy-800">{a.statusDetail}</p> : a.statusDetail && <p className="text-navy-800">{a.statusDetail.replace(/^Open[,.]\s*/, '')}</p>}
-              {montant !== null && !prixDepasse && (() => { const iq = modeste === 'yes' && a.amountIncomeQualified !== null; const base = iq ? a.amountIncomeQualified! : a.amountStandard; const pct = iq && a.pctCapIQ ? a.pctCapIQ : a.pctCap; return base !== null && pct && montant < base ? <p className="text-navy-900">{`The program pays at most ${pct}% of the price: ${pct}% of ${usd(prix)} is ${usd(montant)}, under its ${usd(base)} cap.`}</p> : a.paliers ? <p className="text-navy-900">The amount is set by the bike’s price band.</p> : null; })()}
+              {montant !== null && !prixDepasse && (() => { const iq = modeste === 'yes' && a.amountIncomeQualified !== null; const base = iq ? a.amountIncomeQualified! : a.amountStandard; const pct = iq && a.pctCapIQ ? a.pctCapIQ : a.pctCap; return base !== null && pct && montant < base ? <p className="text-navy-900">{`The program pays at most ${pct}% of the price: ${pct}% of ${usd(prix)} is ${usd(montant)}, under its ${usd(base)} cap.`}</p> : a.paliers ? <p className="text-navy-900">{`The amount rises with the bike’s price: ${a.paliers.map((b) => `${usd(modeste === 'yes' ? b.iq : b.std)} from ${usd(b.min)}`).join(', ')}.`}</p> : null; })()}
               <p className="mt-1 text-navy-900">{prixDepasse ? `Not for this bike: price cap ${usd(a.priceCap!)}.` : montant !== null ? `${usd(montant)} for this bike${a.howItWorks ? `, ${a.howItWorks}` : ''}.` : a.amountIncomeQualified !== null ? `Only for qualifying households: ${usd(a.amountIncomeQualified)}.` : 'Amount not published by the program.'}</p>
-              {(a.amountStandard !== null && a.amountIncomeQualified !== null) && <p className="text-navy-800">{`${usd(a.amountStandard!)} for any eligible resident; ${usd(a.amountIncomeQualified!)} if the household qualifies`}.</p>}
+              {(a.amountStandard !== null && a.amountIncomeQualified !== null) && <p className="text-navy-800">{`${a.paliers ? 'At most ' : ''}${usd(a.amountStandard!)} for any eligible resident; ${a.paliers ? 'at most ' : ''}${usd(a.amountIncomeQualified!)} if the household qualifies`}.</p>}
               {a.incomeRule && <p className="text-navy-700">Income rule: {a.incomeRule}</p>}
               <a href={a.officialUrl} target="_blank" rel="nofollow noopener noreferrer" className="font-medium text-accent-700 underline">Official page</a> <span className="text-navy-700">· read on {jour(a.readOn)}</span>
             </li>

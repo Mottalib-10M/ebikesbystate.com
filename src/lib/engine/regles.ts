@@ -121,7 +121,8 @@ export function verdict(e: Etat, classe: Classe, age: number): Verdict {
     avertissements.push(`We could not read ${e.name}’s e-bike rules on an official site: the lines below are not settled. Check with the state’s motor vehicle agency.`);
   } else if (!e.threeClass) {
     ton = 'attention';
-    reponse = `Other categories in ${e.name}`;
+    const papiers = [e.licenseRequired && 'license', e.registrationRequired && 'plate'].filter(Boolean).join(' and ');
+    reponse = papiers ? `A ${papiers} ${papiers.includes(' and ') ? 'are' : 'is'} required in ${e.name}` : `${e.name} has its own rule: read it below`;
     avertissements.push(e.autreRegime ?? `${e.name} does not use the three e-bike classes; read the state rule below before you ride.`);
   }
   if (e.minAgeAny !== null && age < e.minAgeAny) { ton = 'defavorable'; reponse = `No: ${e.minAgeAny} or older in ${e.name}`; }
@@ -142,6 +143,8 @@ export function verdict(e: Etat, classe: Classe, age: number): Verdict {
   lignes.push(['Driver’s license', e.licenseRequired && e.licenseNote ? e.licenseNote : oui(e.licenseRequired, 'Required', 'Not required')]);
   lignes.push(['Registration and plate', oui(e.registrationRequired, 'Required', 'Not required')]);
   lignes.push(['Insurance', oui(e.insuranceRequired, 'Required', 'Not required')]);
+  // What the rider must do comes first when the state asks for papers.
+  lignes.sort((x, y) => Number(/^Driver|^Registration/.test(y[0]) && /^Required/.test(y[1])) - Number(/^Driver|^Registration/.test(x[0]) && /^Required/.test(x[1])));
   if (classe === 3) lignes.push(['Minimum age, class 3', e.class3MinAge !== null ? `${e.class3MinAge}` : flou('class3MinAge') ? 'None found in the state text' : 'No state rule']);
   lignes.push(['Minimum age, any e-bike', e.minAgeAny !== null ? `${e.minAgeAny}` : flou('minAgeAny') ? 'None found in the state text' : 'No state rule']);
   return { ton, reponse, lignes, avertissements, neutre };

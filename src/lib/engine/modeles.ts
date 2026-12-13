@@ -18,6 +18,8 @@ export interface Modele {
   /** Limit that counts the bike itself, when the maker gives that one instead of a payload. */
   grossLb?: number;
   topAssistMph: number | null; throttle: boolean | null; wheel: string | null; frame: string | null; folding: boolean | null;
+  /** Passengers, as the maker's page says it (cargo bikes). */
+  passager?: string;
   specUrl: string; readOn: string; specNotes: string | null; photo: Photo; unverified: string[];
 }
 export const MODELES: Modele[] = (RAW as unknown as Modele[]).slice().sort((a, b) => (a.priceUsd ?? 1e9) - (b.priceUsd ?? 1e9));

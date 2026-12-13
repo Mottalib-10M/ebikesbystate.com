@@ -20,10 +20,11 @@ const { m, versions } = Astro.props;
 const n = nomModele(m), c = classeModele(m), f = forces(m), duels = duelsAvec(m.slug);
 const cls = (c.mixte ? 2 : c.classe) as Classe | null;
 const non = (k: Classe, age: number) => ETATS.filter((e) => verdict(e, k, age).ton === 'defavorable').length;
+const papiers = ETATS.filter((e) => e.licenseRequired || e.registrationRequired).map((e) => e.name);
 const cargo = m.category.includes('cargo');
 // Programs that pay a standard amount on this price, best first; an income-only program is not promised to everyone.
 const aides = m.priceUsd === null ? [] : AIDES.filter((a) => actif(a) && a.status !== 'unclear' && !(a.eligibility?.includes('class 1 or 2') && (m.topAssistMph ?? 0) > 20) && (a.priceCap === null || m.priceUsd! <= a.priceCap)).map((a) => ({ a, v: montant(a, m.priceUsd!, false, cargo) })).filter((x): x is { a: typeof x.a; v: number } => !!x.v).sort((x, y) => y.v - x.v).slice(0, 3);
-const ecart = (o: Modele) => Math.abs((o.priceUsd ?? 9e3) - (m.priceUsd ?? 9e3)) / 1000 - 2 * o.category.filter((k) => k !== 'cheap' && m.category.includes(k)).length;
+const ecart = (o: Modele) => Math.abs((o.priceUsd ?? 9e3) - (m.priceUsd ?? 9e3)) / 1000 - 5 * o.category.filter((k) => k !== 'cheap' && m.category.includes(k)).length;
 const proches = MODELES.filter((o) => o.slug !== m.slug).sort((x, y) => ecart(x) - ecart(y)).slice(0, 4);
 const wh = whParMile(m);
 ---
@@ -37,8 +38,10 @@ const wh = whParMile(m);
     <h2 class="mb-2 mt-7 text-xl font-bold text-navy-900">Worked out for this bike</h2>
     <ul class="m-0 list-none space-y-2.5 p-0 text-base text-navy-900">
       <li><strong>Its class:</strong> {c.inconnu ? `not printed on the maker’s page${classeParVitesse(m) && `; ${classeParVitesse(m)}`}. The label on the frame decides.` : c.pourquoi}</li>
-      {cls && <li><strong>Who may ride it:</strong> {non(cls, 35) ? `an adult may in all but ${non(cls, 35)} of the ${ETATS.length} jurisdictions` : `no state rule we read stops an adult`}; a 14-year-old is barred in {non(cls, 14)}{c.mixte ? `, and in ${non(3, 14)} once it is set to class 3` : ''}.</li>}
-      {aides.length > 0 ? <li><strong>Largest open rebates on {usdRond(m.priceUsd)}:</strong> {aides.map(({ a, v }, i) => `${i ? '; ' : ''}${usdRond(v)} in ${a.area ?? ETATS.find((e) => e.code === a.state)!.name}`).join('')}. Each has its own conditions.</li> : m.priceUsd !== null && <li><strong>Rebates:</strong> no open program pays a standard amount on this price; income-based ones may.</li>}
+      {cls && <li><strong>Who may drive it:</strong> {non(cls, 35) ? `an adult may in all but ${non(cls, 35)} states` : `no state law we read stops an adult`}; a 14-year-old may not in {non(cls, 14)} states (this is the driver’s age, not a passenger’s){c.mixte ? `, and in ${non(3, 14)} once it is set to class 3` : ''}.</li>}
+      <li><strong>License and plate:</strong> {papiers.length ? `a license or a registration is required in ${papiers.join(', ')}; check your state for the others` : 'none required by the laws we read'}.</li>
+      {m.passager && <li><strong>Carrying a child:</strong> {m.passager}</li>}
+      {aides.length > 0 ? <li><strong>Largest open rebates on {usdRond(m.priceUsd)}:</strong> {aides.map(({ a, v }, i) => `${i ? '; ' : ''}${usdRond(v)} in ${a.area ? `${a.area}, ` : ''}${ETATS.find((e) => e.code === a.state)!.name}`).join('')}. Each has its own conditions.</li> : m.priceUsd !== null && <li><strong>Rebates:</strong> no open program pays a standard amount on this price; income-based ones may.</li>}
       {m.batteryWh && <li><strong>A full charge:</strong> {(coutCharge(m.batteryWh, P.electricite.centsKwh) * 100).toFixed(1)}¢ at the U.S. average price{wh ? `, and ${wh.toFixed(1)} Wh for each mile of the top range claimed` : ''}.</li>}
     </ul>
     <p class="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-base"><a href={`${route('e-bike-law-checker', 'en')}${cls ? `?class=${cls}` : ''}`} class="font-semibold text-accent-700 underline">Check your state’s law</a>{m.priceUsd !== null && <a href={`${route('e-bike-rebates', 'en')}?price=${Math.round(m.priceUsd)}`} class="font-semibold text-accent-700 underline">Find a rebate where you live</a>}</p>
@@ -68,5 +71,5 @@ const wh = whParMile(m);
   </section>
 </div>
 
-{duels.length > 0 && <section class="mt-10"><div class="row-head"><h2 class="text-2xl font-bold text-navy-900">The {n} against another bike</h2><a href={hrefOutilDuel(m.slug)}>Make your own duel</a></div><div class="duel-grid">{duels.map((d) => <DuelCard d={d} />)}</div></section>}
+{duels.length > 0 && <section class="mt-10"><div class="row-head"><h2 class="text-2xl font-bold text-navy-900">The {n} against another bike</h2><a href={hrefOutilDuel(m.slug)}>Compare any two bikes</a></div><div class="duel-grid">{duels.map((d) => <DuelCard d={d} />)}</div></section>}
 <section class="mt-10" data-chrome><div class="row-head"><h2 class="text-2xl font-bold text-navy-900">Close to the {n}</h2><a href={route('e-bike-models-compared', 'en')}>All {MODELES.length} bikes</a></div><div class="bike-grid">{proches.map((o) => <BikeCard m={o} />)}</div></section>

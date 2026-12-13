@@ -19,7 +19,7 @@ const ligne = (e: Etat) => {
     <label class="block text-sm font-medium" for={id}>Your state<select id={id} name="state" class="pick mt-1 block" required><option value="">Choose</option>{ETATS.map((e) => <option value={e.code} data-line={ligne(e)} selected={e.code === etat}>{e.name}</option>)}</select></label>
     <button type="submit" class="bouton-marine min-h-12 whitespace-nowrap rounded-lg px-4 text-base font-semibold">{bouton}</button>
   </div>
-  <p data-resultat aria-live="polite" class="mb-0 mt-3 text-sm font-medium">{vers === 'e-bike-rebates' ? 'Choose a state to see how many programs it has.' : 'Choose a state to see its age and helmet rule here.'}</p>
+  <p data-resultat aria-live="polite" class="mb-0 mt-3 text-sm font-medium">{vers === 'e-bike-rebates' ? 'Choose a state to see if it has a program.' : 'Choose a state to see its age and helmet rule here.'}</p>
 </form>
 <script>
   document.querySelectorAll<HTMLFormElement>('form[data-vers]').forEach((f) => {

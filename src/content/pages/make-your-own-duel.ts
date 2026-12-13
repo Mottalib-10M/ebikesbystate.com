@@ -5,10 +5,10 @@ const avec = (f: (m: (typeof MODELES)[number]) => unknown) => MODELES.filter((m)
 
 export default defineGuide({
   id: 'make-your-own-duel', group: 'outils', order: 3,
-  related: ['e-bike-models-compared', 'e-bike-law-checker', 'e-bike-battery', 'cheap-electric-bike'],
+  related: ['e-bike-rebates', 'e-bike-models-compared', 'e-bike-law-checker', 'electric-cargo-bike'],
   outil: { kind: 'duel' },
   en: {
-    slug: 'compare-e-bikes', nav: 'Make your own duel', card: 'Any two bikes side by side, with a verdict drawn from the figures',
+    slug: 'compare-e-bikes', nav: 'Compare two bikes', card: 'Any two bikes side by side, with a verdict drawn from the figures',
     title: 'Compare E-Bikes 2026: Any Two Models, Specs Side by Side',
     description: 'Compare e-bikes two at a time: price, class, battery, weight, load and claimed range from the makers’ US pages, with a verdict that only uses published figures.',
     h1: 'Compare e-bikes: make your own duel',
