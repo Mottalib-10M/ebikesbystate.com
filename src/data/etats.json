@@ -2894,7 +2894,7 @@
   ],
   "autreRegime": null,
   "licenseNote": null,
-  "lu": "R.I. Gen. Laws chapter 31-19.7 and § 31-1-3"
+  "lu": "R.I. Gen. Laws chapters 31-19 and 31-19.7 and § 31-1-3"
  },
  {
   "code": "SC",
@@ -3642,6 +3642,14 @@
      "class3MinAge",
      "label"
     ]
+   },
+   {
+    "label": "Wisconsin Statutes chapter 346, full text (official site unavailable when checked; Internet Archive copy)",
+    "url": "https://web.archive.org/web/2026/https://docs.legis.wisconsin.gov/statutes/statutes/346.pdf",
+    "readOn": "2026-12-13",
+    "facts": [
+     "search for age, helmet, license"
+    ]
    }
   ],
   "unverified": [
@@ -3649,7 +3657,7 @@
   ],
   "autreRegime": null,
   "licenseNote": null,
-  "lu": "2019 Wisconsin Act 34"
+  "lu": "chapters 343, 346 and 347 of the Wisconsin Statutes"
  },
  {
   "code": "WY",

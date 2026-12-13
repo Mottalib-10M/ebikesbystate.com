@@ -9,10 +9,10 @@ const AGES = [...new Set([...(e.surveillance ?? []).map((s) => s.moinsDe - 1), 1
 const court = (c: Classe, age: number) => {
   const v = verdict(e, c, age), k = casque(e, c, age);
   if (v.ton === 'defavorable') return { t: 'No', d: v.reponse.replace(/^No: /, ''), non: true };
-  const h = k.requis === true ? 'helmet required' : k.requis === false ? 'no state helmet rule found at this age' : 'helmet: not settled, wear one';
+  const h = k.requis === true ? 'helmet required' : k.requis === false ? 'no helmet rule found' : 'helmet: not settled, wear one';
   const seul = ageSeul(e, c), adulte = sousAdulte(e, c, age);
   if (adulte) return { t: 'Only with an adult', d: `${adulte.qui}; ${h}`, non: true };
-  if (c !== 1 && seul !== null) return { t: 'Old enough', d: `the minimum age${e.surveillance ? ' to ride alone' : ''} is ${seul}; ${h}` };
+  if (c !== 1 && seul !== null && e.threeClass) return { t: 'Old enough', d: `${seul} or more${e.surveillance ? ' to ride alone' : ''}; ${h}` };
   if (e.threeClass === false) return { t: 'See the state rule', d: `own categories; ${h}` };
   if (e.threeClass === null) return { t: 'Not confirmed', d: h };
   if (v.neutre) return { t: 'Nothing against it', d: `no age rule found; ${h}` };
@@ -28,6 +28,6 @@ const court = (c: Classe, age: number) => {
     <thead><tr><th scope="col" class="border-b-2 border-[#0A3161] px-2 py-2 text-left">Bike</th>{AGES.map((a) => <th scope="col" class="border-b-2 border-[#0A3161] px-2 py-2 text-left">{a === 35 ? 'Adult' : `Rider aged ${a}`}</th>)}</tr></thead>
     <tbody>{([1, 2, 3] as Classe[]).map((c) => <tr class="border-b border-navy-200"><th scope="row" class="px-2 py-2 text-left align-top font-semibold">Class {c}</th>{AGES.map((a) => { const r = court(c, a); return <td data-long class="px-2 py-2 align-top"><strong class={r.non ? 'text-accent-700' : ''}>{r.t}</strong><br />{r.d}</td>; })}</tr>)}</tbody>
   </table>
-  <p class="mt-3 text-sm">Searched for age, helmet, license and insurance rules: {e.lu}. “No rule found” means we found none there; a city can add its own.{e.casqueNote && ` Helmet: ${e.casqueNote}`}</p>
   <p class="mt-3 text-sm">Another age, or the rules for paths, sidewalks and papers: <a data-lien-outil href={`${route('e-bike-law-checker', 'en')}?state=${e.code}`} class="font-semibold text-accent-700 underline">open the law checker for {e.name}</a>.</p>
+  <p class="mt-3 text-sm">Searched for age, helmet, license and insurance rules: {e.lu}. “No rule found” means we found none there; a city can add its own.{e.casqueNote && ` Helmet: ${e.casqueNote}`}</p>
 </div>
