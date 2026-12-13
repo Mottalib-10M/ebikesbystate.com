@@ -78,6 +78,7 @@ const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No
 
   {DUELS.length > 0 && <section class="mt-10" aria-labelledby="duels"><div class="row-head"><h2 id="duels" class="text-2xl font-bold text-navy-900">Duels: two bikes side by side</h2><a href={route('make-your-own-duel', lang)}>Compare any two bikes</a></div><div><div class="duel-grid short">{DUELS.slice(0, 6).map((d) => <DuelCard d={d} />)}</div>{DUELS.length > 4 && <button type="button" class="more-cards" data-more>Show more duels</button>}</div>{DUELS.length > 6 && <p class="mt-4 text-base">Also: {DUELS.slice(6).map((d, i) => <>{i > 0 && ' · '}<a href={d.href} class="text-accent-700 underline">{d.titre}</a></>)}</p>}</section>}
 
+  <Clamp text={resume} lang={lang} id="clamp-home" sentences={1} class="mt-10" />
   <section class="section-teinte -mx-4 mt-10 px-4 py-8" aria-labelledby="table-etats">
     <h2 id="table-etats" class="text-2xl font-bold text-navy-900">Your state’s e-bike law</h2>
     <p class="mt-1 text-sm text-navy-700">A page for each of these states; every other one is in the table and in the checker.</p>
@@ -99,7 +100,6 @@ const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No
   <section class="mt-10" aria-labelledby="marques"><h2 id="marques" class="mb-4 text-2xl font-bold text-navy-900">By brand</h2><p class="pills">{marques.map((b) => { const p = PAGES.find((q) => q.outil?.kind === 'grille' && q.outil.marque === b); return <a href={p ? route(p.id, lang) : `${tous}?brand=${encodeURIComponent(b)}`}>{b}</a>; })}</p><p class="mt-5"><a href={tous} class="bouton-marine block rounded-lg px-5 py-3 text-center text-base font-semibold">All {MODELES.length} bikes, with search and filters</a></p></section>
   <section class="mt-10" aria-labelledby="guides"><h2 id="guides" class="mb-3 text-2xl font-bold text-navy-900">The rules explained</h2><ul class="m-0 grid list-none gap-x-8 gap-y-2 p-0 sm:grid-cols-2">{guides.map((p) => <li class="border-b border-navy-200 pb-2"><a href={route(p.id, lang)} class="font-semibold text-accent-700 underline">{p.en.nav}</a><span class="block text-sm text-navy-700">{p.en.card}</span></li>)}</ul></section>
 
-  <Clamp text={resume} lang={lang} id="clamp-home" sentences={1} class="mt-10" />
   <p data-chrome class="mt-3 text-sm text-navy-800">Published by <a href={route('about', lang)} class="underline">{AUTHOR_NAME}</a>, the company that runs this site. Independent: not a government service, not a bike shop, no affiliate links.</p>
   <Fond lang={lang} titre="E-bike laws across the states: classes, ages, helmets, paths, rebates"><div set:html={x.body(H)} /></Fond>
 </PageLayout>
