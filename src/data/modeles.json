@@ -425,7 +425,7 @@
   "specNotes": "Automatic Enviolo hub gear and Gates belt. Weight 27.1 kg (59 lb 11.9 oz). Help “up to 28 mph”; the page prints no class and is silent on a throttle. Motor rated 250 W nominal. Rear rack 27 kg. UL 2849 and/or UL 2271 as applicable.",
   "photo": {
    "file": "/images/modeles/specialized-turbo-vado-2-5-igh.webp",
-   "sourcePage": "https://commons.wikimedia.org/wiki/File:Specialized,_Cyclingworld_Europe_2024,_Meerbusch_(P1170800).jpg",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Specialized,_Cyclingworld_Europe_2024,_Meerbusch_%28P1170800%29.jpg",
    "author": "Matti Blume",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -509,7 +509,7 @@
   "specNotes": "Price marked “sale price” by Tern. Weight for size M. Maximum gross vehicle weight 463 lb (bike included), maximum rider 286.6 lb. Takes two batteries. No class and no word on a throttle.",
   "photo": {
    "file": "/images/modeles/tern-orox-s12.webp",
-   "sourcePage": "https://commons.wikimedia.org/wiki/File:Tern_Orox,_Eurobike_2025,_Frankfurt_am_Main_(P1048254).jpg",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Tern_Orox,_Eurobike_2025,_Frankfurt_am_Main_%28P1048254%29.jpg",
    "author": "Matti Blume",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
@@ -522,7 +522,8 @@
   },
   "unverified": [],
   "rangeMaxMi": 91,
-  "grossLb": 463
+  "grossLb": 463,
+  "offre": true
  },
  {
   "slug": "tern-quick-haul-long-d9",
@@ -564,7 +565,8 @@
   },
   "unverified": [],
   "rangeMaxMi": 53,
-  "grossLb": 419
+  "grossLb": 419,
+  "offre": true
  },
  {
   "slug": "brompton-electric-g-line",
@@ -635,7 +637,7 @@
   "specNotes": "Stromer’s page gives the US figures: motor 750 W, class 3 up to 28 mph, $11,999. Range printed as 260 km at most (162 miles, converted here). Pinion gearbox, belt, ABS. No weight on the page. Throttle: none by the class 3 definition Stromer prints.",
   "photo": {
    "file": "/images/modeles/stromer-st7.webp",
-   "sourcePage": "https://commons.wikimedia.org/wiki/File:Stromer_ST7,_IAA_Summit_2023,_Munich_(P1110753).jpg",
+   "sourcePage": "https://commons.wikimedia.org/wiki/File:Stromer_ST7,_IAA_Summit_2023,_Munich_%28P1110753%29.jpg",
    "author": "Matti Blume",
    "license": "CC BY-SA 4.0",
    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",

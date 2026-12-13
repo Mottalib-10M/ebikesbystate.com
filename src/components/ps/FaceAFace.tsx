@@ -1,13 +1,13 @@
 /** A duel's shared blocks (photos, table, verdict, for whom): drawn at build time in the written duels, in the browser in « Make your own duel ». */
-import { nomModele, type Modele } from '../../lib/engine/modeles';
-import { classeCourte, lignes, manquants, NP, points, pourQui, regleDuel, usdRond } from '../../lib/duel';
+import { enOffre, nomModele, type Modele } from '../../lib/engine/modeles';
+import { classeCourte, lignes, manquants, NP, points, pourQui, prixSansEcart, regleDuel, usdRond } from '../../lib/duel';
 
 export function Photos({ a, b, liens }: { a: Modele; b: Modele; liens: Record<string, string> }) {
   const fig = (m: Modele) => (
     <figure>
       <img src={m.photo.file} width={m.photo.width ?? 1000} height={m.photo.height ?? 667} alt={m.photo.alt} decoding="async" />
       <a href={liens[m.slug]} className="face-name">{nomModele(m)}</a>
-      <p className="m-0 text-sm text-navy-800"><b className="text-base text-navy-900">{usdRond(m.priceUsd)}</b> · {classeCourte(m)}{m.weightLb ? ` · ${Math.round(m.weightLb)}\u00a0lb` : ''}</p>
+      <p className="m-0 text-sm text-navy-800"><b className="text-base text-navy-900">{usdRond(m.priceUsd)}</b>{enOffre(m) ? ' sale price' : ''} · {classeCourte(m)}{m.weightLb ? ` · ${Math.round(m.weightLb)}\u00a0lb` : ''}</p>
       <figcaption className="text-xs text-navy-700">Photo: <a href={m.photo.sourcePage} rel="nofollow noopener" className="underline">{m.photo.author}</a>, <a href={m.photo.licenseUrl} rel="nofollow noopener" className="underline">{m.photo.license}</a>{m.photo.note ? `. ${m.photo.note}` : ''}</figcaption>
     </figure>
   );
@@ -27,11 +27,12 @@ export function Tableau({ a, b }: { a: Modele; b: Modele }) {
   );
 }
 export function Verdict({ a, b }: { a: Modele; b: Modele }) {
-  const pts = points(a, b), abs = manquants(a, b);
+  const pts = points(a, b), abs = manquants(a, b), offre = prixSansEcart(a, b);
   return (
     <>
       <ul className="m-0 list-none space-y-2 p-0 text-base text-navy-900">
-        {pts.map((p) => <li key={p.titre} className="border-l-4 border-[#0A3161] pl-3"><strong>{p.titre}, {p.court}: {nomModele(p.gagnant)}.</strong> {p.phrase[0].toUpperCase() + p.phrase.slice(1)}.</li>)}
+        {offre && <li className="border-l-4 border-[#0A3161] pl-3"><strong>Price:</strong> {offre}.</li>}
+        {pts.map((p) => <li key={p.titre} className="border-l-4 border-[#0A3161] pl-3"><strong>{p.titre}, {p.court}{p.gagnant ? `: ${nomModele(p.gagnant)}` : ''}.</strong> {p.phrase[0].toUpperCase() + p.phrase.slice(1)}.</li>)}
         <li className="border-l-4 border-[#0A3161] pl-3"><strong>Rules:</strong> {regleDuel(a, b)}</li>
       </ul>
       {abs.length > 0 && <p className="mt-2 text-sm text-navy-700">Not decided, because at least one maker publishes no figure: {abs.join(', ')}.</p>}

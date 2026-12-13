@@ -1,9 +1,9 @@
 /** Strengths and weaknesses of one bike: its rank among the bikes of this site, on figures only (top or bottom third). */
-import { MODELES, whParMile, type Modele } from './engine/modeles';
+import { MODELES, tarif, whParMile, type Modele } from './engine/modeles';
 import { usdExact } from './duel';
 const n = (x: number, d = 0) => x.toLocaleString('en-US', { maximumFractionDigits: d });
 const K: Array<{ l: string; v: (m: Modele) => number | null; petit: boolean; f: (m: Modele) => string }> = [
-  { l: 'Price', v: (m) => m.priceUsd, petit: true, f: (m) => usdExact(m.priceUsd) },
+  { l: 'Regular price', v: tarif, petit: true, f: (m) => usdExact(tarif(m)) },
   { l: 'Weight', v: (m) => m.weightLb, petit: true, f: (m) => `${n(m.weightLb!, 1)} lb` },
   { l: 'Battery', v: (m) => m.batteryWh, petit: false, f: (m) => `${n(m.batteryWh!)} Wh` },
   { l: 'Maximum load', v: (m) => m.payloadLb, petit: false, f: (m) => `${n(m.payloadLb!)} lb` },

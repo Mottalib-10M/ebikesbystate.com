@@ -55,7 +55,7 @@ const wh = whParMile(m);
   <section>
     <h2 class="mb-3 text-2xl font-bold text-navy-900">{n}: maker’s figures</h2>
     <dl class="m-0 text-sm">{lignes(m, m).map(([l, v]) => <div class="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] gap-3 border-b border-navy-200 py-2"><dt class="text-navy-700">{l}</dt><dd class={`m-0 tabular-nums text-navy-900${v.startsWith(NP) ? ' italic' : ''}`}>{v}</dd></div>)}</dl>
-    <p class="mt-2 text-sm text-navy-700">Read on {dateLongue(m.readOn)} on the <a href={m.specUrl} rel="nofollow noopener" target="_blank" class="underline">maker’s US page</a>.{m.listPriceUsd && m.priceUsd && m.listPriceUsd > m.priceUsd ? ` It shows ${usdExact(m.listPriceUsd)} before discount.` : ''}</p>
+    <p class="mt-2 text-sm text-navy-700">Read on {dateLongue(m.readOn)} on the <a href={m.specUrl} rel="nofollow noopener" target="_blank" class="underline">maker’s US page</a>.{m.offre ? ' The maker marks this price as a sale price.' : m.listPriceUsd && m.priceUsd && m.listPriceUsd > m.priceUsd ? ` It is a sale price; the regular one is ${usdExact(m.listPriceUsd)}.` : ''}</p>
   </section>
   <section>
     <h2 class="mb-3 text-2xl font-bold text-navy-900">Strengths and weaknesses</h2>

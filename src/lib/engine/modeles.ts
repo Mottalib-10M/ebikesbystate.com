@@ -9,7 +9,10 @@ import type { Categorie } from '../guide-types';
 export interface Photo { file: string; sourcePage: string; author: string; license: string; licenseUrl: string; year?: string | null; alt: string; width?: number; height?: number; note?: string | null }
 export interface Modele {
   slug: string; brand: string; model: string; category: Categorie[];
-  priceUsd: number | null; listPriceUsd: number | null; classes: string | null;
+  priceUsd: number | null; listPriceUsd: number | null;
+  /** The maker marks the price as a sale price without showing the regular one. */
+  offre?: boolean;
+  classes: string | null;
   motorW: number | null; motorPeakW: number | null; motorType: string | null; batteryWh: number | null;
   rangeMi: string | null; rangeMaxMi: number | null; weightLb: number | null; payloadLb: number | null;
   /** Limit that counts the bike itself, when the maker gives that one instead of a payload. */
@@ -18,6 +21,10 @@ export interface Modele {
   specUrl: string; readOn: string; specNotes: string | null; photo: Photo; unverified: string[];
 }
 export const MODELES: Modele[] = (RAW as unknown as Modele[]).slice().sort((a, b) => (a.priceUsd ?? 1e9) - (b.priceUsd ?? 1e9));
+/** The price shown is an offer. */
+export const enOffre = (m: Modele) => !!m.offre || (m.listPriceUsd !== null && m.priceUsd !== null && m.listPriceUsd > m.priceUsd);
+/** Regular price: the only one compared between bikes. Null when the maker shows a sale price alone. */
+export const tarif = (m: Modele) => (m.offre ? null : m.listPriceUsd ?? m.priceUsd);
 export const modele = (slug: string) => MODELES.find((m) => m.slug === slug);
 export const nomModele = (m: Modele) => `${m.brand} ${m.model}`;
 export const parCategorie = (c?: Categorie) => (c ? MODELES.filter((m) => m.category.includes(c)) : MODELES);

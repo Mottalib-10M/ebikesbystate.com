@@ -3,7 +3,7 @@
  * Used by the written duels (build) and by « Make your own duel » (browser), so both always say the same thing.
  * A figure a maker does not publish reads « not published », and a criterion missing on either side is never decided.
  */
-import { classeModele, classeParVitesse, nomModele, type Modele } from './engine/modeles';
+import { classeModele, classeParVitesse, enOffre, nomModele, tarif, type Modele } from './engine/modeles';
 import { ETATS } from './engine/regles';
 import { coutCharge } from './engine/couts';
 import { P } from './engine/params';
@@ -13,6 +13,8 @@ const n0 = (x: number, d = 0) => x.toLocaleString('en-US', { maximumFractionDigi
 export const usdExact = (n: number | null) => (n === null ? NP : n.toLocaleString('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }));
 export const usdRond = (n: number | null) => (n === null ? NP : `$${n0(Math.round(n))}`);
 
+/** « $1,099 (sale) »: an offer is always named as one next to its price. */
+export const prixAffiche = (m: Modele) => `${usdRond(m.priceUsd)}${enOffre(m) ? ' (sale)' : ''}`;
 /** Class in two words, for cards and tables. */
 export function classeCourte(m: Modele): string {
   const c = classeModele(m);
@@ -23,14 +25,14 @@ export function classeCourte(m: Modele): string {
 /** The three figures of a card (never more): price, class, then weight, else claimed range, else battery. */
 export function chiffresCarte(m: Modele): Array<[string, string]> {
   const tiers: [string, string] = m.weightLb ? [`${n0(m.weightLb)} lb`, 'weight'] : m.rangeMaxMi ? [`${n0(m.rangeMaxMi)} mi`, 'claimed range'] : m.batteryWh ? [`${n0(m.batteryWh)} Wh`, 'battery'] : ['–', 'weight not published'];
-  return [[usdRond(m.priceUsd), 'maker’s price'], [classeCourte(m), 'class'], tiers];
+  return [[usdRond(m.priceUsd), enOffre(m) ? 'sale price' : 'maker’s price'], [classeCourte(m), 'class'], tiers];
 }
 
 /** Table rows: [label, bike A, bike B]. */
 export function lignes(a: Modele, b: Modele): Array<[string, string, string]> {
   const r = (l: string, f: (m: Modele) => string | null): [string, string, string] => [l, f(a) ?? NP, f(b) ?? NP];
   return [
-    r('Price on the maker’s US site', (m) => usdExact(m.priceUsd)),
+    r('Price on the maker’s US site', (m) => `${usdExact(m.priceUsd)}${m.offre ? ', sale price' : enOffre(m) ? `, on sale; regular ${usdExact(m.listPriceUsd)}` : ''}`),
     r('Class', (m) => { const c = classeModele(m); return c.inconnu ? `${NP}: read the frame label` : c.classe ? (c.mixte ? 'Class 2, with a class 3 setting' : `Class ${c.classe}`) : 'outside the three classes'; }),
     r('Motor', (m) => [m.motorW ? `${n0(m.motorW)} W` : null, m.motorType].filter(Boolean).join(', ') || null),
     r('Throttle', (m) => (m.throttle === null ? null : m.throttle ? 'Yes' : 'No')),
@@ -46,27 +48,38 @@ export function lignes(a: Modele, b: Modele): Array<[string, string, string]> {
   ];
 }
 
-interface Critere { titre: string; v: (m: Modele) => number | null; petit: boolean; seuil: number; dire: (g: Modele, p: Modele, d: number) => string; court: (d: number, g: Modele) => string; pour: string }
+interface Critere { titre: string; v: (m: Modele) => number | null; petit: boolean; dire: (g: Modele, p: Modele, d: number) => string; court: (d: number) => string; pour: (g: Modele) => string }
+/** Under this gap (share of the larger figure) two bikes are « close »: no winner, no advice. */
+export const ECART_NET = 0.15;
+/** Advice must hold on its own, not only against the other bike: 65 lb is not « easy on stairs », 400 Wh is not « far ». */
+export const PORTABLE_LB = 45, LONGUE_WH = 700;
 const CRITERES: Critere[] = [
-  { titre: 'Price', v: (m) => m.priceUsd, petit: true, seuil: 1, dire: (g, p, d) => `the ${nomModele(g)} costs ${usdRond(d)} less (${usdExact(g.priceUsd)} against ${usdExact(p.priceUsd)})`, court: (d) => `${usdRond(d)} less`, pour: 'you want to spend less' },
-  { titre: 'Weight', v: (m) => m.weightLb, petit: true, seuil: 0.5, dire: (g, p, d) => `the ${nomModele(g)} is ${n0(d, 1)} lb lighter (${n0(g.weightLb!, 1)} lb against ${n0(p.weightLb!, 1)} lb), which counts on stairs and on a car rack`, court: (d) => `${n0(d, 1)} lb lighter`, pour: 'you carry the bike up stairs or load it on a car' },
-  { titre: 'Battery', v: (m) => m.batteryWh, petit: false, seuil: 5, dire: (g, p, d) => `the ${nomModele(g)} holds ${n0(d)} Wh more (${n0(g.batteryWh!)} Wh against ${n0(p.batteryWh!)} Wh); watt-hours compare better than range claims`, court: (d) => `${n0(d)} Wh more`, pour: 'you ride far between charges' },
-  { titre: 'Maximum load', v: (m) => m.payloadLb, petit: false, seuil: 1, dire: (g, p, d) => `the ${nomModele(g)} is rated for ${n0(d)} lb more (${n0(g.payloadLb!)} lb against ${n0(p.payloadLb!)} lb, rider included)`, court: (d) => `${n0(d)} lb more`, pour: 'you carry children, cargo or a heavier rider' },
+  { titre: 'Price', v: tarif, petit: true, dire: (g, p, d) => `at regular prices the ${nomModele(g)} costs ${usdRond(d)} less (${usdExact(tarif(g))} against ${usdExact(tarif(p))})`, court: (d) => `${usdRond(d)} less`, pour: () => 'you want to spend less' },
+  { titre: 'Weight', v: (m) => m.weightLb, petit: true, dire: (g, p, d) => `the ${nomModele(g)} is ${n0(d, 1)} lb lighter (${n0(g.weightLb!, 1)} lb against ${n0(p.weightLb!, 1)} lb)${g.weightLb! <= PORTABLE_LB ? ', which counts on stairs and on a car rack' : '; it is still a heavy bike to lift'}`, court: (d) => `${n0(d, 1)} lb lighter`, pour: (g) => (g.weightLb! <= PORTABLE_LB ? 'you carry the bike up stairs or load it on a car' : 'you want the one that is easier to push and park') },
+  { titre: 'Battery', v: (m) => m.batteryWh, petit: false, dire: (g, p, d) => `the ${nomModele(g)} holds ${n0(d)} Wh more (${n0(g.batteryWh!)} Wh against ${n0(p.batteryWh!)} Wh); watt-hours compare better than range claims`, court: (d) => `${n0(d)} Wh more`, pour: (g) => (g.batteryWh! >= LONGUE_WH ? 'you ride far between charges' : 'you want to charge less often') },
+  { titre: 'Maximum load', v: (m) => m.payloadLb, petit: false, dire: (g, p, d) => `the ${nomModele(g)} is rated for ${n0(d)} lb more (${n0(g.payloadLb!)} lb against ${n0(p.payloadLb!)} lb, rider included)`, court: (d) => `${n0(d)} lb more`, pour: () => 'you carry children, cargo or a heavier rider' },
 ];
-export interface Point { titre: string; gagnant: Modele; court: string; phrase: string; pour: string }
-/** Criteria the figures decide, in a fixed order. A tie or a missing figure gives no point. */
+/** `gagnant` is null when the two figures are within ECART_NET of each other. */
+export interface Point { titre: string; gagnant: Modele | null; court: string; phrase: string; pour: string }
+/** Criteria the figures decide, in a fixed order. A missing figure gives no point. */
 export function points(a: Modele, b: Modele): Point[] {
   const out: Point[] = [];
   for (const c of CRITERES) {
     const x = c.v(a), y = c.v(b);
-    if (x === null || y === null || Math.abs(x - y) < c.seuil) continue;
-    const g = (x < y) === c.petit ? a : b, p = g === a ? b : a, d = Math.abs(x - y);
-    out.push({ titre: c.titre, gagnant: g, court: c.court(d, g), phrase: c.dire(g, p, d), pour: c.pour });
+    if (x === null || y === null) continue;
+    const g = (x <= y) === c.petit ? a : b, p = g === a ? b : a, d = Math.abs(x - y);
+    const net = d / Math.max(x, y) >= ECART_NET;
+    out.push({ titre: c.titre, gagnant: net ? g : null, court: net ? c.court(d) : 'close', phrase: d === 0 ? 'the two figures are the same' : c.dire(g, p, d), pour: c.pour(g) });
   }
   return out;
 }
 /** Criteria that cannot be decided because a maker publishes no figure. */
-export const manquants = (a: Modele, b: Modele): string[] => CRITERES.filter((c) => c.v(a) === null || c.v(b) === null).map((c) => c.titre.toLowerCase());
+export const manquants = (a: Modele, b: Modele): string[] => CRITERES.filter((c) => c.titre !== 'Price' && (c.v(a) === null || c.v(b) === null)).map((c) => c.titre.toLowerCase());
+/** No price gap when a maker shows a sale price alone: an offer is not set against a regular price. */
+export const prixSansEcart = (a: Modele, b: Modele): string | null => {
+  const o = [a, b].filter((m) => m.offre);
+  return o.length ? `${o.map((m) => `the ${nomModele(m)} is shown at a sale price (${usdExact(m.priceUsd)}) with no regular price beside it`).join(', and ')}, so we give no price gap` : null;
+};
 
 /** What the class of each bike changes for the rider, counted over the states of this site. */
 export function regleDuel(a: Modele, b: Modele): string {
@@ -87,7 +100,7 @@ export function regleDuel(a: Modele, b: Modele): string {
 /** « For whom »: one sentence per bike, built only from the points it wins. */
 export function pourQui(a: Modele, b: Modele): Array<[Modele, string]> {
   const pts = points(a, b);
-  const phrase = (m: Modele) => { const g = pts.filter((p) => p.gagnant === m).map((p) => p.pour); return g.length ? `if ${g.length > 1 ? `${g.slice(0, -1).join(', ')} or ${g[g.length - 1]}` : g[0]}.` : 'no published figure puts it ahead here: choose it for its type of frame, or after a test ride.'; };
+  const phrase = (m: Modele) => { const g = pts.filter((p) => p.gagnant === m).map((p) => p.pour); return g.length ? `if ${g.length > 1 ? `${g.slice(0, -1).join(', ')} or ${g[g.length - 1]}` : g[0]}.` : 'no published figure puts it clearly ahead here: choose it for its type of frame, or after a test ride.'; };
   return [[a, phrase(a)], [b, phrase(b)]];
 }
 export const cleDuel = (x: string, y: string) => [x, y].sort().join('|');

@@ -69,7 +69,7 @@ const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No
   </section>
 
   <section class="mt-10" aria-labelledby="cherches"><div class="row-head"><h2 id="cherches" class="text-2xl font-bold text-navy-900">From the most searched brands</h2><a href={tous}>All {MODELES.length} bikes</a></div><BikeGrid modeles={cherches} id="cherches" /></section>
-  <section class="mt-10" aria-labelledby="moins-chers"><div class="row-head"><h2 id="moins-chers" class="text-2xl font-bold text-navy-900">Lowest prices</h2><a href={route('cheap-electric-bike', lang)}>Cheap electric bikes</a></div><BikeGrid modeles={moinsChers} id="moins-chers" /></section>
+  <section class="mt-10" aria-labelledby="moins-chers"><div class="row-head"><h2 id="moins-chers" class="text-2xl font-bold text-navy-900">Lowest prices today</h2><a href={route('cheap-electric-bike', lang)}>Cheap electric bikes</a></div><BikeGrid modeles={moinsChers} id="moins-chers" /></section>
 
   <section class="mt-10" aria-labelledby="besoins"><h2 id="besoins" class="mb-4 text-2xl font-bold text-navy-900">By need</h2>
     <div class="need-grid lg:!grid-cols-3">{besoins.map((b) => <a class="need" href={route(b.id, lang)}><img src={b.m.photo.file.replace('/modeles/', '/modeles/small/')} alt="" width="480" height="320" loading="lazy" decoding="async" /><strong>{b.titre}</strong><small>{b.n} {b.n === 1 ? 'bike' : 'bikes'}, from {usd(Math.min(...parCategorie(BESOINS.find(([i]) => i === b.id)![2] ?? undefined).map((m) => m.priceUsd ?? 1e9)))}</small></a>)}</div>

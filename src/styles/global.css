@@ -201,7 +201,7 @@ summary::-webkit-details-marker { display: none; }
     .bike-facts { grid-template-columns: repeat(2, auto); gap: 2px 8px; }
     .bike-fact:first-child { grid-column: 1 / -1; }
     .bike-fact b { font-size: .92rem; }
-    .bike-fact:first-child b { font-size: 1.1rem; } .bike-fact:first-child small { display: none; }
+    .bike-fact:first-child b { font-size: 1.1rem; }
     .filter-open { display: block; min-height: 44px; border: 1px solid #0A3161; border-radius: 6px; padding: 8px 12px; background: #fff; color: #0A3161; font-weight: 600; text-align: left; }
     .filter-open::after { content: '+'; float: right; } .filter-open[aria-expanded='true']::after { content: '\2212'; }
     .filter-more { display: none; } .filter-open[aria-expanded='true'] + .filter-more { display: grid; gap: 10px; }

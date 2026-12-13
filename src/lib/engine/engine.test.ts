@@ -3,7 +3,7 @@ import { classer, verdict, casque, enClair, chemins, cellule, ETATS, type Etat }
 import { montant, aidesPour, lieuAide, type Aide } from './aides';
 import { trajet, coutCharge, coutMile } from './couts';
 import { classeModele, modele } from './modeles';
-import { manquants, points, regleDuel } from '../duel';
+import { manquants, points, pourQui, prixSansEcart, regleDuel } from '../duel';
 
 const base: Etat = {
   code: 'ZZ', name: 'Testland', threeClass: true, definitionCite: null, definitionUrl: null, maxWatts: 750, class1Mph: 20, class2Mph: 20, class3Mph: 28,
@@ -120,4 +120,22 @@ describe('duel and class of a bike whose maker prints none', () => {
     expect(points(a, b).find((p) => p.titre === 'Price')!.gagnant).toBe(b);
   });
   it('says a 20 mph pair is never class 3', () => expect(regleDuel(modele('tern-gsd-s10')!, modele('tern-orox-s12')!)).toMatch(/no class 3/));
+});
+
+describe('duel advice and prices (editor, 2026-12-13)', () => {
+  const avis = (a: string, b: string) => pourQui(modele(a)!, modele(b)!).map(([, t]) => t).join(' ');
+  it('gives no advice on a small gap', () => {
+    expect(avis('tern-gsd-s10', 'tern-quick-haul-long-d9')).not.toContain('charg');
+    expect(avis('tern-quick-haul-d8', 'specialized-haul-st')).not.toContain('spend less');
+  });
+  it('gives advice that holds on its own', () => {
+    expect(avis('tern-gsd-s10', 'tern-quick-haul-long-d9')).not.toContain('stairs');
+    expect(avis('tenways-cgo600-pro', 'trek-verve-plus-2-lowstep')).toContain('stairs');
+    expect(avis('specialized-turbo-vado-2-5-igh', 'trek-verve-plus-2-lowstep')).toContain('ride far');
+  });
+  it('compares regular prices, never an offer with one', () => {
+    expect(points(modele('rad-radrunner-plus')!, modele('addmotor-m-81')!).find((p) => p.titre === 'Price')!.gagnant?.slug).not.toBe('addmotor-m-81');
+    expect(points(modele('tern-orox-s12')!, modele('tern-gsd-s10')!).some((p) => p.titre === 'Price')).toBe(false);
+    expect(prixSansEcart(modele('tern-orox-s12')!, modele('tern-gsd-s10')!)).toMatch(/no price gap/);
+  });
 });
