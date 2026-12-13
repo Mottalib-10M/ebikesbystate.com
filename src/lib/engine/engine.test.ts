@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { classer, verdict, casque, enClair, chemins, cellule, ETATS, type Etat } from './regles';
 import { montant, aidesPour, lieuAide, type Aide } from './aides';
-import { trajet, coutCharge, coutMile } from './couts';
+import { mensualite, trajet, coutCharge, coutMile } from './couts';
 import { classeModele, modele } from './modeles';
 import { manquants, points, pourQui, prixSansEcart, regleDuel } from '../duel';
 
@@ -120,6 +120,13 @@ describe('duel and class of a bike whose maker prints none', () => {
     expect(points(a, b).find((p) => p.titre === 'Price')!.gagnant).toBe(b);
   });
   it('says a 20 mph pair is never class 3', () => expect(regleDuel(modele('tern-gsd-s10')!, modele('tern-orox-s12')!)).toMatch(/no class 3/));
+});
+
+describe('mensualite', () => {
+  it('matches the annuity formula, and divides evenly at 0%', () => {
+    expect(mensualite(1200, 12, 12)).toBeCloseTo(106.62, 2);
+    expect(mensualite(1200, 0, 12)).toBe(100);
+  });
 });
 
 describe('duel advice and prices (editor, 2026-12-13)', () => {

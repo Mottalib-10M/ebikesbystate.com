@@ -1,49 +1,94 @@
 {
-  "_lisezmoi": "Paramètres fédéraux et prix par défaut du site (RECETTE-SITE.md §4). Les règles d'État vivent dans etats.json, les aides dans rebates.json, les fiches dans modeles.json : chacune porte sa source et sa date de lecture. Chaque valeur ici a été relue sur la source citée le jour de retrieved_at.",
-  "year": 2026,
-  "retrieved_at": "2026-12-12",
-  "valid_from": "2026-01-01",
-  "valid_to": "2026-12-31",
-  "electricite": {
-    "centsKwh": 18.17,
-    "periode": "September 2026",
-    "_source": "eia_epm"
+ "_lisezmoi": "Paramètres fédéraux et prix par défaut du site (RECETTE-SITE.md §4). Les règles d'État vivent dans etats.json, les aides dans rebates.json, les fiches dans modeles.json : chacune porte sa source et sa date de lecture. Chaque valeur ici a été relue sur la source citée le jour de retrieved_at.",
+ "year": 2026,
+ "retrieved_at": "2026-12-12",
+ "valid_from": "2026-01-01",
+ "valid_to": "2026-12-31",
+ "electricite": {
+  "centsKwh": 18.17,
+  "periode": "September 2026",
+  "_source": "eia_epm"
+ },
+ "irs": {
+  "centsMile": 76,
+  "depuis": "2026-07-01",
+  "avant": 72.5,
+  "_source": "irs_a2611"
+ },
+ "federal": {
+  "watts": 750,
+  "mph": 20,
+  "poidsLb": 170,
+  "_source": "usc_2085"
+ },
+ "sources": {
+  "usc_2085": {
+   "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap47-sec2085.htm",
+   "label": {
+    "en": "15 U.S.C. § 2085, low-speed electric bicycles (U.S. Code, govinfo.gov)"
+   }
   },
-  "irs": {
-    "centsMile": 76,
-    "depuis": "2026-07-01",
-    "avant": 72.5,
-    "_source": "irs_a2611"
+  "eia_epm": {
+   "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
+   "label": {
+    "en": "U.S. Energy Information Administration, Electric Power Monthly, Table 5.6.A, average price of electricity to ultimate customers (September 2026)"
+   }
   },
-  "federal": {
-    "watts": 750,
-    "mph": 20,
-    "poidsLb": 170,
-    "_source": "usc_2085"
+  "irs_a2611": {
+   "url": "https://www.irs.gov/pub/irs-irbs/irb26-29.pdf",
+   "label": {
+    "en": "IRS Announcement 2026-11, revised standard mileage rates from July 1, 2026 (Internal Revenue Bulletin 2026-29, page 49)"
+   },
+   "published": "2026-07-13"
   },
-  "sources": {
-    "usc_2085": {
-      "url": "https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap47-sec2085.htm",
-      "label": { "en": "15 U.S.C. § 2085, low-speed electric bicycles (U.S. Code, govinfo.gov)" }
-    },
-    "eia_epm": {
-      "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_5_6_a",
-      "label": { "en": "U.S. Energy Information Administration, Electric Power Monthly, Table 5.6.A, average price of electricity to ultimate customers (September 2026)" }
-    },
-    "irs_a2611": {
-      "url": "https://www.irs.gov/pub/irs-irbs/irb26-29.pdf",
-      "label": { "en": "IRS Announcement 2026-11, revised standard mileage rates from July 1, 2026 (Internal Revenue Bulletin 2026-29, page 49)" },
-      "published": "2026-07-13"
-    },
-    "irs_n2610": {
-      "url": "https://www.irs.gov/forms-pubs/the-standard-mileage-rates-and-maximum-automobile-fair-market-values-have-been-updated-for-2026",
-      "label": { "en": "IRS, the standard mileage rates for 2026 (Notice 2026-10)" },
-      "published": "2025-12-29"
-    }
+  "irs_n2610": {
+   "url": "https://www.irs.gov/forms-pubs/the-standard-mileage-rates-and-maximum-automobile-fair-market-values-have-been-updated-for-2026",
+   "label": {
+    "en": "IRS, the standard mileage rates for 2026 (Notice 2026-10)"
+   },
+   "published": "2025-12-29"
   },
-  "exemple": {
-    "_regle": "Un seul personnage d'exemple pour tout le site (MASTERFACTORY §9.3) : chaque outil part de ces valeurs.",
-    "description": { "en": "Example for a 35-year-old rider on a class 2 bike with a 500 Wh battery, commuting 5 miles each way, 4 days a week" },
-    "valeurs": { "age": 35, "classe": 2, "milesAller": 5, "jours": 4, "semaines": 48, "prixVelo": 1500, "ans": 5, "wh": 500, "whMile": 20, "rangeMi": 40 }
+  "fed_g19": {
+   "url": "https://www.federalreserve.gov/releases/g19/current/",
+   "label": {
+    "en": "Federal Reserve, G.19 Consumer Credit: 24-month personal loan rate and credit card rate on accounts assessed interest (August 2026)"
+   }
+  },
+  "reg_z": {
+   "url": "https://www.law.cornell.edu/cfr/text/12/1026.16",
+   "label": {
+    "en": "12 CFR § 1026.16(h), deferred interest offers (Regulation Z, text at Cornell Law School)"
+   }
+  },
+  "irs_15b": {
+   "url": "https://www.irs.gov/publications/p15b",
+   "label": {
+    "en": "IRS Publication 15-B, qualified bicycle commuting reimbursement eliminated (P.L. 119-21)"
+   }
   }
+ },
+ "exemple": {
+  "_regle": "Un seul personnage d'exemple pour tout le site (MASTERFACTORY §9.3) : chaque outil part de ces valeurs.",
+  "description": {
+   "en": "Example for a 35-year-old rider on a class 2 bike with a 500 Wh battery, commuting 5 miles each way, 4 days a week"
+  },
+  "valeurs": {
+   "age": 35,
+   "classe": 2,
+   "milesAller": 5,
+   "jours": 4,
+   "semaines": 48,
+   "prixVelo": 1500,
+   "ans": 5,
+   "wh": 500,
+   "whMile": 20,
+   "rangeMi": 40
+  }
+ },
+ "credit": {
+  "pret24": 11.9,
+  "carte": 22.36,
+  "periode": "August 2026",
+  "_source": "fed_g19"
+ }
 }

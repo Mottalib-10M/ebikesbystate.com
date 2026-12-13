@@ -21,6 +21,7 @@ export type Outil =
   | { kind: 'classe' }
   | { kind: 'aides'; etat?: string }
   | { kind: 'trajet' }
+  | { kind: 'financement' }
   | { kind: 'batterie' };
 export interface FAQ { q: string; a: string }
 

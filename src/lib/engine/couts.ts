@@ -25,4 +25,10 @@ export function trajet(t: Trajet): ResultatTrajet {
   const gainMensuel = (voitureAn - electriciteAn) / 12;
   return { milesAn, electriciteAn, veloParAn, voitureAn, ecartAn, ecartTotal: ecartAn * Math.max(1, t.ans), amortiMois: gainMensuel > 0 ? t.prixVelo / gainMensuel : null };
 }
+/** Level monthly payment of a loan, `apr` in percent a year, over `mois` months. */
+export function mensualite(montant: number, apr: number, mois: number): number {
+  if (mois <= 0) return montant;
+  const i = apr / 1200;
+  return i === 0 ? montant / mois : (montant * i) / (1 - (1 + i) ** -mois);
+}
 export const DEFAUTS = { centsKwh: P.electricite.centsKwh, centsMileVoiture: P.irs.centsMile } as const;

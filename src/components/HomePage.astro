@@ -46,7 +46,7 @@ const besoins = BESOINS.map(([id, titre, c]) => { const l = parCategorie(c ?? un
 const marques = [...new Set(MODELES.map((m) => m.brand))].sort();
 const etatsPages = PAGES.filter((p) => p.group === 'etat').map((p) => ({ href: route(p.id, lang), nom: p.en.nav, carte: p.en.card })).sort((a, b) => a.nom.localeCompare(b.nom));
 const guides = PAGES.filter((p) => p.group === 'lois');
-const OUTILS = ['make-your-own-duel', 'e-bike-classes', 'e-bike-battery', 'e-bike-vs-car-cost'];
+const OUTILS = ['e-bike-financing', 'make-your-own-duel', 'e-bike-classes', 'e-bike-battery', 'e-bike-vs-car-cost'];
 const carteOutil = (id: string) => PAGES.find((p) => p.id === id)!.en.card;
 const oui = (b: boolean | null) => (b === null ? 'not settled' : b ? 'Yes' : 'No');
 ---
