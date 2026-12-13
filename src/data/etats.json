@@ -14,7 +14,7 @@
   "insuranceRequired": false,
   "class3MinAge": 16,
   "minAgeAny": null,
-  "helmet": "Class 3: all operators and passengers (Ala. Code § 32-5A-267(j)). Any bicycle: under 16, by the state’s 1995 helmet law (Alabama Department of Public Health).",
+  "helmet": "Class 3: all operators and passengers (§ 32-5A-267(j)). Any bicycle on a public road, path or park: operators and passengers under 16 (§ 32-5A-283). That article defines a bicycle as human-powered (§ 32-5A-281), while § 32-5A-267(a) gives an e-bike rider all the duties of a bicycle rider.",
   "helmetUnderAge": 16,
   "helmetClass3All": true,
   "bikePaths": "E-bikes may be ridden where bicycles are allowed, including bicycle and multi-use paths. After notice and a public hearing, a county or municipality may ban class 1/2 on a path for safety reasons and may ban class 3 on bicycle or multi-use paths. Natural-surface non-motorized trails are outside this rule.",
@@ -56,8 +56,24 @@
     ]
    },
    {
-    "label": "Alabama Department of Public Health, bicycle safety: the state helmet law",
-    "url": "https://www.alabamapublichealth.gov/injuryprevention/assets/inj17bicyclesafety.pdf",
+    "label": "Ala. Code § 32-5A-267 (alison.legislature.state.al.us)",
+    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=32-5A-267",
+    "readOn": "2026-12-13",
+    "facts": [
+     "e-bike: duties, license, insurance"
+    ]
+   },
+   {
+    "label": "Ala. Code § 32-5A-281 (alison.legislature.state.al.us)",
+    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=32-5A-281",
+    "readOn": "2026-12-13",
+    "facts": [
+     "definition of bicycle in the helmet article"
+    ]
+   },
+   {
+    "label": "Ala. Code § 32-5A-283 (alison.legislature.state.al.us)",
+    "url": "https://alison.legislature.state.al.us/code-of-alabama?section=32-5A-283",
     "readOn": "2026-12-13",
     "facts": [
      "helmet under 16"
@@ -69,7 +85,8 @@
   ],
   "autreRegime": null,
   "licenseNote": null,
-  "lu": "Acts 2021-134 and 2024 SB 283"
+  "lu": "Ala. Code §§ 32-5A-267 and 32-5A-281 to 32-5A-283",
+  "casqueNote": "The helmet section speaks of human-powered bicycles; the e-bike section gives e-bike riders the same duties."
  },
  {
   "code": "AK",
@@ -1367,7 +1384,7 @@
   "class3MinAge": 12,
   "minAgeAny": null,
   "helmet": "Class 3: all operators and passengers ($50 fine, waived on proof of helmet purchase). Class 1 and 2: R.S. 32:199 requires a helmet under 12 on a \"bicycle\", but defines bicycle as human-powered; whether it covers e-bikes is not stated.",
-  "helmetUnderAge": null,
+  "helmetUnderAge": 12,
   "helmetClass3All": true,
   "bikePaths": "Allowed wherever bicycles are allowed; an authority with jurisdiction over a shared-use trail or path may ban class 1 or 2 after notice and public hearing, and may ban class 3. Natural dirt-surface nonmotorized trails are regulated by the agency in charge.",
   "class3OnPaths": "yes",
@@ -1411,13 +1428,12 @@
    }
   ],
   "unverified": [
-   "sidewalks",
-   "helmetUnderAge"
+   "sidewalks"
   ],
   "autreRegime": null,
   "licenseNote": null,
   "lu": "La. R.S. 32:1, 32:199 and 32:204",
-  "casqueNote": "Louisiana requires one under 12 on a bicycle (R.S. 32:199); that section defines a bicycle as human-powered, so whether it covers an e-bike is not stated.",
+  "casqueNote": "The helmet section speaks of human-powered bicycles; the e-bike section gives e-bike riders the same duties.",
   "papiersDeduits": true
  },
  {

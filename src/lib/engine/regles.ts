@@ -91,7 +91,7 @@ const oui = (b: boolean | null, si: string, non: string, inconnu = 'not settled 
 export function casque(e: Etat, classe: Classe, age: number): { requis: boolean | null; texte: string } {
   if (e.helmetTous) return { requis: true, texte: `Required in ${e.name} at any age, on every class.` };
   if (classe === 3 && e.helmetClass3All) return { requis: true, texte: `Required on a class 3 at any age in ${e.name}.` };
-  if (e.helmetUnderAge !== null && age < e.helmetUnderAge) return { requis: true, texte: `Required in ${e.name} for riders under ${e.helmetUnderAge}.` };
+  if (e.helmetUnderAge !== null && age < e.helmetUnderAge) return { requis: true, texte: `Required in ${e.name} for riders under ${e.helmetUnderAge}.${e.casqueNote ? ` ${e.casqueNote}` : ''}` };
   if (classe === 3 && e.helmetClass3Under && age < e.helmetClass3Under) return { requis: true, texte: `Required on a class 3 in ${e.name} for riders under ${e.helmetClass3Under}.${e.casqueNote ? ` ${e.casqueNote}` : ''}` };
   const ageIncertain = e.helmetUnderAge === null && e.unverified.includes('helmetUnderAge');
   const c3Incertain = classe === 3 && e.helmetClass3All === null;
