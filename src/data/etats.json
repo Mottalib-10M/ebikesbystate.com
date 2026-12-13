@@ -2064,7 +2064,7 @@
   "helmetClass3All": true,
   "bikePaths": "Low-speed e-bikes may use bicycle paths unless a local government or state agency prohibits it; not on unsurfaced natural-tread non-motorized trails unless allowed (C.39:4-14.16 d-e).",
   "class3OnPaths": null,
-  "sidewalks": "Riding prohibited on sidewalks (NJMVC e-bike manual 2026); low-speed e-bikes may be parked on a sidewalk without impeding pedestrians (C.39:4-14.16 a).",
+  "sidewalks": "Riding prohibited on sidewalks, says the New Jersey Motor Vehicle Commission; low-speed e-bikes may be parked there if people can still walk by.",
   "labelRequired": true,
   "notes": [
    "No class 1/2/3 system: \"low-speed electric bicycle\" = pedal assist only, cutting out at 20 mph. Throttle bikes and pedal-assist bikes from 21 to 28 mph are \"motorized bicycles\" (moped regime). Bikes over 750 W able to exceed 28 mph = \"electric motorized bicycle\" = motorcycle.",
@@ -2121,7 +2121,7 @@
    "maxWatts"
   ],
   "autreRegime": "New Jersey has its own categories: a pedal-assist bike that stops helping at 20 mph is a low-speed e-bike; throttle bikes and 28 mph bikes are motorized bicycles. Since January 2026 every e-bike must be registered, and riders need to be 15 with a license.",
-  "licenseNote": "Required: a driver’s license, or an e-bike or moped license (available from 15), under P.L.2025, c.285."
+  "licenseNote": "Required: a driver’s license, or an e-bike or moped license (available from 15)."
  },
  {
   "code": "NM",

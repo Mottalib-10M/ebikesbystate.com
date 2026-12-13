@@ -20,7 +20,7 @@ const { m, versions } = Astro.props;
 const n = nomModele(m), c = classeModele(m), f = forces(m), duels = duelsAvec(m.slug);
 const cls = (c.mixte ? 2 : c.classe) as Classe | null;
 const non = (k: Classe, age: number) => ETATS.filter((e) => verdict(e, k, age).ton === 'defavorable').length;
-const papiers = ETATS.filter((e) => e.licenseRequired || e.registrationRequired).map((e) => e.name);
+const papiers = ETATS.filter((e) => e.licenseRequired || e.registrationRequired).map((e) => `${e.name} asks for ${[e.licenseRequired && 'a license', e.registrationRequired && 'a registration'].filter(Boolean).join(' and ')}`);
 const cargo = m.category.includes('cargo');
 // Programs that pay a standard amount on this price, best first; an income-only program is not promised to everyone.
 const aides = m.priceUsd === null ? [] : AIDES.filter((a) => actif(a) && a.status !== 'unclear' && !(a.eligibility?.includes('class 1 or 2') && (m.topAssistMph ?? 0) > 20) && (a.priceCap === null || m.priceUsd! <= a.priceCap)).map((a) => ({ a, v: montant(a, m.priceUsd!, false, cargo) })).filter((x): x is { a: typeof x.a; v: number } => !!x.v).sort((x, y) => y.v - x.v).slice(0, 3);
@@ -51,7 +51,7 @@ const wh = whParMile(m);
     <ul class="m-0 list-none space-y-2.5 p-0 text-base text-navy-900">
       <li><strong>Its class:</strong> {c.inconnu ? `not printed on the maker’s page${classeParVitesse(m) && `; ${classeParVitesse(m)}`}. The label on the frame decides.` : c.pourquoi}</li>
       {cls && <li><strong>Who may drive it:</strong> {non(cls, 35) ? `an adult may in all but ${non(cls, 35)} states` : `no state law we read stops an adult`}; a 14-year-old may not in {non(cls, 14)} states (this is the driver’s age, not a passenger’s){c.mixte ? `, and in ${non(3, 14)} once it is set to class 3` : ''}.</li>}
-      <li><strong>License and plate:</strong> {papiers.length ? `a license or a registration is required in ${papiers.join(', ')}; check your state for the others` : 'none required by the laws we read'}.</li>
+      <li><strong>License and plate:</strong> {papiers.length ? `${papiers.join('; ')}. For any other state, use the law checker` : 'none required by the laws we read'}.</li>
       {m.passager && <li><strong>Carrying a child:</strong> {m.passager}</li>}
       {aides.length > 0 ? <li><strong>Largest open rebates on {usdRond(m.priceUsd)}:</strong> {aides.map(({ a, v }, i) => `${i ? '; ' : ''}${usdRond(v)} in ${a.area ? `${a.area}, ` : ''}${ETATS.find((e) => e.code === a.state)!.name}`).join('')}. Each has its own conditions.</li> : m.priceUsd !== null && <li><strong>Rebates:</strong> no open program pays a standard amount on this price; income-based ones may.</li>}
       {m.batteryWh && <li><strong>A full charge:</strong> {(coutCharge(m.batteryWh, P.electricite.centsKwh) * 100).toFixed(1)}¢ at the U.S. average price{wh ? `, and ${wh.toFixed(1)} Wh for each mile of the top range claimed` : ''}.</li>}

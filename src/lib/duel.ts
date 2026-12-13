@@ -24,7 +24,7 @@ export function classeCourte(m: Modele): string {
 }
 /** The three figures of a card (never more): price, class, then weight, else claimed range, else battery. */
 export function chiffresCarte(m: Modele): Array<[string, string]> {
-  const tiers: [string, string] = m.weightLb ? [`${n0(m.weightLb)} lb`, 'weight'] : m.rangeMaxMi ? [`${n0(m.rangeMaxMi)} mi`, 'claimed range'] : m.batteryWh ? [`${n0(m.batteryWh)} Wh`, 'battery'] : ['–', 'weight not published'];
+  const tiers: [string, string] = m.weightLb ? [`${n0(m.weightLb)} lb`, 'weight'] : m.rangeMaxMi ? [`${n0(m.rangeMaxMi)} mi`, 'range'] : m.batteryWh ? [`${n0(m.batteryWh)} Wh`, 'battery'] : ['–', 'weight not published'];
   return [[usdRond(m.priceUsd), enOffre(m) ? 'sale price' : 'maker’s price'], [classeCourte(m), 'class'], tiers];
 }
 
