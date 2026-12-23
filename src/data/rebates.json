@@ -19,7 +19,7 @@
   "name": "WE-Bike e-bike rebate (second round)",
   "status": "open",
   "area": null,
-  "statusDetail": "Apply until March 29, 2027; monthly lottery on the second Monday, next on December 14, 2026. The program says every $300 applicant is selected; a limited number of $1,200 rebates remain.",
+  "statusDetail": "Apply until March 29, 2027; monthly lottery on the second Monday, next on January 11, 2027. The program says every $300 applicant is selected; a limited number of $1,200 rebates remain.",
   "incomeRule": "Household income at or under 80% of the county median",
   "eligibility": [
    "Washington resident",
@@ -217,14 +217,14 @@
   "officialUrl": "https://www.sfpuc.gov/electrify-my-ride",
   "readOn": "2026-12-12",
   "unverified": [
-   "année de l'ouverture du 15 décembre",
+   "année de l'ouverture du 4 janvier (page lue le 2026-12-23)",
    "seuil de revenu",
-   "statut réel au 2026-12-12"
+   "statut réel au 2026-12-23"
   ],
   "name": "Electrify My Ride e-bike rebate",
   "status": "unclear",
   "area": "San Francisco (SFPUC Power customers)",
-  "statusDetail": "The page announces monthly lotteries open to all SFPUC Power customers with applications “starting December 15”, without giving the year.",
+  "statusDetail": "The page, read on December 23, 2026, announces a monthly lottery open to all SFPUC Power customers, with applications “available starting January 4”, without giving the year.",
   "incomeRule": "Higher amount for lower incomes (limit not published)",
   "eligibility": [
    "SFPUC Power electricity customer"
@@ -890,7 +890,7 @@
   "name": "Ava Bike Electric",
   "status": "open",
   "area": "Alameda County, and Ava customers in San Joaquin County",
-  "statusDetail": "Monthly lottery on the fourth Tuesday, next on December 22, 2026. Not drawn? You stay in for the next two draws.",
+  "statusDetail": "Monthly lottery on the fourth Tuesday, next on January 26, 2027. Not drawn? You stay in for the next two draws.",
   "incomeRule": "Household enrolled in CARE, FERA or the Energy Assistance Program (EAP)",
   "eligibility": [
    "18 or older",

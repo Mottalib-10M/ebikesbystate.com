@@ -36,22 +36,16 @@
   "relireLe": "2027-01-19"
  },
  {
-  "page": "/en/rad-radrunner-plus/",
-  "chiffre": "Rad RadRunner Plus price $1,699 is a holiday offer valid until December 13, 2026: reread the list price",
-  "source": "radpowerbikes.com product page",
-  "relireLe": "2026-12-14"
- },
- {
   "page": "/en/california-e-bike-incentive/",
-  "chiffre": "Ava Bike Electric: next lottery December 22, 2026, then fourth Tuesday; date written in the page and rebates.json",
+  "chiffre": "Ava Bike Electric: next lottery January 26, 2027 (read on avaenergy.org on 2026-12-23), then fourth Tuesday (February 23, 2027); date written in the page and rebates.json",
   "source": "avaenergy.org/bike-electric",
-  "relireLe": "2026-12-23"
+  "relireLe": "2027-01-27"
  },
  {
   "page": "/en/washington-e-bike-rebate/",
-  "chiffre": "WE-Bike: next draw December 14, 2026 (second Monday); number of $1,200 rebates left",
+  "chiffre": "WE-Bike: next selection January 11, 2027 (read on the program site on 2026-12-23), then second Monday (February 8, 2027); number of $1,200 rebates left",
   "source": "ebikerebate.wsdot-sites.com",
-  "relireLe": "2026-12-15"
+  "relireLe": "2027-01-12"
  },
  {
   "page": "/en/e-bike-rebates/",
@@ -91,9 +85,9 @@
  },
  {
   "page": "/en/california-e-bike-incentive/",
-  "chiffre": "SFPUC Electrify My Ride: confirm the lottery opening of December 15",
+  "chiffre": "SFPUC Electrify My Ride: the page read on 2026-12-23 says applications “available starting January 4” (no year): confirm the lottery opening, the income limit and the status",
   "source": "sfpuc.gov/electrify-my-ride",
-  "relireLe": "2026-12-16"
+  "relireLe": "2027-01-05"
  },
  {
   "page": "/en/e-bike-laws-utah/",
