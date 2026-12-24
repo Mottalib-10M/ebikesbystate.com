@@ -1,11 +1,11 @@
 import { defineGuide } from '../../lib/guide-types';
 import { aide, usd0, lienAide, tableApres } from '../../lib/blocs';
-import { cumulDenver } from '../../lib/engine/aides';
+import { cumulDenver, standardAu } from '../../lib/engine/aides';
 
 const D = () => aide('co-denver');
 const C = () => aide('co-tax-credit');
-const cumul = (prix: number) => cumulDenver(prix, D().amountIncomeQualified!, C().amountStandard!, D().combineCap!);
-const somme = () => D().amountIncomeQualified! + C().amountStandard!;
+const cumul = (prix: number) => cumulDenver(prix, D().amountIncomeQualified!, standardAu(C())!, D().combineCap!);
+const somme = () => D().amountIncomeQualified! + standardAu(C())!;
 const seuil = () => somme() / (D().combineCap! / 100);
 
 export default defineGuide({
@@ -18,7 +18,7 @@ export default defineGuide({
     description: 'Denver e-bike rebate: all 2026 vouchers are claimed and a waitlist is open. See the $675 amount, the income cap by household, the 80% limit and the documents.',
     h1: 'Denver e-bike rebate: fully claimed for 2026, waitlist open',
     intro: () => `The Denver e-bike rebate is fully claimed for 2026. New applicants join a waiting list and may receive a voucher that someone else let expire. It is worth ${usd0(D().amountIncomeQualified)} on a standard e-bike, for households at or under the city’s median income.`,
-    resume: (h) => `Denver’s e-bike voucher takes ${usd0(D().amountIncomeQualified)} off a standard e-bike at a participating shop. The city says all 2026 rebates have been claimed, and its page read on ${h.date(D().readOn)} gives no date or amount for 2027. What is left is the waiting list: a voucher not used in time goes to the next person, who hears by email and has 45 days to buy. To qualify you must live in the City and County of Denver, be at least 16, and have a household income at or under ${usd0(100800)} for one person or ${usd0(144000)} for four. The shop can add the state tax credit discount of ${usd0(C().amountStandard)}, for ${usd0(somme())} in total, but the two together may not pay more than ${D().combineCap}% of the bike’s price. Under about ${usd0(seuil())}, that limit decides the amount. Denver does not repay a bike bought without a voucher. Until a new round is announced, the Colorado discount alone is the sure one, since it has no income test and no draw.`,
+    resume: (h) => `Denver’s e-bike voucher takes ${usd0(D().amountIncomeQualified)} off a standard e-bike at a participating shop. The city says all 2026 rebates have been claimed, and its page read on ${h.date(D().readOn)} gives no date or amount for 2027. What is left is the waiting list: a voucher not used in time goes to the next person, who hears by email and has 45 days to buy. To qualify you must live in the City and County of Denver, be at least 16, and have a household income at or under ${usd0(100800)} for one person or ${usd0(144000)} for four. The shop can add the state tax credit discount of ${usd0(standardAu(C()))}, for ${usd0(somme())} in total, but the two together may not pay more than ${D().combineCap}% of the bike’s price. Under about ${usd0(seuil())}, that limit decides the amount. Denver does not repay a bike bought without a voucher. Until a new round is announced, the Colorado discount alone is the sure one, since it has no income test and no draw.`,
     faqs: () => [
       { q: 'When does the next Denver e-bike rebate open?', a: 'The city had not published a 2027 release date when we read its page in December 2026. In earlier years vouchers were released on set days at 11 a.m. and claimed very quickly. Subscribe to the newsletter on the city’s page for a reminder, create your Submittable account ahead of time, and have the two documents ready as files under 5 MB.' },
       { q: 'What is the income limit for the Denver e-bike voucher?', a: 'The household must be at or under the area median income: $100,800 for one person, $115,200 for two, $129,600 for three, $144,000 for four, $155,600 for five and $167,100 for six or more. The city accepts the first page of last year’s Form 1040, or proof of certain programs such as CARE or SSI. It does not accept SNAP, Medicaid or W-2 papers.' },
@@ -37,7 +37,7 @@ ${h.table(['Point', 'Rule'], [
   ['Official page', lienAide(D(), 'City and County of Denver')],
 ], `Read on ${h.date(D().readOn)}.`, ['l', 'l'])}
 <h2>How much comes off, by price</h2>
-<p>On paper the discount is ${usd0(somme())}: ${usd0(D().amountIncomeQualified)} from the city and ${usd0(C().amountStandard)} from the state. In practice the ${D().combineCap}% ceiling cuts it on the cheapest bikes. The city gives the example of a ${usd0(1000)} bike, on which the two pay ${usd0(cumul(1000))}. The full amount is reached at ${usd0(seuil())}.</p>
+<p>On paper the discount is ${usd0(somme())}: ${usd0(D().amountIncomeQualified)} from the city and ${usd0(standardAu(C()))} from the state. In practice the ${D().combineCap}% ceiling cuts it on the cheapest bikes. The city gives the example of a ${usd0(1000)} bike, on which the two pay ${usd0(cumul(1000))}. The full amount is reached at ${usd0(seuil())}.</p>
 ${h.table(['Bike price', 'City and state together', 'Left to pay, before tax'], [700, 1000, 1125, 1500, 2500, 4000].map((p) => [usd0(p), usd0(cumul(p)), usd0(p - cumul(p))]), `${D().combineCap}% of the price, or ${usd0(somme())}, whichever is smaller. 2026 amounts.`, ['r', 'r', 'r'])}
 <h2>Real bikes after the two discounts</h2>
 <p>Here are the bikes on this site, left to pay if you held a voucher today. The assumption is a participating shop that carries the model at the maker’s US price. Full-suspension mountain bikes are missing because Denver excludes them. Motors over 750 W are out too.</p>

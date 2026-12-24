@@ -8,6 +8,9 @@ on:
   workflow_run:
     workflows: [update-data]
     types: [completed]
+  # January 1, 2027: dated amounts (Colorado credit) follow the build day.
+  schedule:
+    - cron: '17 8 1,2 1 *'
   workflow_dispatch:
 
 permissions:

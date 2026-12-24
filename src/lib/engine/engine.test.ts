@@ -192,3 +192,51 @@ describe('rules read in the notes and once missing from the answer (audit of 202
   it('class 3 helmet under 18 (21 in Arkansas)', () => { for (const c of ['CO', 'IN', 'MI', 'NH', 'NC', 'ND', 'SD']) { expect(casque(e(c), 3, 17).requis, c).toBe(true); expect(casque(e(c), 3, 18).requis, c).toBe(false); } expect(casque(e('AR'), 3, 20).requis).toBe(true); });
   it('every state says what was searched', () => ETATS.forEach((x) => expect(x.lu?.length, x.code).toBeGreaterThan(5)));
 });
+
+import { AIDES as TOUTES, montant as montantAu, standardAu, hausseFaite, aideAu } from './aides';
+describe('Colorado tax credit: dated raise (Colorado Energy Office, read 2026-12-24)', () => {
+  const co = TOUTES.find((a) => a.id === 'co-tax-credit')!;
+  it('$225 through December 31, 2026, $450 from January 1, 2027', () => {
+    expect(standardAu(co, '2026-12-31')).toBe(225);
+    expect(standardAu(co, '2027-01-01')).toBe(450);
+    expect(hausseFaite(co, '2026-12-31')).toBe(false);
+    expect(hausseFaite(co, '2027-01-01')).toBe(true);
+    expect(montantAu(co, 1500, false, false, '2026-12-31')).toBe(225);
+    expect(montantAu(co, 1500, false, false, '2027-01-01')).toBe(450);
+  });
+  it('a program without an announced raise never changes with the date', () => {
+    const wa = TOUTES.find((a) => a.id === 'wa-wsdot')!;
+    expect(montantAu(wa, 1500, false, false, '2027-06-01')).toBe(montantAu(wa, 1500, false, false, '2026-12-01'));
+  });
+});
+
+import { auJour, cellule as celluleAge, verdict as verdictAge } from './regles';
+import BRUT from '../../data/etats.json';
+describe('ages set by a signed law on January 1, 2027 (Illinois P.A. 104-0854, Oregon Laws 2026 ch. 101, read 2026-12-24)', () => {
+  const au = (code: string, jour: string) => auJour((BRUT as unknown as Etat[]).find((x) => x.code === code)!, jour);
+  it('Illinois: class 1 and 2 from 15, class 3 stays at 16', () => {
+    expect(au('IL', '2026-12-31').minAgeAny).toBeNull();
+    const n = au('IL', '2027-01-01');
+    expect(verdictAge(n, 1, 14).reponse).toBe('No: 15 or older in Illinois');
+    expect(verdictAge(n, 2, 15).ton).not.toBe('defavorable');
+    expect(verdictAge(n, 3, 14).reponse).toBe('No: class 3 is 16+ in Illinois');
+    expect(verdictAge(n, 3, 15).ton).toBe('defavorable');
+    expect(verdictAge(n, 3, 16).ton).not.toBe('defavorable');
+  });
+  it('Oregon: 16 for every class, then 14 on a class 1 only', () => {
+    expect(verdictAge(au('OR', '2026-12-31'), 1, 15).ton).toBe('defavorable');
+    const n = au('OR', '2027-01-01');
+    expect(verdictAge(n, 1, 14).reponse).toBe('Yes, with a helmet');
+    expect(verdictAge(n, 1, 13).ton).toBe('defavorable');
+    expect(verdictAge(n, 2, 15).reponse).toBe('No: class 2 is 16+ in Oregon');
+    expect(verdictAge(n, 3, 15).ton).toBe('defavorable');
+    expect(celluleAge(n, 'minAgeAny')).toBe('14; 16 on a class 2');
+  });
+  it('a program is closed the day after its published end date', () => {
+    const p = { ...TOUTES[0], status: 'open' as const, closes: '2026-12-31' };
+    expect(aideAu(p, '2026-12-31').status).toBe('open');
+    expect(aideAu(p, '2027-01-01').status).toBe('closed');
+    expect(aideAu({ ...p, closes: null }, '2027-01-01').status).toBe('open');
+  });
+  it('no other state changes', () => { for (const x of BRUT as unknown as Etat[]) if (!['IL', 'OR'].includes(x.code)) expect(auJour(x, '2027-01-01')).toBe(x); });
+});

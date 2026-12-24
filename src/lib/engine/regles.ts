@@ -34,6 +34,8 @@ export interface Etat {
   helmetTous?: boolean;
   /** What to add to the helmet line: local option, general law whose text we could not open. */
   casqueNote?: string;
+  /** Fields that change on a date already set by a signed law (Illinois and Oregon ages, January 1, 2027). */
+  bascule?: { le: string; champs: Partial<Etat> };
   /** No exemption sentence: the papers follow from the e-bike not being a motor vehicle. */
   papiersDeduits?: boolean;
 }
@@ -42,7 +44,11 @@ export const ageSeul = (e: Etat, c: Classe): number | null => { const v = [c ===
 /** The adult-supervision rule that opens a class to this rider, if any. */
 export const sousAdulte = (e: Etat, c: Classe, age: number) => (e.minAgeAny !== null && age < e.minAgeAny ? undefined : e.surveillance?.find((s) => s.classes.includes(c) && age < s.moinsDe));
 
-export const ETATS: Etat[] = (RAW as unknown as Etat[]).slice().sort((a, b) => a.name.localeCompare(b.name));
+/** Day whose rules apply: the build day, the same in the static page and in the browser (the site is rebuilt on January 1 and 2). */
+export const JOUR = typeof __BUILD_DAY__ !== 'undefined' ? __BUILD_DAY__ : new Date().toISOString().slice(0, 10);
+export const enVigueur = (le: string, jour: string = JOUR) => jour >= le;
+export const auJour = (e: Etat, jour: string = JOUR): Etat => (e.bascule && enVigueur(e.bascule.le, jour) ? { ...e, ...e.bascule.champs } : e);
+export const ETATS: Etat[] = (RAW as unknown as Etat[]).map((e) => auJour(e)).sort((a, b) => a.name.localeCompare(b.name));
 export const CODES = ETATS.map((e) => e.code);
 export const etat = (code: string): Etat | undefined => ETATS.find((e) => e.code === code);
 export const nomEtat = (code: string) => etat(code)?.name ?? code;
@@ -147,8 +153,9 @@ export function verdict(e: Etat, classe: Classe, age: number): Verdict {
     reponse = papiers ? `A ${papiers} ${papiers.includes(' and ') ? 'are' : 'is'} required in ${e.name}` : `${e.name} has its own rule: read it below`;
     avertissements.push(e.autreRegime ?? `${e.name} does not use the three e-bike classes; read the state rule below before you ride.`);
   }
-  if (e.minAgeAny !== null && age < e.minAgeAny) { ton = 'defavorable'; reponse = `No: ${e.minAgeAny} or older in ${e.name}`; }
   const adulte = sousAdulte(e, classe, age), seul = ageSeul(e, classe);
+  // Below every age, the answer names the age of the class asked for, which may be higher (Illinois 2027: 15, but 16 on a class 3).
+  if (e.minAgeAny !== null && age < e.minAgeAny) { ton = 'defavorable'; reponse = seul !== null && seul > e.minAgeAny ? `No: class ${classe} is ${seul}+ in ${e.name}` : `No: ${e.minAgeAny} or older in ${e.name}`; }
   if (ton !== 'defavorable' && adulte) { ton = 'attention'; reponse = 'Only with an adult supervising'; avertissements.push(`Under ${adulte.moinsDe}, ${e.name} allows a class ${classe} only ${adulte.qui}.`); }
   else if (ton !== 'defavorable' && classe !== 1 && seul !== null && age < seul) { ton = 'defavorable'; reponse = `No: class ${classe} is ${seul}+ in ${e.name}`; }
   // Never a bare « Yes » on a rule the state text did not settle (coordinator, 2026-12-12): the answer says so.
@@ -184,6 +191,7 @@ export const cellule = (e: Etat, champ: 'class3MinAge' | 'minAgeAny' | 'helmetUn
   const v = e[champ], s = e.surveillance?.find((x) => (champ === 'class3MinAge' ? x.classes.includes(3) : champ === 'minAgeAny' && !x.classes.includes(3)));
   if (champ === 'class3MinAge' && s) return `${s.moinsDe}; younger with an adult`;
   if (champ === 'minAgeAny' && s) return `${v ?? ''}; under ${s.moinsDe} with a parent`;
+  if (champ === 'minAgeAny' && v !== null && e.class2MinAge) return `${v}; ${e.class2MinAge} on a class 2`;
   if (champ === 'minAgeAny' && v === null && e.class2MinAge) return `${e.class2MinAge} on a class 2${e.surveillance ? '; younger with an adult' : ''}`;
   return v !== null ? String(v) : e.unverified.includes(champ) || e.threeClass === null ? 'not settled' : 'no rule found';
 };

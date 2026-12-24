@@ -3,6 +3,7 @@
  * that runs it, with its status on the reading date. The only place a rebate amount is chosen (RECETTE §17.9-4).
  */
 import RAW from '../../data/rebates.json';
+import { JOUR } from './regles';
 
 export type Statut = 'open' | 'waitlist' | 'upcoming' | 'closed' | 'paused' | 'unclear';
 export interface Aide {
@@ -37,7 +38,13 @@ export interface Aide {
   /** Who the amount is for, when the area does not fit in a sentence. */
   lieu?: string;
 }
-export const AIDES: Aide[] = (RAW as unknown as Aide[]).slice().sort((a, b) => a.state.localeCompare(b.state) || a.name.localeCompare(b.name));
+/** Standard amount on a given day: `amountStandard` until an announced raise applies (Colorado: $450 from 2027-01-01). */
+export const standardAu = (a: Aide, jour: string = JOUR): number | null => (a.hausse && jour >= a.hausse.le ? a.hausse.montant : a.amountStandard);
+/** True once the announced raise applies: the texts then name the new amount as the current one. */
+export const hausseFaite = (a: Aide, jour: string = JOUR) => !!a.hausse && jour >= a.hausse.le;
+/** A program whose published end date has passed is no longer shown as open (Burlington, Minnesota Power, Rochester, Bentonville: December 31, 2026). */
+export const aideAu = (a: Aide, jour: string = JOUR): Aide => (a.status === 'open' && a.closes && a.closes.length === 10 && a.closes < jour ? { ...a, status: 'closed' } : a);
+export const AIDES: Aide[] = (RAW as unknown as Aide[]).map((a) => aideAu(a)).sort((a, b) => a.state.localeCompare(b.state) || a.name.localeCompare(b.name));
 export const STATUT: Record<Statut, string> = { open: 'Open', waitlist: 'Waitlist', upcoming: 'Not open yet', closed: 'Closed', paused: 'Paused', unclear: 'Status not confirmed' };
 export const actif = (a: Aide) => a.status === 'open' || a.status === 'waitlist' || a.status === 'upcoming' || a.status === 'unclear';
 export const aidesEtat = (code: string) => AIDES.filter((a) => a.state === code || !!a.autresEtats?.includes(code));
@@ -48,9 +55,9 @@ export const etatsAvecAide = () => [...new Set(AIDES.filter(actif).map((a) => a.
  * Amount a buyer can expect from one program: the income-qualified amount when the buyer says the household qualifies
  * and the program has one, else the standard amount, capped by a share of the price when the program sets one.
  */
-export function montant(a: Aide, prix: number, revenuModeste: boolean, cargo = false): number | null {
+export function montant(a: Aide, prix: number, revenuModeste: boolean, cargo = false, jour: string = JOUR): number | null {
   const iq = revenuModeste && a.amountIncomeQualified !== null;
-  let m: number | null = iq ? a.amountIncomeQualified : a.amountStandard;
+  let m: number | null = iq ? a.amountIncomeQualified : standardAu(a, jour);
   if (a.paliers) { const p = a.paliers.find((b) => prix >= b.min && (b.max === null || prix <= b.max)); m = p ? (iq ? p.iq : p.std) : 0; }
   if (m === null) return null;
   if (cargo && a.amountCargoExtra) m += a.amountCargoExtra;

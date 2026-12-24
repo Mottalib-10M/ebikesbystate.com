@@ -1,19 +1,19 @@
 [
  {
   "page": "/en/e-bike-rebates/",
-  "chiffre": "Colorado e-bike tax credit: $450 off from January 1, 2027 (now $225)",
+  "chiffre": "Colorado e-bike tax credit: $225 becomes $450 automatically on January 1, 2027 (rebuild on January 1 and 2): check online that the pages show $450",
   "source": "Colorado Energy Office, energyoffice.colorado.gov/ebike-tax-credit",
   "relireLe": "2027-01-02"
  },
  {
   "page": "/en/e-bike-laws-illinois/",
-  "chiffre": "Illinois minimum age 15 for class 1 and 2 (P.A. 104-0854) takes effect January 1, 2027: set minAgeAny in etats.json",
+  "chiffre": "Illinois minimum age 15 for class 1 and 2 (P.A. 104-0854): switches automatically on January 1, 2027 (field bascule in etats.json): check the checker and the page online",
   "source": "ilga.gov, Public Act 104-0854",
   "relireLe": "2027-01-02"
  },
  {
-  "page": "/en/",
-  "chiffre": "Oregon class 1 allowed from age 14 from January 1, 2027 (2026 c.101, HB 4007)",
+  "page": "/en/e-bike-laws-oregon/",
+  "chiffre": "Oregon class 1 from age 14, class 2 and 3 from 16 (2026 c.101, HB 4007): switches automatically on January 1, 2027 (field bascule in etats.json): check the checker and the page online",
   "source": "oregonlegislature.gov",
   "relireLe": "2027-01-02"
  },
@@ -25,7 +25,7 @@
  },
  {
   "page": "/en/e-bike-rebates/",
-  "chiffre": "Burlington Electric e-bike rebate offer ends December 31, 2026: renewed or closed",
+  "chiffre": "Burlington Electric e-bike rebate offer ends December 31, 2026: renewed or closed (shown as closed automatically from January 1, 2027)",
   "source": "burlingtonelectric.com/ebike",
   "relireLe": "2027-01-02"
  },
@@ -49,19 +49,19 @@
  },
  {
   "page": "/en/e-bike-rebates/",
-  "chiffre": "Minnesota Power and Rochester Public Utilities: 2026 offers end December 31, 2026; 2027 offers to read",
+  "chiffre": "Minnesota Power and Rochester Public Utilities: 2026 offers end December 31, 2026; 2027 offers to read (shown as closed automatically from January 1, 2027)",
   "source": "mnpower.com, rpu.org",
   "relireLe": "2027-01-04"
  },
  {
   "page": "/en/e-bike-rebates/",
-  "chiffre": "Bentonville rebate: 2026 sign-up ends with the year; Arkansas Tri-Region next draw date",
+  "chiffre": "Bentonville rebate: 2026 sign-up ends with the year; Arkansas Tri-Region next draw date (shown as closed automatically from January 1, 2027)",
   "source": "bentonvilleebikes.aptim.com, metroplan.org",
   "relireLe": "2027-01-04"
  },
  {
   "page": "/en/colorado-e-bike-rebate/",
-  "chiffre": "Colorado discount goes to $450: move the 2026 amount to the past, net price table included",
+  "chiffre": "Colorado discount: texts and net price table switch by date to $450; once checked, the 2026 wording can be removed from the code",
   "source": "energyoffice.colorado.gov/ebike-tax-credit",
   "relireLe": "2027-01-02"
  },

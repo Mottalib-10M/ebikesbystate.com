@@ -8,7 +8,7 @@ import NumberField from '../ui/NumberField';
 import Toggle from '../ui/Toggle';
 import { Shell, Head, Note, EtapeSuivante } from '../calc/kit';
 import { ETATS, etat as fiche } from '../../lib/engine/regles';
-import { actif, aidesEtat, aidesPour, AILLEURS, ensemble, lieuAide, STATUT, surSelection, type Aide } from '../../lib/engine/aides';
+import { actif, aidesEtat, aidesPour, AILLEURS, ensemble, hausseFaite, lieuAide, STATUT, surSelection, type Aide } from '../../lib/engine/aides';
 import { P } from '../../lib/engine/params';
 import { CLE_ETAT } from './RulesTool';
 import { readParams } from '../../lib/url-state';
@@ -32,7 +32,7 @@ function etape(a?: Aide): { texte: string; lien?: [string, string] } {
 }
 
 /** The program that needs no selection, for a reader who is not drawn or cannot wait. */
-const secours = (a: Aide, m: number) => ` Not selected, or no time to wait? ${a.name}: ${usd(m)}${a.hausse && P.retrieved_at < a.hausse.le ? `, or ${usd(a.hausse.montant)} from ${jour(a.hausse.le)}` : ''}.`;
+const secours = (a: Aide, m: number) => ` Not selected, or no time to wait? ${a.name}: ${usd(m)}${a.hausse && !hausseFaite(a) ? `, or ${usd(a.hausse.montant)} from ${jour(a.hausse.le)}` : ''}.`;
 const quand = (a: Aide) => (a.status === 'waitlist' ? 'Waitlist only for now.' : `${/lottery/i.test(`${a.howItWorks} ${a.statusDetail}`) ? 'Not certain until you are selected in the lottery.' : 'You sign up first.'}${a.status === 'upcoming' && a.opens ? ` Sign-up opens ${jour(a.opens)}.` : ''}`);
 
 export default function RebateTool({ id, etat: etatPage, financementHref }: Props) {

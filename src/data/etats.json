@@ -1038,6 +1038,7 @@
  },
  {
   "code": "IL",
+  "bascule": {"le": "2027-01-01", "champs": {"minAgeAny": 15}},
   "name": "Illinois",
   "threeClass": true,
   "definitionCite": "625 ILCS 5/1-140.10",
@@ -2666,6 +2667,7 @@
  },
  {
   "code": "OR",
+  "bascule": {"le": "2027-01-01", "champs": {"minAgeAny": 14, "class2MinAge": 16}},
   "name": "Oregon",
   "threeClass": true,
   "definitionCite": "Or. Rev. Stat. § 801.258",

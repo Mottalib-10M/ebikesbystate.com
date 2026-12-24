@@ -1,13 +1,13 @@
 import { defineGuide, type Helpers } from '../../lib/guide-types';
 import { aide, nom, usd0, ouverts, clos, statut, tarifAide, lienAide } from '../../lib/blocs';
-import { AIDES, actif, type Aide } from '../../lib/engine/aides';
+import { AIDES, actif, standardAu, type Aide } from '../../lib/engine/aides';
 import { dateLongue } from '../../lib/helpers';
 
 /** Last reading day of the programs, and the dated conditions of one program in a sentence. */
 const LU = AIDES.map((a) => a.readOn).sort().at(-1)!;
 const conditions = (a: Aide) => [a.statusDetail, a.incomeRule ? `Higher amount: ${a.incomeRule.charAt(0).toLowerCase()}${a.incomeRule.slice(1)}.` : null, a.eligibility.length ? `For: ${a.eligibility.join('; ')}.` : null].filter(Boolean).join(' ');
 const PAGE: Record<string, string> = { 'co-tax-credit': 'colorado-e-bike-rebate', 'co-ceo-rebate': 'colorado-e-bike-rebate', 'co-denver': 'denver-e-bike-rebate', 'wa-wsdot': 'washington-e-bike-rebate', 'ca-carb-ebip': 'california-e-bike-incentive', 'ca-ava': 'california-e-bike-incentive', 'tx-austin-energy': 'austin-energy-e-bike-rebate' };
-const tableau = (h: Helpers, l: Aide[]) => h.table(['Program', 'Where', 'Status', 'Standard', 'Income-qualified', 'Dates and conditions', 'Read on'], l.map((a) => [`${lienAide(a)}${PAGE[a.id] ? `<br>${h.a(PAGE[a.id], 'Details')}` : ''}`, a.area ?? nom(a.state), statut(a), tarifAide(a.amountStandard), tarifAide(a.amountIncomeQualified), conditions(a), dateLongue(a.readOn)]), 'The program name opens the official page. A dash: the program has no amount for that tier, or does not publish it.');
+const tableau = (h: Helpers, l: Aide[]) => h.table(['Program', 'Where', 'Status', 'Standard', 'Income-qualified', 'Dates and conditions', 'Read on'], l.map((a) => [`${lienAide(a)}${PAGE[a.id] ? `<br>${h.a(PAGE[a.id], 'Details')}` : ''}`, a.area ?? nom(a.state), statut(a), tarifAide(standardAu(a)), tarifAide(a.amountIncomeQualified), conditions(a), dateLongue(a.readOn)]), 'The program name opens the official page. A dash: the program has no amount for that tier, or does not publish it.');
 const wa = () => aide('wa-wsdot');
 const co = () => aide('co-tax-credit');
 const coR = () => aide('co-ceo-rebate');
